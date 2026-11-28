@@ -7,15 +7,15 @@ public class MissionMapsController : MonoBehaviour, IJsonSaveLoad
 {
 	private Dictionary<GameMissionsNamesEnum, List<string>> _collectedMissionMaps = new Dictionary<GameMissionsNamesEnum, List<string>>();
 	private MissionsManager _missionsManager;
-	private JournalMenuController _journalMenuController;
-	private JournalMenuSectionMissionInfoController _journalMenuSectionMissionInfoController;
+	private MenuJournalController _journalMenuController;
+	private MenuJournalSectionMissionInfoController _journalMenuSectionMissionInfoController;
 	private Bootstrap _bootstrap;
 	private MissionMapsList _missionMapsList;
 
 	public void Initialize(
 		Bootstrap bootstrap,
-		JournalMenuController journalMenuController,
-		JournalMenuSectionMissionInfoController journalMenuSectionMissionInfoController,
+		MenuJournalController journalMenuController,
+		MenuJournalSectionMissionInfoController journalMenuSectionMissionInfoController,
 		MissionsManager missionsManager)
 	{
 		_bootstrap = bootstrap;

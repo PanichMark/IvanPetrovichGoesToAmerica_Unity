@@ -11,7 +11,7 @@ public class TriggerZone : GameplayObjectJsonSaveLoad
 	private Collider _triggerZone;
 	private bool _wasZoneTriggered;
 	private GameObject _player;
-	private PauseSubMenuSettingsSectionGeneralController _pauseSubMenuSettingsSectionGeneralController;
+	private MenuPauseSubmenuSettingsSectionGeneralController _pauseSubMenuSettingsSectionGeneralController;
 	private bool _isPlayerInside;
 	private bool _finishedLoadingData;
 	private bool _isEndTitlesScene;
@@ -19,7 +19,7 @@ public class TriggerZone : GameplayObjectJsonSaveLoad
 
 	protected override void InitializeGameplayObjectJsonSaveLoad()
 	{
-		_pauseSubMenuSettingsSectionGeneralController = ServiceLocator.Resolve<PauseSubMenuSettingsSectionGeneralController>();
+		_pauseSubMenuSettingsSectionGeneralController = ServiceLocator.Resolve<MenuPauseSubmenuSettingsSectionGeneralController>();
 		_player = ServiceLocator.Resolve(ServiceLocatorPlayerGameObjectsEnum.Player);
 		_gameScenesManager = ServiceLocator.Resolve<GameScenesManager>();
 		_triggerZone = GetComponent<Collider>();

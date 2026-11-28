@@ -5,7 +5,7 @@ using System.Collections;
 public class HUDweaponsController : MonoBehaviour, IJsonSaveLoad
 {
 	private MenuManager _menuManager;
-	private PauseSubMenuSettingsSectionGeneralController _pauseSubMenuSettingsSectionGeneralController;
+	private MenuPauseSubmenuSettingsSectionGeneralController _pauseSubMenuSettingsSectionGeneralController;
 	private GameObject _canvasHUDammo;
 	private GameScenesManager _gameSceneManager;
 	private GameController _gameController;
@@ -47,7 +47,7 @@ public class HUDweaponsController : MonoBehaviour, IJsonSaveLoad
 		GameController gameController,
 		GameScenesManager gameSceneManager,
 		MenuManager menuManager,
-		PauseSubMenuSettingsSectionGeneralController pauseSubMenuSettingsSectionGeneralController,
+		MenuPauseSubmenuSettingsSectionGeneralController pauseSubMenuSettingsSectionGeneralController,
 		PlayerBehaviourController playerBehaviour,
 		PlayerWeaponController weaponController,
 		PlayerWeaponAmmoController playerResourcesAmmoManager,

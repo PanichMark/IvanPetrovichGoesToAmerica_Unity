@@ -9,10 +9,10 @@ public class PlayerMoneyController : MonoBehaviour, IJsonSaveLoad
 	public int PlayerMoneyGoldmark { get; private set; }
 	public int PlayerMoneyWeaponLicense { get; private set; }
 
-	private JournalMenuSectionInventoryController _journalMenuSectionInventoryController;
+	private MenuJournalSectionInventoryController _journalMenuSectionInventoryController;
 
 	public void Initialize(
-		JournalMenuSectionInventoryController journalMenuSectionInventoryController)
+		MenuJournalSectionInventoryController journalMenuSectionInventoryController)
 	{
 		_journalMenuSectionInventoryController = journalMenuSectionInventoryController;
 

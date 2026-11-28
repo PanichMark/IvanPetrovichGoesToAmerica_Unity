@@ -8,7 +8,7 @@ public class HUDhealthAndManaController : MonoBehaviour
     private GameController _gameController;
 
 	private GameObject _HUDhealthAndManaBars;
-	private PauseSubMenuSettingsSectionGeneralController _pauseSubMenuSettingsSectionGeneralController;
+	private MenuPauseSubmenuSettingsSectionGeneralController _pauseSubMenuSettingsSectionGeneralController;
 	private GameObject _healthBar;
 	private GameObject _manaBar;
 
@@ -16,7 +16,7 @@ public class HUDhealthAndManaController : MonoBehaviour
 		GameController gameController,
 		GameScenesManager gameSceneManager,
 		MenuManager menuManager,
-		PauseSubMenuSettingsSectionGeneralController pauseSubMenuSettingsSectionGeneralController,
+		MenuPauseSubmenuSettingsSectionGeneralController pauseSubMenuSettingsSectionGeneralController,
 		GameObject canvasHUDPlayerResources,
 		ViewModelHUDHealthAndMana viewModelHUDHealthAndMana)
     {

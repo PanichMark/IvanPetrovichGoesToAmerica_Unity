@@ -19,8 +19,8 @@ public class PlayerCameraController : MonoBehaviour, IJsonSaveLoad
 	private float _mouseScrollWheel;
 	private RaycastHit _hit;
 	private float _currentFOV;
-	private PauseSubMenuSettingsSectionGeneralController _pauseSubMenuSettingsSectionGeneralController;
-	PauseSubMenuSettingsSectionControlsController _pauseSubMenuSettingsSectionControlsController;
+	private MenuPauseSubmenuSettingsSectionGeneralController _pauseSubMenuSettingsSectionGeneralController;
+	MenuPauseSubmenuSettingsSectionControlsController _pauseSubMenuSettingsSectionControlsController;
 	private Coroutine _activeRecoilCoroutineSingle;
 	private Vector2 _recoilStartRotationSingle;
 	private Coroutine _activeAutoRecoilCoroutine;
@@ -48,8 +48,8 @@ public class PlayerCameraController : MonoBehaviour, IJsonSaveLoad
 		GameController gameController,
 		IInputDevice inputDevice,
 		MenuManager menuManager,
-		PauseSubMenuSettingsSectionGeneralController pauseSubMenuSettingsSectionGeneralController,
-		PauseSubMenuSettingsSectionControlsController pauseSubMenuSettingsSectionControlsController,
+		MenuPauseSubmenuSettingsSectionGeneralController pauseSubMenuSettingsSectionGeneralController,
+		MenuPauseSubmenuSettingsSectionControlsController pauseSubMenuSettingsSectionControlsController,
 		PlayerMovementController movementController,
 		PlayerColliderController playerCollider,
 		GameObject playerModel,

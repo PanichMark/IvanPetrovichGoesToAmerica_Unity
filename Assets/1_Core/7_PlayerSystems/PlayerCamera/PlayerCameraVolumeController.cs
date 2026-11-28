@@ -12,11 +12,11 @@ public class PlayerCameraVolumeController : MonoBehaviour
 	private GameObject _playerCameraFirstPerson;
 
 	// Ссылка на контроллер настроек
-	private PauseSubMenuSettingsSectionGeneralController _generalSettingsController;
+	private MenuPauseSubmenuSettingsSectionGeneralController _generalSettingsController;
 
 	public void Initialize(
 		MenuManager manager,
-		PauseSubMenuSettingsSectionGeneralController generalSettingsController,
+		MenuPauseSubmenuSettingsSectionGeneralController generalSettingsController,
 		GameObject playerCameraFirstPerson) // Принимаем контроллер
 	{
 		_menuManager = manager;

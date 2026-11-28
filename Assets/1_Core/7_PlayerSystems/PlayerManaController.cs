@@ -17,11 +17,11 @@ public class PlayerManaController : MonoBehaviour, IJsonSaveLoad
 	public int MaxManaReplenishItemsNumber { get; private set; } = 9;
 
 	public int CurrentManaReplenishItemsNumber { get; private set; }
-	private JournalMenuSectionInventoryController _journalMenuSectionInventoryController;
+	private MenuJournalSectionInventoryController _journalMenuSectionInventoryController;
 	public void Initialize(
 		ViewModelHUDHealthAndMana viewModelHUDHealthAndMana,
 		ViewModelMenuWeaponWheel viewModelMenuWeaponWheel,
-		JournalMenuSectionInventoryController journalMenuSectionInventoryController)
+		MenuJournalSectionInventoryController journalMenuSectionInventoryController)
 	{
 		_journalMenuSectionInventoryController = journalMenuSectionInventoryController;
 		_sliderComponentManaBar = viewModelHUDHealthAndMana.SliderManaBar.GetComponent<Slider>();

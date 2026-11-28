@@ -5,8 +5,8 @@ using UnityEngine;
 
 public class KeyItemsManager: MonoBehaviour, IJsonSaveLoad
 {
-	private JournalMenuController _journalMenuController;
-	private JournalMenuSectionInventoryController _journalMenuSectionInventoryController;
+	private MenuJournalController _journalMenuController;
+	private MenuJournalSectionInventoryController _journalMenuSectionInventoryController;
 
 	private List<string> _collectedKeyItems = new List<string>();
 
@@ -15,8 +15,8 @@ public class KeyItemsManager: MonoBehaviour, IJsonSaveLoad
 	public bool HasKey(string keyItemID) => _collectedKeyItems.Contains(keyItemID);
 
 	public void Initialize(
-		JournalMenuController journalMenuController,
-		JournalMenuSectionInventoryController journalMenuSectionInventoryController)
+		MenuJournalController journalMenuController,
+		MenuJournalSectionInventoryController journalMenuSectionInventoryController)
 	{
 		_journalMenuController = journalMenuController;
 		_journalMenuSectionInventoryController = journalMenuSectionInventoryController;
@@ -31,7 +31,7 @@ public class KeyItemsManager: MonoBehaviour, IJsonSaveLoad
 		if (_journalMenuController == null) return;
 
 		// Находим контроллер инвентаря
-		_journalMenuSectionInventoryController = _journalMenuController.GetComponent<JournalMenuSectionInventoryController>();
+		_journalMenuSectionInventoryController = _journalMenuController.GetComponent<MenuJournalSectionInventoryController>();
 		if (_journalMenuSectionInventoryController == null) return;
 
 		// Сортируем собранные ID по порядку, заданному в enum

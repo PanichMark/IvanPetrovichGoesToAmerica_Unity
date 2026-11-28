@@ -31,7 +31,7 @@ public class PlayerHealthController : MonoBehaviour, IDamageable, IJsonSaveLoad
 	public float CurrentHealth => CurrentPlayerHealth;
 
 	public bool CanObjectBeDamaged => true;
-	private JournalMenuSectionInventoryController _journalMenuSectionInventoryController;
+	private MenuJournalSectionInventoryController _journalMenuSectionInventoryController;
 	public void Initialize(
 		Bootstrap bootstrap,
 		GameController gameController,
@@ -39,7 +39,7 @@ public class PlayerHealthController : MonoBehaviour, IDamageable, IJsonSaveLoad
 		PlayerMovementStateMachineController playerMovementStateMachineController,
 		ViewModelHUDHealthAndMana viewModelHUDHealthAndMana,
 		ViewModelMenuWeaponWheel viewModelMenuWeaponWheel,
-		JournalMenuSectionInventoryController journalMenuSectionInventoryController)
+		MenuJournalSectionInventoryController journalMenuSectionInventoryController)
 	{
 		_journalMenuSectionInventoryController = journalMenuSectionInventoryController;
 		_playerMovementAnimationController = playerMovementController;

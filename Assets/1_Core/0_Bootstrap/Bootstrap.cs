@@ -487,7 +487,7 @@ public class Bootstrap : MonoBehaviour
 		ServiceLocator.Register<LocalizationManager>(LocalizationManager);
 	}
 
-	public void ChangeWeaponWheelType(WeaponWheelMenuTypes weaponWheelMenuTypes)
+	public void ChangeWeaponWheelType(MenuWeaponWheelTypes weaponWheelMenuTypes)
 	{
 		_bootstrapSubProcessWeaponSystem.ChangeWeaponWheelType(weaponWheelMenuTypes);
 	}

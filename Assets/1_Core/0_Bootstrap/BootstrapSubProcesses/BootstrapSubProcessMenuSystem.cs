@@ -13,7 +13,7 @@ public class BootstrapSubProcessMenuSystem
 	private GameObject _canvasMainMenuChooseMission;
 	private GameObject _canvasBootstrapSignTermsAndConditions;
 	private GameObject _canvasJournalMenu;
-	public JournalMenuController JournalMenuController { get; private set; }
+	public MenuJournalController JournalMenuController { get; private set; }
 	private ViewModelJournalMenu _viewModelJournalMenu;
 	private GameplayCanvases _gameplayCanvases;
 
@@ -21,8 +21,8 @@ public class BootstrapSubProcessMenuSystem
 	private ViewModelJournalMenuSectionMissionInfo _viewModelJournalMenuSectionMissionInfo;
 	//private ViewModelJournalMenuSectionStatistics _viewModelJournalMenuSectionStatistics;
 	//private ViewModelJournalMenuSectionSkillTree _viewModelJournalMenuSectionSkillTree;
-	public JournalMenuSectionMissionInfoController JournalMenuSectionMissionInfoController { get; private set; }
-	public JournalMenuSectionInventoryController JournalMenuSectionInventoryController { get; private set; }
+	public MenuJournalSectionMissionInfoController JournalMenuSectionMissionInfoController { get; private set; }
+	public MenuJournalSectionInventoryController JournalMenuSectionInventoryController { get; private set; }
 	public ViewModelBootstrapSignTermsAndConditions ViewModelBootstrapSignTermsAndConditions { get; private set; }
 	public ViewModelSavingProcess ViewModelSavingProcess { get; private set; }
 	public ViewModelMainMenuChooseMission ViewModelMainMenuChooseMission { get; private set; }
@@ -67,7 +67,7 @@ public class BootstrapSubProcessMenuSystem
 	private GameObject _gameObjectBootstrapMenuSystem;
 	public MenuManager MenuManager { get; private set; }
 
-	public PauseMenuController PauseMenuController { get; private set; }
+	public MenuPauseController PauseMenuController { get; private set; }
 	public GameObject CanvasHUDinteraction {  get; private set; }
 	private GameObject _canvasMenuNote;
 	private GameObject _canvasMenuLockpickMechanical;
@@ -78,50 +78,48 @@ public class BootstrapSubProcessMenuSystem
 	private GameObject _canvasMenuBackground;
 	private GameObject _canvasPauseMenu;
 
-	private PauseSubMenuSaveController _pauseSubMenuSaveController;
+	private MenuPauseSubmenuSaveController _pauseSubMenuSaveController;
 	private GameObject _canvasPauseSubMenuSave;
 
 
-	private PauseSubMenuLoadController _pauseSubMenuLoadController;
+	private MenuPauseSubmenuLoadController _pauseSubMenuLoadController;
 	private GameObject _canvasPauseSubMenuLoad;
 
 
-	private PauseSubMenuAppearanceController _pauseSubMenuAppearanceController;
+	private MenuPauseSubmenuAppearanceController _pauseSubMenuAppearanceController;
 	private GameObject _canvasPauseSubMenuAppearance;
 
 	private GameObject _canvasHUDmonocular;
-	private PauseSubMenuTutorialController _pauseSubMenuTutorialController;
+	private MenuPauseSubmenuTutorialController _pauseSubMenuTutorialController;
 	private GameObject _canvasPauseSubMenuTutorial;
 
 
-	public PauseSubMenuSettingsController PauseSubMenuSettingsController { get; private set; }
+	public MenuPauseSubmenuSettingsController PauseSubMenuSettingsController { get; private set; }
 	private GameObject _canvasPauseSubMenuSettings;
 
-	public PauseSubMenuSettingsSectionGeneralController PauseSubMenuSettingsSectionGeneralController { get; private set; }
+	public MenuPauseSubmenuSettingsSectionGeneralController PauseSubMenuSettingsSectionGeneralController { get; private set; }
 
 
-	public PauseSubMenuSettingsSectionControlsController PauseSubMenuSettingsSectionControlsController {  get; private set; }
+	public MenuPauseSubmenuSettingsSectionControlsController PauseSubMenuSettingsSectionControlsController {  get; private set; }
 
 	private PauseSubMenuSettingsGameDifficultyController _pauseSubMenuSettingsGameDifficultyController;
 	private GameObject _canvasPauseSubMenuSettingsGameDifficultyController;
 
 
-	public PauseSubMenuSettingsSectionGraphicsController PauseSubMenuSettingsSectionGraphicsController { get; private set; }
+	public MenuPauseSubmenuSettingsSectionGraphicsController PauseSubMenuSettingsSectionGraphicsController { get; private set; }
 
 
-	public PauseSubMenuSettingsSectionAudioController PauseSubMenuSettingsSectionAudioController { get; private set; }
+	public MenuPauseSubmenuSettingsSectionAudioController PauseSubMenuSettingsSectionAudioController { get; private set; }
 
 
 	
 
-	public PauseMenuConfirmActionController PauseMenuConfirmActionController {  get; private set; }
+	public MenuConfirmActionController PauseMenuConfirmActionController {  get; private set; }
 	private GameObject _canvasMenuConfirmAction;
 	
 
 	private GameObject _canvasMainMenuReadNews;
 
-
-	private CutsceneMenuController _cutsceneMenuController;
 	private GameObject _canvasMenuCutscene;
 
 	public HUDhealthAndManaController HUDhealthAndManaController { get; private set; }
@@ -213,26 +211,25 @@ public class BootstrapSubProcessMenuSystem
 
 		MenuManager = _gameObjectBootstrapMenuSystem.AddComponent<MenuManager>();
 		_menuBackgroundController = _gameObjectBootstrapMenuSystem.AddComponent<MenuBackgroundController>();
-		PauseMenuController = _gameObjectBootstrapMenuSystem.AddComponent<PauseMenuController>();
-		_pauseSubMenuSaveController = _gameObjectBootstrapMenuSystem.AddComponent<PauseSubMenuSaveController>();
-		_pauseSubMenuLoadController = _gameObjectBootstrapMenuSystem.AddComponent<PauseSubMenuLoadController>();
-		_pauseSubMenuTutorialController = _gameObjectBootstrapMenuSystem.AddComponent<PauseSubMenuTutorialController>();
+		PauseMenuController = _gameObjectBootstrapMenuSystem.AddComponent<MenuPauseController>();
+		_pauseSubMenuSaveController = _gameObjectBootstrapMenuSystem.AddComponent<MenuPauseSubmenuSaveController>();
+		_pauseSubMenuLoadController = _gameObjectBootstrapMenuSystem.AddComponent<MenuPauseSubmenuLoadController>();
+		_pauseSubMenuTutorialController = _gameObjectBootstrapMenuSystem.AddComponent<MenuPauseSubmenuTutorialController>();
 		//_pauseSubMenuAppearanceController = _gameObjectBootstrapMenuSystem.AddComponent<PauseSubMenuAppearanceController>();
-		PauseSubMenuSettingsController = _gameObjectBootstrapMenuSystem.AddComponent<PauseSubMenuSettingsController>();
-		PauseSubMenuSettingsSectionGeneralController = _gameObjectBootstrapMenuSystem.AddComponent<PauseSubMenuSettingsSectionGeneralController>();
+		PauseSubMenuSettingsController = _gameObjectBootstrapMenuSystem.AddComponent<MenuPauseSubmenuSettingsController>();
+		PauseSubMenuSettingsSectionGeneralController = _gameObjectBootstrapMenuSystem.AddComponent<MenuPauseSubmenuSettingsSectionGeneralController>();
 		_pauseSubMenuSettingsGameDifficultyController = _gameObjectBootstrapMenuSystem.AddComponent<PauseSubMenuSettingsGameDifficultyController>();
-		PauseSubMenuSettingsSectionControlsController = _gameObjectBootstrapMenuSystem.AddComponent<PauseSubMenuSettingsSectionControlsController>();
-		PauseSubMenuSettingsSectionGraphicsController = _gameObjectBootstrapMenuSystem.AddComponent<PauseSubMenuSettingsSectionGraphicsController>();
-		PauseSubMenuSettingsSectionAudioController = _gameObjectBootstrapMenuSystem.AddComponent<PauseSubMenuSettingsSectionAudioController>();
-		PauseMenuConfirmActionController = _gameObjectBootstrapMenuSystem.AddComponent<PauseMenuConfirmActionController>();
-		_cutsceneMenuController = _gameObjectBootstrapMenuSystem.AddComponent<CutsceneMenuController>();
+		PauseSubMenuSettingsSectionControlsController = _gameObjectBootstrapMenuSystem.AddComponent<MenuPauseSubmenuSettingsSectionControlsController>();
+		PauseSubMenuSettingsSectionGraphicsController = _gameObjectBootstrapMenuSystem.AddComponent<MenuPauseSubmenuSettingsSectionGraphicsController>();
+		PauseSubMenuSettingsSectionAudioController = _gameObjectBootstrapMenuSystem.AddComponent<MenuPauseSubmenuSettingsSectionAudioController>();
+		PauseMenuConfirmActionController = _gameObjectBootstrapMenuSystem.AddComponent<MenuConfirmActionController>();
 		HUDhealthAndManaController = _gameObjectBootstrapMenuSystem.AddComponent<HUDhealthAndManaController>();
 		HUDammoController = _gameObjectBootstrapMenuSystem.AddComponent<HUDweaponsController>();
 		HUDmissionsController = _gameObjectBootstrapMenuSystem.AddComponent<HUDmissionsController>();
 		_savingProcessController = _gameObjectBootstrapMenuSystem.AddComponent<HUDsavingProcessController>();
-		JournalMenuSectionMissionInfoController = _gameObjectBootstrapMenuSystem.AddComponent<JournalMenuSectionMissionInfoController>();
-		JournalMenuController = _gameObjectBootstrapMenuSystem.AddComponent<JournalMenuController>();
-		JournalMenuSectionInventoryController = _gameObjectBootstrapMenuSystem.AddComponent<JournalMenuSectionInventoryController>();
+		JournalMenuSectionMissionInfoController = _gameObjectBootstrapMenuSystem.AddComponent<MenuJournalSectionMissionInfoController>();
+		JournalMenuController = _gameObjectBootstrapMenuSystem.AddComponent<MenuJournalController>();
+		JournalMenuSectionInventoryController = _gameObjectBootstrapMenuSystem.AddComponent<MenuJournalSectionInventoryController>();
 		// В методе Initialize() класса BootstrapSubProcessMenuSystem (после инициализации всех ViewModel)
 		_gameplayCanvases = new GameplayCanvases(
 			_canvasMenuLockpickMechanical,
@@ -397,11 +394,6 @@ public class BootstrapSubProcessMenuSystem
 			_canvasMenuConfirmAction,
 			_viewModelPauseMenuConfirmAction);
 
-		_cutsceneMenuController.Initialize(
-			_gameSceneManager,
-			MenuManager,
-			_canvasMenuCutscene);
-
 		HUDhealthAndManaController.Initialize(
 			_gameController,
 			_bootstrapSubProcessSceneSystem.GameSceneManager,
@@ -443,11 +435,11 @@ public class BootstrapSubProcessMenuSystem
 			ViewModelJournalMenuSectionInventory);
 
 		ServiceLocator.Register<PauseSubMenuSettingsGameDifficultyController>(_pauseSubMenuSettingsGameDifficultyController);
-		ServiceLocator.Register<PauseMenuConfirmActionController>(PauseMenuConfirmActionController);
+		ServiceLocator.Register<MenuConfirmActionController>(PauseMenuConfirmActionController);
 		ServiceLocator.Register<MenuManager>(MenuManager);
-		ServiceLocator.Register<PauseMenuController>(PauseMenuController);
-		ServiceLocator.Register<PauseSubMenuSettingsController>(PauseSubMenuSettingsController);
-		ServiceLocator.Register<PauseSubMenuSettingsSectionGeneralController>(PauseSubMenuSettingsSectionGeneralController);
+		ServiceLocator.Register<MenuPauseController>(PauseMenuController);
+		ServiceLocator.Register<MenuPauseSubmenuSettingsController>(PauseSubMenuSettingsController);
+		ServiceLocator.Register<MenuPauseSubmenuSettingsSectionGeneralController>(PauseSubMenuSettingsSectionGeneralController);
 		ServiceLocator.Register<MenuBackgroundController>(_menuBackgroundController);
 
 		ServiceLocator.Register<GameplayCanvases>(_gameplayCanvases);

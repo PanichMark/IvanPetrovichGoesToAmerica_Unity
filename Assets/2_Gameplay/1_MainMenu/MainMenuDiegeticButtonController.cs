@@ -15,7 +15,7 @@ public class MainMenuDiegeticButtonController : MonoBehaviour
 	private static List<MainMenuDiegeticButtonController> _instances = new List<MainMenuDiegeticButtonController>();
 	private PlayerCameraVolumeController _playerCameraBlurFilter;
 	private MainMenuReadNewsController _mainMenuReadNews;
-	private PauseMenuController _pauseMenuController;
+	private MenuPauseController _pauseMenuController;
 	private GameController _gameController;
 	private Renderer _renderer;
 	private GameScenesManager _gameSceneManager;
@@ -23,7 +23,7 @@ public class MainMenuDiegeticButtonController : MonoBehaviour
 	private JsonSaveLoadController _saveLoadController;
 	private MenuManager _menuManager;
 	private Bootstrap _bootstrap;
-	private PauseSubMenuSettingsController _pauseSubMenuSettingsController;
+	private MenuPauseSubmenuSettingsController _pauseSubMenuSettingsController;
 	private KeyCode _keyPauseMenu;
 	private CutsceneController _cutsceneNewGame;
 	[SerializeField] private MainMenuDiegeticButtonsEnum _mainMenuDiegeticButtonsEnum;
@@ -68,12 +68,12 @@ public class MainMenuDiegeticButtonController : MonoBehaviour
 		_menuBackgroundController = ServiceLocator.Resolve<MenuBackgroundController>();
 		_keyPauseMenu = ServiceLocator.Resolve<KeyCode>();
 		_gameSceneManager = ServiceLocator.Resolve<GameScenesManager>();
-		_pauseMenuController = ServiceLocator.Resolve<PauseMenuController>();
+		_pauseMenuController = ServiceLocator.Resolve<MenuPauseController>();
 		_gameController = ServiceLocator.Resolve<GameController>();
 		_saveLoadController = ServiceLocator.Resolve<JsonSaveLoadController>();
 		_menuManager = ServiceLocator.Resolve<MenuManager>();
 		_playerCameraBlurFilter = ServiceLocator.Resolve<PlayerCameraVolumeController>();
-		_pauseSubMenuSettingsController = ServiceLocator.Resolve<PauseSubMenuSettingsController>();
+		_pauseSubMenuSettingsController = ServiceLocator.Resolve<MenuPauseSubmenuSettingsController>();
 		_pauseSubMenuSettingsGameDifficultyController = ServiceLocator.Resolve<PauseSubMenuSettingsGameDifficultyController>();
 
 		if (_mainMenuDiegeticButtonsEnum == MainMenuDiegeticButtonsEnum.ChooseMission)

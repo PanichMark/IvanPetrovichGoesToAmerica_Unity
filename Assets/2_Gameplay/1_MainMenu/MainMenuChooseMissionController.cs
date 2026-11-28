@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 public class MainMenuChooseMissionController : MonoBehaviour
 {
-	private PauseMenuConfirmActionController _pauseMenuConfirmActionController;
+	private MenuConfirmActionController _pauseMenuConfirmActionController;
 	public delegate void MainMenuChooseMissionHandler();
 	public event MainMenuChooseMissionHandler OnCloseMainMenuChooseMission;
 	private ViewModelMainMenuChooseMission _viewModelMainMenuChooseMission;
@@ -63,7 +63,7 @@ public class MainMenuChooseMissionController : MonoBehaviour
 		_playerResourcesAmmoManager = playerResourcesAmmoManager;
 
 		_canvasChooseMissionMenu = bootstrap._canvasMainMenuChooseMission;
-		_pauseMenuConfirmActionController = ServiceLocator.Resolve<PauseMenuConfirmActionController>();
+		_pauseMenuConfirmActionController = ServiceLocator.Resolve<MenuConfirmActionController>();
 		_menuManager = ServiceLocator.Resolve<MenuManager>();
 		_localizationManager = ServiceLocator.Resolve<LocalizationManager>();
 		_viewModelMainMenuChooseMission = ServiceLocator.Resolve<ViewModelMainMenuChooseMission>();

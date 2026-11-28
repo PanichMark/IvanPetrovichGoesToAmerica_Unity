@@ -10,7 +10,7 @@ public class ObjectPoolWeaponController : MonoBehaviour
 	private List<SpriteRenderer> _decalList = new List<SpriteRenderer>();
 	private Transform _decalParent;
 	private int _currentIndex = 0;
-	private PauseSubMenuSettingsSectionGeneralController _pauseSubMenuSettingsSectionGeneralController;
+	private MenuPauseSubmenuSettingsSectionGeneralController _pauseSubMenuSettingsSectionGeneralController;
 	private GameScenesManager _gameSceneManager;
 	private ObjectPoolWeaponList _objectPoolWeaponList;
 	private Bootstrap _bootstrap;
@@ -18,7 +18,7 @@ public class ObjectPoolWeaponController : MonoBehaviour
 	public void Initialize(
 		Bootstrap bootstrap,
 		GameScenesManager gameSceneManager,
-		PauseSubMenuSettingsSectionGeneralController pauseSubMenuSettingsSectionGeneralController)
+		MenuPauseSubmenuSettingsSectionGeneralController pauseSubMenuSettingsSectionGeneralController)
 	{
 		_bootstrap = bootstrap;
 		_gameSceneManager = gameSceneManager;

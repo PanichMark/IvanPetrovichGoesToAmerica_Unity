@@ -22,7 +22,7 @@ public class MissionsManager : MonoBehaviour, IJsonSaveLoad
 
 	private int _previousMissionStepIndex;
 
-	private JournalMenuSectionMissionInfoController _journalMenuSectionMissionInfoController;
+	private MenuJournalSectionMissionInfoController _journalMenuSectionMissionInfoController;
 	public string LocalizedStepGoalText { get; private set; }
 
 	public void Initialize(
@@ -30,7 +30,7 @@ public class MissionsManager : MonoBehaviour, IJsonSaveLoad
 		GameScenesManager gameSceneManager,
 		JsonSaveLoadController jsonSaveLoadController,
 		HUDmissionsController HUDmissionsController,
-		JournalMenuSectionMissionInfoController journalMenuSectionMissionInfoController,
+		MenuJournalSectionMissionInfoController journalMenuSectionMissionInfoController,
 		GameMissionsList gameMissions)
 	{
 		_journalMenuSectionMissionInfoController = journalMenuSectionMissionInfoController;

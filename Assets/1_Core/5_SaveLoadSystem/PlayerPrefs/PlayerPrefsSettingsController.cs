@@ -125,7 +125,7 @@ public class PlayerPrefsSettingsController: MonoBehaviour
 		data.FPSlimit = PlayerPrefs.GetInt(FPSlimit, 60);
 		data.CameraFOV = PlayerPrefs.GetFloat(CameraFOV, 60);
 		data.ScreenBrightness = PlayerPrefs.GetFloat(ScreenBrightness, 50);
-		data.WeaponWheelType = PlayerPrefs.GetString(WeaponWheelType, WeaponWheelMenuTypes._2D.ToString());
+		data.WeaponWheelType = PlayerPrefs.GetString(WeaponWheelType, MenuWeaponWheelTypes._2D.ToString());
 		data.ShowIngameTutorials = PlayerPrefs.GetInt(ShowIngameTutorials, 1) == 1;
 		data.ShowBlood = PlayerPrefs.GetInt(ShowBlood, 1) == 1;
 

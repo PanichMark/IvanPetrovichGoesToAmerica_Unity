@@ -37,7 +37,7 @@ public class PlayerInteractionController : MonoBehaviour, IJsonSaveLoad
 	private MenuManager _menuManager;
 	private GameObject _HUDinteraction;
 	private GameObject _HUDphraseLine;
-	private PauseSubMenuSettingsSectionGeneralController _pauseSubMenuSettingsSectionGeneralController;
+	private MenuPauseSubmenuSettingsSectionGeneralController _pauseSubMenuSettingsSectionGeneralController;
 	private PlayerCameraController _playerCameraController;
 	private PlayerCameraStateMachineController _playerCameraStateMachineController;
 
@@ -72,7 +72,7 @@ public class PlayerInteractionController : MonoBehaviour, IJsonSaveLoad
 		LocalizationManager localizationManager,
 		GameScenesManager gameSceneManager,
 		MenuManager menuManager,
-		PauseSubMenuSettingsSectionGeneralController pauseSubMenuSettingsSectionGeneralController,
+		MenuPauseSubmenuSettingsSectionGeneralController pauseSubMenuSettingsSectionGeneralController,
 		PlayerBehaviourController playerBehaviour,
 		PlayerCameraController playerCameraController,
 		PlayerCameraStateMachineController playerCameraStateMachineController,

@@ -10,7 +10,7 @@ public class HUDmissionsController : MonoBehaviour
 	private GameScenesManager _gameSceneManager;
 	private GameController _gameController;
 	private GameObject _HUDmission;
-	private PauseSubMenuSettingsSectionGeneralController _pauseSubMenuSettingsSectionGeneralController;
+	private MenuPauseSubmenuSettingsSectionGeneralController _pauseSubMenuSettingsSectionGeneralController;
 	private LocalizationManager _localizationManager;
 	private GameObject _textNewMissionGoal;
 	private TextMeshProUGUI _textComponentNewMissionGoal;
@@ -27,7 +27,7 @@ public class HUDmissionsController : MonoBehaviour
 		LocalizationManager localizationManager,
 		GameScenesManager gameSceneManager,
 		MenuManager menuManager,
-		PauseSubMenuSettingsSectionGeneralController pauseSubMenuSettingsSectionGeneralController,
+		MenuPauseSubmenuSettingsSectionGeneralController pauseSubMenuSettingsSectionGeneralController,
 		GameObject canvasHUDmissions,
 		ViewModelHUDMission viewModelHUDMission)
 	{

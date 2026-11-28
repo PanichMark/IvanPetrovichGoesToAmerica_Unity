@@ -11,6 +11,7 @@ using UnityEngine.UI;
 
 public class CutsceneController : MonoBehaviour
 {
+	private GameObject _canvasCutscene;
 	//private Animator _playerAnimator1stPerson;
 	private PlayerWeaponFirstPersonRenderer _playerWeaponFirstPersonRenderer;
 	private IInputDevice _inputDevice;
@@ -177,9 +178,28 @@ public class CutsceneController : MonoBehaviour
 		_menuManager.OnOpenPauseMenu += PauseCutscene;
 		_menuManager.OnClosePauseMenu += ResumeCutscene;
 		_localizationManager.OnLanguageChanged += ChangeLanguage;
+
+
+
+		_canvasCutscene = ServiceLocator.Resolve<GameplayCanvases>().CanvasCutscene;
+		_gameSceneManager = ServiceLocator.Resolve<GameScenesManager>();
+
+		_menuManager.OnOpenCutsceneMenu += ShowCanvasCutscene;
+		_menuManager.OnCloseCutsceneMenu += HideCanvasCutscene;
+
+		_menuManager.OnOpenPauseMenu += HideCanvasCutscene;
+		_menuManager.OnClosePauseMenu += ShowCanvasCutscene;
+
+		_gameSceneManager.OnBeginLoadingGameplayScene += HideCanvasCutscene;
+		_gameSceneManager.OnBeginLoadingMainMenuOrEndGameTitlesScene += HideCanvasCutscene;
+
+
+
 		//BindProxyObjects();
 		ChangeLanguage(_localizationManager);
 		_isInitialized = true;
+
+
 
 		//Debug.Log($"Cutscene {gameObject.name} initialized");
 	}
@@ -195,6 +215,15 @@ public class CutsceneController : MonoBehaviour
 		_gameSceneManager.OnBeginLoadingMainMenuOrEndGameTitlesScene -= CancelCutsceneOnLoad;
 
 		_localizationManager.OnLanguageChanged -= ChangeLanguage;
+
+		_menuManager.OnOpenCutsceneMenu -= ShowCanvasCutscene;
+		_menuManager.OnCloseCutsceneMenu -= HideCanvasCutscene;
+
+		_menuManager.OnOpenPauseMenu -= HideCanvasCutscene;
+		_menuManager.OnClosePauseMenu -= ShowCanvasCutscene;
+
+		_gameSceneManager.OnBeginLoadingGameplayScene -= HideCanvasCutscene;
+		_gameSceneManager.OnBeginLoadingMainMenuOrEndGameTitlesScene -= HideCanvasCutscene;
 	}
 
 
@@ -220,6 +249,24 @@ public class CutsceneController : MonoBehaviour
 				SkipCutscene();
 			}
 		}
+	}
+
+	private void ShowCanvasCutscene()
+	{
+		if (_menuManager.IsCutsceneMenuOpened)
+		{
+			_canvasCutscene.SetActive(true);
+			Debug.Log("Show CutsceneMenu");
+		}
+	}
+
+	private void HideCanvasCutscene()
+	{
+		//if (_menuManager.IsCutsceneMenuOpened)
+		//{
+		_canvasCutscene.SetActive(false);
+		Debug.Log("Hide CutsceneMenu");
+		//}
 	}
 
 	private void ProcessCutsceneSkipping()

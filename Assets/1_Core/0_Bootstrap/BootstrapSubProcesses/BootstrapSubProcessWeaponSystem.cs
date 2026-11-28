@@ -23,7 +23,7 @@ public class BootstrapSubProcessWeaponSystem
 
 	public PlayerWeaponAmmoController PlayerResourcesAmmoManager { get; private set; }
 
-	private IWeaponWheelMenuController _weaponWheelMenuController;
+	private IMenuWeaponWheelController _weaponWheelMenuController;
 
 	private PlayerWeaponAnimationController _weaponAnimationController;
 
@@ -164,16 +164,16 @@ public class BootstrapSubProcessWeaponSystem
 		yield break;
 	}
 
-	public void ChangeWeaponWheelType(WeaponWheelMenuTypes weaponWheelMenuTypes)
+	public void ChangeWeaponWheelType(MenuWeaponWheelTypes weaponWheelMenuTypes)
 	{
-		if ((weaponWheelMenuTypes == WeaponWheelMenuTypes._2D) && !(_weaponWheelMenuController is WeaponWheelMenuController2D))
+		if ((weaponWheelMenuTypes == MenuWeaponWheelTypes._2D) && !(_weaponWheelMenuController is MenuWeaponWheelController2D))
 		{
 			if (_weaponWheelMenuController != null)
 			{
 				Object.Destroy(_weaponWheelMenuController as Component);
 			}
 
-			_weaponWheelMenuController = _GameObjectBootstrapWeaponSystem.AddComponent<WeaponWheelMenuController2D>();
+			_weaponWheelMenuController = _GameObjectBootstrapWeaponSystem.AddComponent<MenuWeaponWheelController2D>();
 
 			_weaponWheelMenuController.Initialize(
 				_bootstrap,
@@ -189,14 +189,14 @@ public class BootstrapSubProcessWeaponSystem
 				_bootstrap.GameObjectPlayerCamera
 			);
 		}
-		if ((weaponWheelMenuTypes == WeaponWheelMenuTypes._3D) && !(_weaponWheelMenuController is WeaponWheelMenuController3D))
+		if ((weaponWheelMenuTypes == MenuWeaponWheelTypes._3D) && !(_weaponWheelMenuController is MenuWeaponWheelController3D))
 		{
 			if (_weaponWheelMenuController != null)
 			{
 				Object.Destroy(_weaponWheelMenuController as Component);
 			}
 
-			_weaponWheelMenuController = _GameObjectBootstrapWeaponSystem.AddComponent<WeaponWheelMenuController3D>();
+			_weaponWheelMenuController = _GameObjectBootstrapWeaponSystem.AddComponent<MenuWeaponWheelController3D>();
 
 			_weaponWheelMenuController.Initialize(
 				_bootstrap,
