@@ -48,28 +48,27 @@ public class MissionStepConditionObjectsInsideZoneRegistrationOwner : MonoBehavi
 			// Передаем того, кто реально вышел из триггера
 			if (other.TryGetComponent<MissionStepConditionObjectsInsideZoneRegistrationSubject>(out _))
 			{
-
 				target = HasRequiredComponent(other.gameObject);
 
-				if (other.gameObject.layer != LayerMask.NameToLayer("Player"))
+				if (target != null)
 				{
-					Debug.Log("------");
-					Debug.Log(_linkedMissionCondition.MissionStepAbstract.MissionStepGoal_RU);
-					Debug.Log(name);
-					Debug.Log(other.name);
-					Debug.Log(target);
-					Debug.Log("------");
-					Debug.Log(" ");
+					condition.ReportSubjectEntered(target); // Условие получит именно тот объект, где лежит скрипт
+															//Debug.Log(_missionsManager.ActiveMission.MissionSteps[_missionsManager.CurrentStepIndex].Conditions[0].GetType());
 				}
 			}
 
-			if (target != null)
+			if (other.gameObject.layer == LayerMask.NameToLayer("Player"))
 			{
-				condition.ReportSubjectEntered(target); // Условие получит именно тот объект, где лежит скрипт
-				//Debug.Log(_missionsManager.ActiveMission.MissionSteps[_missionsManager.CurrentStepIndex].Conditions[0].GetType());
-			}
+				//Debug.Log("ITS PLAYER");
+				GameObject playerCarrying = null;
 
-			
+				playerCarrying = HasRequiredComponent(_playerSpine);
+				//Debug.Log(playerCarrying);
+				if (playerCarrying != null)
+				{
+					condition.ReportSubjectEntered(playerCarrying);
+				}
+			}
 
 			if (_missionsManager.ActiveMission.MissionSteps[_missionsManager.CurrentStepIndex].Conditions[0] is not MissionStepConditionObjectInteracted)
 			{
@@ -103,6 +102,18 @@ public class MissionStepConditionObjectsInsideZoneRegistrationOwner : MonoBehavi
 				if (target != null)
 				{
 					condition.ReportSubjectExited(target); // Условие получит именно тот объект, где лежит скрипт
+				}
+			}
+
+			if (other.gameObject.layer == LayerMask.NameToLayer("Player"))
+			{
+				GameObject playerCarrying = null;
+
+				playerCarrying = HasRequiredComponent(_playerSpine);
+
+				if (playerCarrying != null)
+				{
+					condition.ReportSubjectExited(playerCarrying);
 				}
 			}
 
@@ -143,7 +154,8 @@ public class MissionStepConditionObjectsInsideZoneRegistrationOwner : MonoBehavi
 			}
 		}
 
-		if (obj.layer == LayerMask.NameToLayer("Player"))
+		if (obj == _playerSpine)
+		//if (obj.layer == LayerMask.NameToLayer("Player"))
 		{
 			var allChildren = _playerSpine.GetComponentsInChildren<Transform>(includeInactive: true);
 			foreach (var child in allChildren)
