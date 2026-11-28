@@ -43,8 +43,25 @@ public class MissionStepConditionObjectsInsideZoneRegistrationOwner : MonoBehavi
 		//Debug.Log(other.name);
 		if (_linkedMissionCondition is MissionStepConditionObjectsInsideZone condition)
 		{
+			GameObject target = null;
+
 			// Передаем того, кто реально вышел из триггера
-			var target = HasRequiredComponent(other.gameObject);
+			if (other.TryGetComponent<MissionStepConditionObjectsInsideZoneRegistrationSubject>(out _))
+			{
+
+				target = HasRequiredComponent(other.gameObject);
+
+				if (other.gameObject.layer != LayerMask.NameToLayer("Player"))
+				{
+					Debug.Log("------");
+					Debug.Log(_linkedMissionCondition.MissionStepAbstract.MissionStepGoal_RU);
+					Debug.Log(name);
+					Debug.Log(other.name);
+					Debug.Log(target);
+					Debug.Log("------");
+					Debug.Log(" ");
+				}
+			}
 
 			if (target != null)
 			{
@@ -75,12 +92,18 @@ public class MissionStepConditionObjectsInsideZoneRegistrationOwner : MonoBehavi
 	{
 		if (_linkedMissionCondition is MissionStepConditionObjectsInsideZone condition)
 		{
-			// Передаем того, кто реально вышел из триггера
-			var target = HasRequiredComponent(other.gameObject);
+			GameObject target = null;
 
-			if (target != null)
+			if (other.TryGetComponent<MissionStepConditionObjectsInsideZoneRegistrationSubject>(out _))
 			{
-				condition.ReportSubjectExited(target); // Условие получит именно тот объект, где лежит скрипт
+
+				// Передаем того, кто реально вышел из триггера
+				target = HasRequiredComponent(other.gameObject);
+
+				if (target != null)
+				{
+					condition.ReportSubjectExited(target); // Условие получит именно тот объект, где лежит скрипт
+				}
 			}
 
 			if (_missionsManager.ActiveMission.MissionSteps[_missionsManager.CurrentStepIndex].Conditions[0] is not MissionStepConditionObjectInteracted)
@@ -101,35 +124,35 @@ public class MissionStepConditionObjectsInsideZoneRegistrationOwner : MonoBehavi
 
 	private GameObject HasRequiredComponent(GameObject obj)
 	{
-		if (obj.TryGetComponent<MissionStepConditionObjectsInsideZoneRegistrationSubject>(out var component))
+		// Все компоненты типа на самом объекте, не первый попавшийся
+		var componentsOnSelf = obj.GetComponents<MissionStepConditionObjectsInsideZoneRegistrationSubject>();
+		foreach (var c in componentsOnSelf)
 		{
-			if (component.Owner.LinkedMissionCondition == _linkedMissionCondition)
-			{
+			if (c.Owner.LinkedMissionCondition == _linkedMissionCondition)
 				return obj;
-			}
 		}
 
 		var parent = obj.transform.parent;
 		if (parent != null)
 		{
-			if (parent.TryGetComponent<MissionStepConditionObjectsInsideZoneRegistrationSubject>(out var componentParent))
+			var componentsOnParent = parent.GetComponents<MissionStepConditionObjectsInsideZoneRegistrationSubject>();
+			foreach (var c in componentsOnParent)
 			{
-				if (componentParent.Owner.LinkedMissionCondition == _linkedMissionCondition)
-				{
+				if (c.Owner.LinkedMissionCondition == _linkedMissionCondition)
 					return parent.gameObject;
-				}
 			}
 		}
 
-		if (_isSubjectPlayer)
+		if (obj.layer == LayerMask.NameToLayer("Player"))
 		{
 			var allChildren = _playerSpine.GetComponentsInChildren<Transform>(includeInactive: true);
-
 			foreach (var child in allChildren)
 			{
-				if (child.TryGetComponent<MissionStepConditionObjectsInsideZoneRegistrationSubject>(out _))
+				var componentsOnChild = child.GetComponents<MissionStepConditionObjectsInsideZoneRegistrationSubject>();
+				foreach (var c in componentsOnChild)
 				{
-					return child.gameObject;
+					if (c.Owner.LinkedMissionCondition == _linkedMissionCondition)
+						return child.gameObject;
 				}
 			}
 		}

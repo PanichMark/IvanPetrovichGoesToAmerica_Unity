@@ -3524,7 +3524,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _linkedMissionCondition: {fileID: 11400000, guid: 76f0a46185581254a87b76650acca622, type: 2}
-  _updateZoneStatus: 0
+  _updateZoneStatus: 1
   _isSubjectPlayer: 1
 --- !u!65 &76198866
 BoxCollider:
@@ -6729,7 +6729,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _linkedMissionCondition: {fileID: 11400000, guid: 4141fb858b3f29543a2de2e0a3d1cbef, type: 2}
-  _updateZoneStatus: 0
+  _updateZoneStatus: 1
   _isSubjectPlayer: 1
 --- !u!65 &133232665
 BoxCollider:
@@ -48545,7 +48545,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _linkedMissionCondition: {fileID: 11400000, guid: 3022be30352f3724a84aa6ef460f2e97, type: 2}
-  _updateZoneStatus: 0
+  _updateZoneStatus: 1
   _isSubjectPlayer: 1
 --- !u!65 &821623704
 BoxCollider:
@@ -89191,7 +89191,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _linkedMissionCondition: {fileID: 11400000, guid: dce4fa352c3491245b4ffdafbbaf1b15, type: 2}
-  _updateZoneStatus: 0
+  _updateZoneStatus: 1
   _isSubjectPlayer: 0
 --- !u!65 &1527628465
 BoxCollider:
@@ -111979,7 +111979,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _linkedMissionCondition: {fileID: 11400000, guid: 742b63e284fe948428c9e42e9aaa03db, type: 2}
-  _updateZoneStatus: 0
+  _updateZoneStatus: 1
   _isSubjectPlayer: 0
 --- !u!65 &1804744506
 BoxCollider:
