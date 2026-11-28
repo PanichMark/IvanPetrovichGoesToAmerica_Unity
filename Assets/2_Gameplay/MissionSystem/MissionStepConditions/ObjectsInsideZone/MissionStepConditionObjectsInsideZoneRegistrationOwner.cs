@@ -32,6 +32,7 @@ public class MissionStepConditionObjectsInsideZoneRegistrationOwner : MonoBehavi
 	{
 		if (_linkedMissionCondition is MissionStepConditionObjectsInsideZone condition)
 		{
+		
 			condition.RegisterTrackedSubject(subject);
 		}
 	}
@@ -46,7 +47,7 @@ public class MissionStepConditionObjectsInsideZoneRegistrationOwner : MonoBehavi
 			if (target != null)
 			{
 				condition.ReportSubjectEntered(target); // Условие получит именно тот объект, где лежит скрипт
-				Debug.Log(_missionsManager.ActiveMission.MissionSteps[_missionsManager.CurrentStepIndex].Conditions[0].GetType());
+				//Debug.Log(_missionsManager.ActiveMission.MissionSteps[_missionsManager.CurrentStepIndex].Conditions[0].GetType());
 			}
 
 			

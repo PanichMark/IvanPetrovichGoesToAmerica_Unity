@@ -42,7 +42,15 @@ public class MissionStepConditionObjectsInsideZone : MissionStepConditionAbstrac
 		// Защита от дубликатов при многократных стартах в редакторе
 		if (!_registeredObjects.Contains(obj))
 		{
+			Debug.Log("---");
+			Debug.Log(this.name);
+			Debug.Log(obj.name);
+			
+
 			_registeredObjects.Add(obj);
+
+			Debug.Log(_registeredObjects.Count);
+			Debug.Log("---");
 			//Debug.Log($"[Условие][Init] Зарегистрирован Required-объект: {obj.name}. Всего в списке ожидания: {_registeredObjects.Count}");
 		}
 	}
@@ -69,7 +77,7 @@ public class MissionStepConditionObjectsInsideZone : MissionStepConditionAbstrac
 			{
 				OnStepConditionProgressUpdated?.Invoke(_objectsCurrentlyInside.Count, _registeredObjects.Count);
 			}
-			//Debug.Log($"[Условие][Вход] Объект: {obj.name}. Внутри: {_objectsCurrentlyInside.Count}/{_registeredObjects.Count}. Осталось: {remaining}");
+			Debug.Log($"[Условие][Вход] Объект: {obj.name}. Внутри: {_objectsCurrentlyInside.Count}/{_registeredObjects.Count}. Осталось: {remaining}");
 
 			if (remaining == 0 && _registeredObjects.Count > 0)
 			{

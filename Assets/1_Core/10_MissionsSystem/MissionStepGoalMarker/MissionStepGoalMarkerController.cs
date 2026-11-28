@@ -60,7 +60,7 @@ public class MissionStepGoalMarkerController : MonoBehaviour
 			//Debug.Log("NULL EMPTY");
 			_imageMissionGoalMarker.SetActive(false);
 			_gameObjectMissionGoal = null;
-			yield return null;
+			yield break;
 		}
 		//Debug.Log("FIND 222222");
 		if (_currentMissionStepCache.ShowMissionMarker == false)
@@ -69,7 +69,7 @@ public class MissionStepGoalMarkerController : MonoBehaviour
 			//Debug.Log(_currentMissionStepCache.ShowMissionMarker);
 			_imageMissionGoalMarker.SetActive(false);
 			_gameObjectMissionGoal = null;
-			yield return null;
+			yield break;
 		}
 		//Debug.Log("FIND 3333333");
 		_imageMissionGoalMarker.SetActive(true);
@@ -85,7 +85,7 @@ public class MissionStepGoalMarkerController : MonoBehaviour
 		if (_currentMissionStepCache.MissionStepGoalMarkerObject != null)
 		{
 			_gameObjectMissionGoal = _currentMissionStepCache.MissionStepGoalMarkerObject;
-			yield return null;
+			yield break;
 		}
 		else
 		{
