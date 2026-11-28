@@ -2,7 +2,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-public class PauseSubMenuSettingsGameDifficultyController : MonoBehaviour
+public class MenuPauseSubmenuSettingsGameDifficultyController : MonoBehaviour
 {
 	private MenuPauseSubmenuSettingsSectionGeneralController _pauseSubMenuSettingsSectionGeneralController;
 	private LocalizationManager _localizationManager;

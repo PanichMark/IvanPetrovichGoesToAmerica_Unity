@@ -102,7 +102,7 @@ public class BootstrapSubProcessMenuSystem
 
 	public MenuPauseSubmenuSettingsSectionControlsController PauseSubMenuSettingsSectionControlsController {  get; private set; }
 
-	private PauseSubMenuSettingsGameDifficultyController _pauseSubMenuSettingsGameDifficultyController;
+	private MenuPauseSubmenuSettingsGameDifficultyController _pauseSubMenuSettingsGameDifficultyController;
 	private GameObject _canvasPauseSubMenuSettingsGameDifficultyController;
 
 
@@ -218,7 +218,7 @@ public class BootstrapSubProcessMenuSystem
 		//_pauseSubMenuAppearanceController = _gameObjectBootstrapMenuSystem.AddComponent<PauseSubMenuAppearanceController>();
 		PauseSubMenuSettingsController = _gameObjectBootstrapMenuSystem.AddComponent<MenuPauseSubmenuSettingsController>();
 		PauseSubMenuSettingsSectionGeneralController = _gameObjectBootstrapMenuSystem.AddComponent<MenuPauseSubmenuSettingsSectionGeneralController>();
-		_pauseSubMenuSettingsGameDifficultyController = _gameObjectBootstrapMenuSystem.AddComponent<PauseSubMenuSettingsGameDifficultyController>();
+		_pauseSubMenuSettingsGameDifficultyController = _gameObjectBootstrapMenuSystem.AddComponent<MenuPauseSubmenuSettingsGameDifficultyController>();
 		PauseSubMenuSettingsSectionControlsController = _gameObjectBootstrapMenuSystem.AddComponent<MenuPauseSubmenuSettingsSectionControlsController>();
 		PauseSubMenuSettingsSectionGraphicsController = _gameObjectBootstrapMenuSystem.AddComponent<MenuPauseSubmenuSettingsSectionGraphicsController>();
 		PauseSubMenuSettingsSectionAudioController = _gameObjectBootstrapMenuSystem.AddComponent<MenuPauseSubmenuSettingsSectionAudioController>();
@@ -434,7 +434,7 @@ public class BootstrapSubProcessMenuSystem
 			_localizationManager,
 			ViewModelJournalMenuSectionInventory);
 
-		ServiceLocator.Register<PauseSubMenuSettingsGameDifficultyController>(_pauseSubMenuSettingsGameDifficultyController);
+		ServiceLocator.Register<MenuPauseSubmenuSettingsGameDifficultyController>(_pauseSubMenuSettingsGameDifficultyController);
 		ServiceLocator.Register<MenuConfirmActionController>(PauseMenuConfirmActionController);
 		ServiceLocator.Register<MenuManager>(MenuManager);
 		ServiceLocator.Register<MenuPauseController>(PauseMenuController);

@@ -31,7 +31,7 @@ public class MainMenuDiegeticButtonController : MonoBehaviour
 
 	private PlayerCameraStateMachineController _playerCameraStateMachineController;
 	private MainMenuCanvasController _mainMenuCanvasController;
-	private PauseSubMenuSettingsGameDifficultyController _pauseSubMenuSettingsGameDifficultyController;
+	private MenuPauseSubmenuSettingsGameDifficultyController _pauseSubMenuSettingsGameDifficultyController;
 	private MainMenuInitialize _mainMenuInitialize;
 
 	public void Initialize(
@@ -74,7 +74,7 @@ public class MainMenuDiegeticButtonController : MonoBehaviour
 		_menuManager = ServiceLocator.Resolve<MenuManager>();
 		_playerCameraBlurFilter = ServiceLocator.Resolve<PlayerCameraVolumeController>();
 		_pauseSubMenuSettingsController = ServiceLocator.Resolve<MenuPauseSubmenuSettingsController>();
-		_pauseSubMenuSettingsGameDifficultyController = ServiceLocator.Resolve<PauseSubMenuSettingsGameDifficultyController>();
+		_pauseSubMenuSettingsGameDifficultyController = ServiceLocator.Resolve<MenuPauseSubmenuSettingsGameDifficultyController>();
 
 		if (_mainMenuDiegeticButtonsEnum == MainMenuDiegeticButtonsEnum.ChooseMission)
 		{
