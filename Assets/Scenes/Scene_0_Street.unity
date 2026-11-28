@@ -39235,6 +39235,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4023577473073585539, guid: 6b16561caf5d6fa4180ccb63691ce508, type: 3}
       insertIndex: -1
       addedObject: {fileID: 639967072}
+    - targetCorrespondingSourceObject: {fileID: 4023577473073585539, guid: 6b16561caf5d6fa4180ccb63691ce508, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 639967075}
   m_SourcePrefab: {fileID: 100100000, guid: 6b16561caf5d6fa4180ccb63691ce508, type: 3}
 --- !u!4 &639967068 stripped
 Transform:
@@ -39311,6 +39314,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _linkedMissionCondition: {fileID: 11400000, guid: 3811601f09fd4604e87ada5527661227, type: 2}
+--- !u!114 &639967075
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 639967069}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 399b61c6b1a8c3442b282430bd494638, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _owner: {fileID: 1527628464}
 --- !u!1 &640956703
 GameObject:
   m_ObjectHideFlags: 0
@@ -48062,7 +48078,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2316464135459723754, guid: 1d50634a2107a434d9e3aa91e028f684, type: 3}
       propertyPath: m_Speed
-      value: 3.5
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 2316464135459723754, guid: 1d50634a2107a434d9e3aa91e028f684, type: 3}
       propertyPath: m_Acceleration
@@ -79436,63 +79452,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1332841105}
   m_Mesh: {fileID: 3836384539533022527, guid: 756fc73fc11adf64198cace1773f6ed7, type: 3}
---- !u!1001 &1333889276
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 2240245639778405981, guid: cfedc860c94128c4c9eab453f48718fe, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 13.806954
-      objectReference: {fileID: 0}
-    - target: {fileID: 2240245639778405981, guid: cfedc860c94128c4c9eab453f48718fe, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.9999993
-      objectReference: {fileID: 0}
-    - target: {fileID: 2240245639778405981, guid: cfedc860c94128c4c9eab453f48718fe, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -8.101767
-      objectReference: {fileID: 0}
-    - target: {fileID: 2240245639778405981, guid: cfedc860c94128c4c9eab453f48718fe, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2240245639778405981, guid: cfedc860c94128c4c9eab453f48718fe, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2240245639778405981, guid: cfedc860c94128c4c9eab453f48718fe, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2240245639778405981, guid: cfedc860c94128c4c9eab453f48718fe, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2240245639778405981, guid: cfedc860c94128c4c9eab453f48718fe, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2240245639778405981, guid: cfedc860c94128c4c9eab453f48718fe, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2240245639778405981, guid: cfedc860c94128c4c9eab453f48718fe, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2549510235587133749, guid: cfedc860c94128c4c9eab453f48718fe, type: 3}
-      propertyPath: m_Name
-      value: MissionStepObejct_Mission_0.0_Step_20_Condition_ObjectInteracted_ShawarmaPickedUp
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: cfedc860c94128c4c9eab453f48718fe, type: 3}
 --- !u!1 &1334757694
 GameObject:
   m_ObjectHideFlags: 0
@@ -89187,7 +89146,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _linkedMissionCondition: {fileID: 11400000, guid: dce4fa352c3491245b4ffdafbbaf1b15, type: 2}
   _updateZoneStatus: 0
-  _isSubjectPlayer: 1
+  _isSubjectPlayer: 0
 --- !u!65 &1527628465
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -111955,7 +111914,7 @@ GameObject:
   - component: {fileID: 1804744506}
   - component: {fileID: 1804744505}
   m_Layer: 0
-  m_Name: TriggerInsideBistroGoPuChickenCage
+  m_Name: TriggerInsideBistroGoPutChickenCage
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -165742,4 +165701,3 @@ SceneRoots:
   - {fileID: 1527628466}
   - {fileID: 812264541}
   - {fileID: 509458}
-  - {fileID: 1333889276}

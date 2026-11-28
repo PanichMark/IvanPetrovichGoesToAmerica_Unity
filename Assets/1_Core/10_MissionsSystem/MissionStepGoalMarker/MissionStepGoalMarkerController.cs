@@ -1,5 +1,6 @@
 ﻿using UnityEngine;
 using UnityEngine.SceneManagement;
+using System.Collections;
 
 public class MissionStepGoalMarkerController : MonoBehaviour
 {
@@ -30,7 +31,7 @@ public class MissionStepGoalMarkerController : MonoBehaviour
 		_gameSceneManager = gameSceneManager;
 		_missionsManager.OnCurrentStepChanged += HandleStepChanged;
 		//HandleStepChanged();
-		_gameSceneManager.OnEndLoadingGameplayScene += CheckMissionStep;
+		_gameSceneManager.OnEndLoadingGameplayScene += HandleStepChanged;
 		//Invoke(nameof(RequestRecheck), 0.1f);
 
 		_markerHeight = _imageMissionGoalMarkerRectTransform.rect.height;
@@ -43,21 +44,23 @@ public class MissionStepGoalMarkerController : MonoBehaviour
 		//Debug.Log("STEP CHANGED");
 		UpdateCurrentStepCache();
 
-		FindActiveTargetObject();
+		StartCoroutine(FindActiveTargetObject());
 
 		//bool shouldBeVisible = targetObject != null;
 	}
 
 
-	private GameObject FindActiveTargetObject()
+	private IEnumerator FindActiveTargetObject()
 	{
+		yield return null; // wait for 1 frame to RunTIme instantiated MissionStep Goals GotSet as MarkerGoals!!!
+
 		//Debug.Log("FIND 1111");
 		if (_currentMissionStepCache == null)
 		{
 			//Debug.Log("NULL EMPTY");
 			_imageMissionGoalMarker.SetActive(false);
 			_gameObjectMissionGoal = null;
-			return null;
+			yield return null;
 		}
 		//Debug.Log("FIND 222222");
 		if (_currentMissionStepCache.ShowMissionMarker == false)
@@ -66,7 +69,7 @@ public class MissionStepGoalMarkerController : MonoBehaviour
 			//Debug.Log(_currentMissionStepCache.ShowMissionMarker);
 			_imageMissionGoalMarker.SetActive(false);
 			_gameObjectMissionGoal = null;
-			return null;
+			yield return null;
 		}
 		//Debug.Log("FIND 3333333");
 		_imageMissionGoalMarker.SetActive(true);
@@ -82,15 +85,15 @@ public class MissionStepGoalMarkerController : MonoBehaviour
 		if (_currentMissionStepCache.MissionStepGoalMarkerObject != null)
 		{
 			_gameObjectMissionGoal = _currentMissionStepCache.MissionStepGoalMarkerObject;
-			return _currentMissionStepCache.MissionStepGoalMarkerObject;
+			yield return null;
 		}
 		else
 		{
-			//Debug.Log($"!!!NO MARKER GAMEOBJECT!!! IN {_currentMissionStepCache}");
+			Debug.Log($"!!!NO MARKER GAMEOBJECT!!! IN {_currentMissionStepCache}");
 		}
 
 		//Debug.Log("[MissionMarker] Активных целей для отслеживания не найдено.");
-		return null;
+		yield return null;
 	}
 
 	private void Update()
@@ -169,12 +172,6 @@ public class MissionStepGoalMarkerController : MonoBehaviour
 		}
 
 		_imageMissionGoalMarkerRectTransform.anchoredPosition = new Vector2(xPos, yPos);
-	}
-
-	public void CheckMissionStep()
-	{
-		//Debug.Log("[MissionMarker] Checking for MissionStep Objective");
-		HandleStepChanged();
 	}
 
 	private void UpdateCurrentStepCache()
