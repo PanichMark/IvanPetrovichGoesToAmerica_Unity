@@ -52,7 +52,7 @@ public class MissionStepConditionObjectsInsideZone : MissionStepConditionAbstrac
 		
 		
 		_updateZoneStatus = shouldUpdateZoneStatus;
-		_stepConditionOwner = zoneObj;
+		//_stepConditionOwner = zoneObj;
 		//Debug.Log($"[Условие][Init] Владелец (ZoneMain) зафиксирован: {_stepConditionOwner.name}");
 	}
 

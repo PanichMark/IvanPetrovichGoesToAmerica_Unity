@@ -5,7 +5,7 @@ public abstract class MissionStepConditionAbstract : ScriptableObject
 	[SerializeField] protected int GoToNextStep;
 
 
-	protected GameObject _stepConditionOwner;
+	//protected GameObject _stepConditionOwner;
 	protected bool _isConditionMet;
 	public bool IsConditionMet => _isConditionMet;
 
@@ -16,7 +16,7 @@ public abstract class MissionStepConditionAbstract : ScriptableObject
 	public bool IsActive => _missionStepAbstract.IsCurrentStep;
 	public void RegisterOwner(GameObject owner)
 	{
-		_stepConditionOwner = owner;
+		//_stepConditionOwner = owner;
 		_missionsManager = ServiceLocator.Resolve<MissionsManager>();
 	}
 

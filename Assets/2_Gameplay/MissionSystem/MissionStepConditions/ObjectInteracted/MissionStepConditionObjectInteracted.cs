@@ -20,9 +20,11 @@ public class MissionStepConditionObjectInteracted : MissionStepConditionAbstract
 	public void OnPlayerInteracted(GameObject interactedObject)
 	{
 		// Проверяем, что у нас есть владелец и что взаимодействовали именно с ним
-		if (_stepConditionOwner != null && interactedObject == _stepConditionOwner && !_isConditionMet && IsActive)
+		if ( !_isConditionMet && IsActive)
 		{
 			_isConditionMet = true;
+
+			Debug.Log(GoToNextStep);
 			_missionStepAbstract.OnStepCompleted(GoToNextStep);
 			//Debug.Log($"[Условие] Взаимодействие с {_stepConditionOwner.name} засчитано.");
 			//NotifyMissionManagerOnStepCompletion(); // Сообщаем менеджеру о завершении шага
