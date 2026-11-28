@@ -15,7 +15,7 @@ public class MenuPauseSubmenuSaveController : MonoBehaviour
 	private JsonSaveLoadController _saveLoadController;
 	private MenuPauseController _pauseMenuController;
 
-	private ViewModelPauseSubMenuSave _viewModelPauseSubMenuSave;
+	private ViewModelMenuPauseSubmenuSave _viewModelPauseSubMenuSave;
 
 	private GameObject _canvasPauseSubMenuSave;
 
@@ -57,7 +57,7 @@ public class MenuPauseSubmenuSaveController : MonoBehaviour
 		MenuPauseController pauseMenuController,
 		GameScenesList gameScenesList,
 		GameObject canvasPauseSubMenuSave,
-		ViewModelPauseSubMenuSave viewModelPauseSubMenuSave)
+		ViewModelMenuPauseSubmenuSave viewModelPauseSubMenuSave)
 	{
 		_bootstrap = bootstrap;
 		_localizationManager = localizationManager;

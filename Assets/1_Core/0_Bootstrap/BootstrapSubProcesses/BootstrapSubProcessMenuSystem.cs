@@ -14,48 +14,48 @@ public class BootstrapSubProcessMenuSystem
 	private GameObject _canvasBootstrapSignTermsAndConditions;
 	private GameObject _canvasJournalMenu;
 	public MenuJournalController JournalMenuController { get; private set; }
-	private ViewModelJournalMenu _viewModelJournalMenu;
+	private ViewModelMenuJournal _viewModelJournalMenu;
 	private GameplayCanvases _gameplayCanvases;
 
-	public ViewModelJournalMenuSectionInventory ViewModelJournalMenuSectionInventory { get; private set; }
-	private ViewModelJournalMenuSectionMissionInfo _viewModelJournalMenuSectionMissionInfo;
+	public ViewModelMenuJournalSectionInventory ViewModelJournalMenuSectionInventory { get; private set; }
+	private ViewModelMenuJournalSectionMissionInfo _viewModelJournalMenuSectionMissionInfo;
 	//private ViewModelJournalMenuSectionStatistics _viewModelJournalMenuSectionStatistics;
 	//private ViewModelJournalMenuSectionSkillTree _viewModelJournalMenuSectionSkillTree;
 	public MenuJournalSectionMissionInfoController JournalMenuSectionMissionInfoController { get; private set; }
 	public MenuJournalSectionInventoryController JournalMenuSectionInventoryController { get; private set; }
 	public ViewModelBootstrapSignTermsAndConditions ViewModelBootstrapSignTermsAndConditions { get; private set; }
-	public ViewModelSavingProcess ViewModelSavingProcess { get; private set; }
-	public ViewModelMainMenuChooseMission ViewModelMainMenuChooseMission { get; private set; }
+	public ViewModelHUDsavingProcess ViewModelSavingProcess { get; private set; }
+	public ViewModelMenuMainChooseMission ViewModelMainMenuChooseMission { get; private set; }
 	private HUDsavingProcessController _savingProcessController;
-	public ViewModelPauseMenu ViewModelPauseMenu {  get; private set; }
-	private ViewModelPauseSubMenuSave _viewModelPauseSubMenuSave;
-	private ViewModelPauseSubMenuLoad _viewModelPauseSubMenuLoad;
-	private ViewModelPauseSubMenuAppearance _viewModelPauseSubMenuAppearance;
-	private ViewModelPauseSubMenuTutorial _viewModelPauseSubMenuTutorial;
-	private ViewModelPauseSubMenuSettings _viewModelPauseSubMenuSettings;
-	private ViewModelPauseMenuConfirmAction _viewModelPauseMenuConfirmAction;
-	private ViewModelMainMenuReadNews _viewModelMainMenuReadNews;
+	public ViewModelMenuPause ViewModelPauseMenu {  get; private set; }
+	private ViewModelMenuPauseSubmenuSave _viewModelPauseSubMenuSave;
+	private ViewModelMenuPauseSubmenuLoad _viewModelPauseSubMenuLoad;
+	private ViewModelMenuPauseSubmenuAppearance _viewModelPauseSubMenuAppearance;
+	private ViewModelMenuPauseSubmenuTutorial _viewModelPauseSubMenuTutorial;
+	private ViewModelMenuPauseSubmenuSettings _viewModelPauseSubMenuSettings;
+	private ViewModelMenuConfirmAction _viewModelPauseMenuConfirmAction;
+	private ViewModelMenuMainReadNews _viewModelMainMenuReadNews;
 	private GameObject _canvasSavingProcess;
 	public HUDmissionsController HUDmissionsController { get; private set; }
 	private GameObject _canvasMenuChooseFirstLanguage;
-	public ViewModelHUDMission ViewModelHUDMission { get; private set; }
+	public ViewModelHUDmission ViewModelHUDMission { get; private set; }
 	public ViewModelMenuWeaponWheel ViewModelWeaponWheel { get; private set; }
-	public ViewModelHUDHealthAndMana ViewModelHUDhealthAndMana {  get; private set; }
-	public ViewModelHUDWeapons ViewModelHUDAmmo {  get; private set; }
-	public ViewModelHUDInteraction ViewModelHUDInteraction { get; private set; }
+	public ViewModelHUDhealthAndMana ViewModelHUDhealthAndMana {  get; private set; }
+	public ViewModelHUDweapons ViewModelHUDAmmo {  get; private set; }
+	public ViewModelHUDinteraction ViewModelHUDInteraction { get; private set; }
 	public ViewModelMenuNote ViewModelMenuNote { get; private set; }
-	public ViewModelMenuLockpickMechanical ViewModelMenuLockpickMechanical { get; private set; }
-	public ViewModelMenuLockpickElectronic ViewModelMenuLockpickElectronic { get; private set; }
+	public ViewModelMenuLockMechanical ViewModelMenuLockpickMechanical { get; private set; }
+	public ViewModelMenuLockElectronic ViewModelMenuLockpickElectronic { get; private set; }
 	public ViewModelMenuDialogue ViewModelMenuDialogue { get; private set; }
 
 	public ViewModelMenuCutscene ViewModelMenuCutscene { get; private set; }
 	public ViewModelBootstrapChooseFirstLanguage ViewModelMenuChooseFirstLanguage { get; private set; }
 
-	private ViewModelPauseSubMenuSettingsSectionGeneral _viewModelPauseSubMenuSettingsSectionGeneral;
-	private ViewModelPauseSubMenuSettingsGameDifficultyController _viewModelPauseSubMenuSettingsGameDifficultyController;
-	private ViewModelPauseSubMenuSettingsSectionControls _viewModelPauseSubMenuSettingsSectionControls;
-	private ViewModelPauseSubMenuSettingsSectionGraphics _viewModelPauseSubMenuSettingsSectionGraphics;
-	public ViewModelPauseSubMenuSettingsSectionAudio ViewModelPauseSubMenuSettingsSectionAudio { get; private set; }
+	private ViewModelMenuPauseSubmenuSettingsSectionGeneral _viewModelPauseSubMenuSettingsSectionGeneral;
+	private ViewModelMenuPauseSubmenuSettingsGameDifficultyController _viewModelPauseSubMenuSettingsGameDifficultyController;
+	private ViewModelMenuPauseSubmenuSettingsSectionControls _viewModelPauseSubMenuSettingsSectionControls;
+	private ViewModelMenuPauseSubmenuSettingsSectionGraphics _viewModelPauseSubMenuSettingsSectionGraphics;
+	public ViewModelMenuPauseSubmenuSettingsSectionAudio ViewModelPauseSubMenuSettingsSectionAudio { get; private set; }
 	
 	private GameController _gameController;
 	private IInputDevice _inputDevice;
@@ -243,37 +243,37 @@ public class BootstrapSubProcessMenuSystem
 
 		ViewModelMenuChooseFirstLanguage = new ViewModelBootstrapChooseFirstLanguage(_bootstrap, _canvasMenuChooseFirstLanguage);
 
-		ViewModelPauseMenu = new ViewModelPauseMenu(_bootstrap, _canvasPauseMenu);
-		_viewModelPauseSubMenuSave = new ViewModelPauseSubMenuSave(_bootstrap, _canvasPauseSubMenuSave);
-		_viewModelPauseSubMenuLoad = new ViewModelPauseSubMenuLoad(_bootstrap, _canvasPauseSubMenuLoad);
+		ViewModelPauseMenu = new ViewModelMenuPause(_bootstrap, _canvasPauseMenu);
+		_viewModelPauseSubMenuSave = new ViewModelMenuPauseSubmenuSave(_bootstrap, _canvasPauseSubMenuSave);
+		_viewModelPauseSubMenuLoad = new ViewModelMenuPauseSubmenuLoad(_bootstrap, _canvasPauseSubMenuLoad);
 		//_viewModelPauseSubMenuAppearance = new ViewModelPauseSubMenuAppearance(_bootstrap, _canvasPauseSubMenuAppearance);
-		_viewModelPauseSubMenuTutorial = new ViewModelPauseSubMenuTutorial(_bootstrap, _canvasPauseSubMenuTutorial);
-		_viewModelPauseSubMenuSettings = new ViewModelPauseSubMenuSettings(_bootstrap, _canvasPauseSubMenuSettings);
-		_viewModelPauseSubMenuSettingsGameDifficultyController = new ViewModelPauseSubMenuSettingsGameDifficultyController(_bootstrap, _canvasPauseSubMenuSettingsGameDifficultyController);
-		_viewModelPauseMenuConfirmAction = new ViewModelPauseMenuConfirmAction(_bootstrap, _canvasMenuConfirmAction);
-		_viewModelMainMenuReadNews = new ViewModelMainMenuReadNews(_bootstrap, _canvasMainMenuReadNews);
-		ViewModelHUDhealthAndMana = new ViewModelHUDHealthAndMana(_bootstrap, _canvasHUDhealthAndMana);
-		ViewModelHUDAmmo = new ViewModelHUDWeapons(_bootstrap, CanvasHUDammo);
+		_viewModelPauseSubMenuTutorial = new ViewModelMenuPauseSubmenuTutorial(_bootstrap, _canvasPauseSubMenuTutorial);
+		_viewModelPauseSubMenuSettings = new ViewModelMenuPauseSubmenuSettings(_bootstrap, _canvasPauseSubMenuSettings);
+		_viewModelPauseSubMenuSettingsGameDifficultyController = new ViewModelMenuPauseSubmenuSettingsGameDifficultyController(_bootstrap, _canvasPauseSubMenuSettingsGameDifficultyController);
+		_viewModelPauseMenuConfirmAction = new ViewModelMenuConfirmAction(_bootstrap, _canvasMenuConfirmAction);
+		_viewModelMainMenuReadNews = new ViewModelMenuMainReadNews(_bootstrap, _canvasMainMenuReadNews);
+		ViewModelHUDhealthAndMana = new ViewModelHUDhealthAndMana(_bootstrap, _canvasHUDhealthAndMana);
+		ViewModelHUDAmmo = new ViewModelHUDweapons(_bootstrap, CanvasHUDammo);
 		ViewModelWeaponWheel = new ViewModelMenuWeaponWheel(_bootstrap, CanvasMenuWeaponWheel);
-		ViewModelHUDMission = new ViewModelHUDMission(_bootstrap, _canvasHUDmission);
-		ViewModelSavingProcess = new ViewModelSavingProcess(_bootstrap, _canvasSavingProcess);
-		ViewModelHUDInteraction = new ViewModelHUDInteraction(_bootstrap, CanvasHUDinteraction);
+		ViewModelHUDMission = new ViewModelHUDmission(_bootstrap, _canvasHUDmission);
+		ViewModelSavingProcess = new ViewModelHUDsavingProcess(_bootstrap, _canvasSavingProcess);
+		ViewModelHUDInteraction = new ViewModelHUDinteraction(_bootstrap, CanvasHUDinteraction);
 		ViewModelMenuNote = new ViewModelMenuNote(_bootstrap, _canvasMenuNote);
-		ViewModelMenuLockpickMechanical = new ViewModelMenuLockpickMechanical(_bootstrap, _canvasMenuLockpickMechanical);
-		ViewModelMenuLockpickElectronic = new ViewModelMenuLockpickElectronic(_bootstrap, _canvasMenuLockpickElectronic);
+		ViewModelMenuLockpickMechanical = new ViewModelMenuLockMechanical(_bootstrap, _canvasMenuLockpickMechanical);
+		ViewModelMenuLockpickElectronic = new ViewModelMenuLockElectronic(_bootstrap, _canvasMenuLockpickElectronic);
 		ViewModelMenuDialogue = new ViewModelMenuDialogue(_bootstrap, _canvasMenuDialogue);
 		ViewModelMenuCutscene = new ViewModelMenuCutscene(_bootstrap, _canvasMenuCutscene);
 		ViewModelBootstrapSignTermsAndConditions = new ViewModelBootstrapSignTermsAndConditions(_bootstrap, _canvasBootstrapSignTermsAndConditions);
-		ViewModelMainMenuChooseMission = new ViewModelMainMenuChooseMission(_bootstrap, _canvasMainMenuChooseMission);
+		ViewModelMainMenuChooseMission = new ViewModelMenuMainChooseMission(_bootstrap, _canvasMainMenuChooseMission);
 
-		_viewModelPauseSubMenuSettingsSectionGeneral = new ViewModelPauseSubMenuSettingsSectionGeneral(_bootstrap, _canvasPauseSubMenuSettings);
-		_viewModelPauseSubMenuSettingsSectionControls = new ViewModelPauseSubMenuSettingsSectionControls(_bootstrap, _canvasPauseSubMenuSettings);
-		_viewModelPauseSubMenuSettingsSectionGraphics = new ViewModelPauseSubMenuSettingsSectionGraphics(_bootstrap, _canvasPauseSubMenuSettings);
-		ViewModelPauseSubMenuSettingsSectionAudio = new ViewModelPauseSubMenuSettingsSectionAudio(_bootstrap, _canvasPauseSubMenuSettings);
+		_viewModelPauseSubMenuSettingsSectionGeneral = new ViewModelMenuPauseSubmenuSettingsSectionGeneral(_bootstrap, _canvasPauseSubMenuSettings);
+		_viewModelPauseSubMenuSettingsSectionControls = new ViewModelMenuPauseSubmenuSettingsSectionControls(_bootstrap, _canvasPauseSubMenuSettings);
+		_viewModelPauseSubMenuSettingsSectionGraphics = new ViewModelMenuPauseSubmenuSettingsSectionGraphics(_bootstrap, _canvasPauseSubMenuSettings);
+		ViewModelPauseSubMenuSettingsSectionAudio = new ViewModelMenuPauseSubmenuSettingsSectionAudio(_bootstrap, _canvasPauseSubMenuSettings);
 
-		_viewModelJournalMenu = new ViewModelJournalMenu(_bootstrap, _canvasJournalMenu);
-		ViewModelJournalMenuSectionInventory  = new ViewModelJournalMenuSectionInventory(_bootstrap, _canvasJournalMenu);
-		_viewModelJournalMenuSectionMissionInfo = new ViewModelJournalMenuSectionMissionInfo(_bootstrap, _canvasJournalMenu);
+		_viewModelJournalMenu = new ViewModelMenuJournal(_bootstrap, _canvasJournalMenu);
+		ViewModelJournalMenuSectionInventory  = new ViewModelMenuJournalSectionInventory(_bootstrap, _canvasJournalMenu);
+		_viewModelJournalMenuSectionMissionInfo = new ViewModelMenuJournalSectionMissionInfo(_bootstrap, _canvasJournalMenu);
 		//_viewModelJournalMenuSectionStatistics = new ViewModelJournalMenuSectionStatistics(_bootstrap, _canvasJournalMenu);
 
 
@@ -447,14 +447,14 @@ public class BootstrapSubProcessMenuSystem
 
 		ServiceLocator.Register<ViewModelMenuDialogue>(ViewModelMenuDialogue);
 
-		ServiceLocator.Register<ViewModelMainMenuChooseMission>(ViewModelMainMenuChooseMission);
-		ServiceLocator.Register<ViewModelMainMenuReadNews>(_viewModelMainMenuReadNews);
+		ServiceLocator.Register<ViewModelMenuMainChooseMission>(ViewModelMainMenuChooseMission);
+		ServiceLocator.Register<ViewModelMenuMainReadNews>(_viewModelMainMenuReadNews);
 		ServiceLocator.Register<ViewModelMenuCutscene>(ViewModelMenuCutscene);
 		ServiceLocator.Register<ViewModelMenuNote>(ViewModelMenuNote);
-		ServiceLocator.Register<ViewModelMenuLockpickMechanical>(ViewModelMenuLockpickMechanical);
-		ServiceLocator.Register<ViewModelMenuLockpickElectronic>(ViewModelMenuLockpickElectronic);
-		ServiceLocator.Register<ViewModelHUDWeapons>(ViewModelHUDAmmo);
-		ServiceLocator.Register<ViewModelHUDInteraction>(ViewModelHUDInteraction);
+		ServiceLocator.Register<ViewModelMenuLockMechanical>(ViewModelMenuLockpickMechanical);
+		ServiceLocator.Register<ViewModelMenuLockElectronic>(ViewModelMenuLockpickElectronic);
+		ServiceLocator.Register<ViewModelHUDweapons>(ViewModelHUDAmmo);
+		ServiceLocator.Register<ViewModelHUDinteraction>(ViewModelHUDInteraction);
 
 		yield break;
 	}

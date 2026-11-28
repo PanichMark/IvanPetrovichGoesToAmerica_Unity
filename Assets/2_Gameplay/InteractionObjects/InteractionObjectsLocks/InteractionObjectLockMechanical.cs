@@ -51,7 +51,7 @@ public class InteractionObjectLockMechanical : InteractionObjectLockAbstract
 	private GameObject _canvasLockMechanical;
 
 
-	private ViewModelMenuLockpickMechanical _viewModelMenuLockpickMechanical;
+	private ViewModelMenuLockMechanical _viewModelMenuLockpickMechanical;
 	private void Awake()
 	{
 		if (_lockType == InteractionObjectLockMechanicalTypes.Easy)
@@ -74,7 +74,7 @@ public class InteractionObjectLockMechanical : InteractionObjectLockAbstract
 		}
 
 		_bootstrap = ServiceLocator.Resolve<Bootstrap>();
-		_viewModelMenuLockpickMechanical = ServiceLocator.Resolve<ViewModelMenuLockpickMechanical>();
+		_viewModelMenuLockpickMechanical = ServiceLocator.Resolve<ViewModelMenuLockMechanical>();
 	_gameCanvasesList = ServiceLocator.Resolve<GameplayCanvases>();
 		_canvasLockMechanical = _gameCanvasesList.CanvasLockMechanical;
 

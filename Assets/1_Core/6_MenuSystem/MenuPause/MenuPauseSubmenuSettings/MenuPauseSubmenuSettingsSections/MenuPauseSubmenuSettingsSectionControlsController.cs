@@ -56,7 +56,7 @@ public class MenuPauseSubmenuSettingsSectionControlsController : MonoBehaviour
 		LocalizationManager localizationManager,
 		PlayerPrefsSettingsController playerPrefsSettingsController,
 		MenuPauseController pauseMenuController,
-		ViewModelPauseSubMenuSettingsSectionControls viewModelPauseSubMenuSettings)
+		ViewModelMenuPauseSubmenuSettingsSectionControls viewModelPauseSubMenuSettings)
 	{
 		_localizationManager = localizationManager;
 		_playerPrefsSettingsController = playerPrefsSettingsController;

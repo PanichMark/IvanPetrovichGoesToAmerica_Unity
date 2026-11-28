@@ -111,7 +111,7 @@ public class MenuPauseSubmenuSettingsSectionGeneralController : MonoBehaviour
 		MenuManager menuManager,
 		MenuPauseController pausedMenuController,
 		MenuPauseSubmenuSettingsController pauseSubMenuSettingsController,
-		ViewModelPauseSubMenuSettingsSectionGeneral viewModelPauseSubMenuSettings)
+		ViewModelMenuPauseSubmenuSettingsSectionGeneral viewModelPauseSubMenuSettings)
 	{
 		_bootstrap = bootstrap;
 		_gameController = gameController;

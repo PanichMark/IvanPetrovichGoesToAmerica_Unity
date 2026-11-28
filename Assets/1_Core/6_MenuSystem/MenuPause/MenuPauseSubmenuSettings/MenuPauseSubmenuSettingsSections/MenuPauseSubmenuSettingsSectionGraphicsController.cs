@@ -43,7 +43,7 @@ public class MenuPauseSubmenuSettingsSectionGraphicsController : MonoBehaviour
 		LocalizationManager localizationManager,
 		PlayerPrefsSettingsController playerPrefsSettingsController,
 		GameScenesManager gameScenesManager,
-		ViewModelPauseSubMenuSettingsSectionGraphics viewModelPauseSubMenuSettingsSectionGraphics)
+		ViewModelMenuPauseSubmenuSettingsSectionGraphics viewModelPauseSubMenuSettingsSectionGraphics)
 	{
 		_bootstrap = bootstrap;
 		_gameScenesManager = gameScenesManager;

@@ -18,7 +18,7 @@ public class HUDhealthAndManaController : MonoBehaviour
 		MenuManager menuManager,
 		MenuPauseSubmenuSettingsSectionGeneralController pauseSubMenuSettingsSectionGeneralController,
 		GameObject canvasHUDPlayerResources,
-		ViewModelHUDHealthAndMana viewModelHUDHealthAndMana)
+		ViewModelHUDhealthAndMana viewModelHUDHealthAndMana)
     {
         _gameSceneManager = gameSceneManager;
         _menuManager = menuManager;

@@ -29,7 +29,7 @@ public class HUDmissionsController : MonoBehaviour
 		MenuManager menuManager,
 		MenuPauseSubmenuSettingsSectionGeneralController pauseSubMenuSettingsSectionGeneralController,
 		GameObject canvasHUDmissions,
-		ViewModelHUDMission viewModelHUDMission)
+		ViewModelHUDmission viewModelHUDMission)
 	{
 		_gameController = gameController;
 		_localizationManager = localizationManager;

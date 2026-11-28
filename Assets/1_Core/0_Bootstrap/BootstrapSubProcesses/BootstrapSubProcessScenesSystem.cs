@@ -10,7 +10,7 @@ public class BootstrapSubProcessScenesSystem
 	private LocalizationManager _localizationManager;
 	private GameObject _canvasSceneLoadingScreen;
 	public GameScenesManager GameSceneManager { get; private set; }
-	private ViewModelSceneLoadingScreen _viewModelSceneLoadingScreen;
+	private ViewModelLoadingScreen _viewModelSceneLoadingScreen;
 	public BootstrapSubProcessScenesSystem(
 		Bootstrap bootstrap,
 		GameController gameController,
@@ -28,7 +28,7 @@ public class BootstrapSubProcessScenesSystem
 		_gameObjectBootstrapGameSceneSystem = new GameObject("Bootstrap_GameSceneSystem");
 		GameSceneManager = _gameObjectBootstrapGameSceneSystem.AddComponent<GameScenesManager>();
 
-		_viewModelSceneLoadingScreen = new ViewModelSceneLoadingScreen(_bootstrap, _canvasSceneLoadingScreen);
+		_viewModelSceneLoadingScreen = new ViewModelLoadingScreen(_bootstrap, _canvasSceneLoadingScreen);
 
 		GameSceneManager.Initialize(
 			_gameController,

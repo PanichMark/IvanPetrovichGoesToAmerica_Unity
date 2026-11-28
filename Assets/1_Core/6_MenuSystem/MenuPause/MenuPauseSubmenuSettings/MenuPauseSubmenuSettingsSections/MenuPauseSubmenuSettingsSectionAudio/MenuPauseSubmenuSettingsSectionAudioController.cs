@@ -84,7 +84,7 @@ public class MenuPauseSubmenuSettingsSectionAudioController : MonoBehaviour
 		LocalizationManager localizationManager,
 		PlayerPrefsSettingsController playerPrefsSettingsController,
 		MenuPauseController pauseMenuController,
-		ViewModelPauseSubMenuSettingsSectionAudio viewModelPauseSubMenuSettingsAudio,
+		ViewModelMenuPauseSubmenuSettingsSectionAudio viewModelPauseSubMenuSettingsAudio,
 		AudioMixer audioMixer)
 	{
 		_bootstrap = bootstrap;

@@ -51,7 +51,7 @@ public class MenuPauseController : MonoBehaviour
 		MenuManager menuManager,
 		MenuBackgroundController menuBackgroundController,
 		GameObject canvasPauseMenu,
-		ViewModelPauseMenu viewModelPauseMenu)
+		ViewModelMenuPause viewModelPauseMenu)
 	{
 		_bootstrap = bootstrap;
 		_gameController = gameController;

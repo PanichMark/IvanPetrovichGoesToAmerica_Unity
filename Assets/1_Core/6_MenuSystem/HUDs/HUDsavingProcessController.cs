@@ -9,7 +9,7 @@ public class HUDsavingProcessController : MonoBehaviour
 	public void Initialize(
 		JsonSaveLoadController saveLoadController,
 		GameObject canvasSavingProcess,
-		ViewModelSavingProcess viewModelSavingProcess)
+		ViewModelHUDsavingProcess viewModelSavingProcess)
 	{
 		_saveLoadController = saveLoadController;
 		_canvasSavingProcess = canvasSavingProcess;

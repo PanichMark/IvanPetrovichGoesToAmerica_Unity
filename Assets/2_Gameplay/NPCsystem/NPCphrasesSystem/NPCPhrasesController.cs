@@ -28,7 +28,7 @@ public class NPCphrasesController : MonoBehaviour
 	private GameObject _NPCphrasesText;
 	private TextMeshProUGUI _NPCphrasesTextComponent;
 
-	private ViewModelHUDInteraction _viewModelHUDInteraction;
+	private ViewModelHUDinteraction _viewModelHUDInteraction;
 
 	private NPCphrasesData _NPCphrasesDefaultData;
 	private NPCphrasesData _NPCphrasesInterestedData;
@@ -56,7 +56,7 @@ public class NPCphrasesController : MonoBehaviour
 
 		_localizationManager = ServiceLocator.Resolve<LocalizationManager>();
 
-		_viewModelHUDInteraction = ServiceLocator.Resolve<ViewModelHUDInteraction>();
+		_viewModelHUDInteraction = ServiceLocator.Resolve<ViewModelHUDinteraction>();
 		_NPCphrasesText = _viewModelHUDInteraction.TextPhraseLine;
 		_NPCphrasesTextComponent = _NPCphrasesText.GetComponent<TextMeshProUGUI>();
 
@@ -83,7 +83,7 @@ public class NPCphrasesController : MonoBehaviour
 
 		_localizationManager = ServiceLocator.Resolve<LocalizationManager>();
 
-		_viewModelHUDInteraction = ServiceLocator.Resolve<ViewModelHUDInteraction>();
+		_viewModelHUDInteraction = ServiceLocator.Resolve<ViewModelHUDinteraction>();
 		_NPCphrasesText = _viewModelHUDInteraction.TextPhraseLine;
 		_NPCphrasesTextComponent = _NPCphrasesText.GetComponent<TextMeshProUGUI>();
 
@@ -112,7 +112,7 @@ public class NPCphrasesController : MonoBehaviour
 
 		_localizationManager = ServiceLocator.Resolve<LocalizationManager>();
 
-		_viewModelHUDInteraction = ServiceLocator.Resolve<ViewModelHUDInteraction>();
+		_viewModelHUDInteraction = ServiceLocator.Resolve<ViewModelHUDinteraction>();
 		_NPCphrasesText = _viewModelHUDInteraction.TextPhraseLine;
 		_NPCphrasesTextComponent = _NPCphrasesText.GetComponent<TextMeshProUGUI>();
 

@@ -39,7 +39,7 @@ public class MenuJournalSectionInventoryController : MonoBehaviour
 	private GameObject _textCurrentInventoryItemDescription;
 	private TextMeshProUGUI _textComponentCurrentInventoryItemDescription;
 	private float _scrollbarHandleSize = 0.11f;
-	private ViewModelJournalMenuSectionInventory _viewModelJournalMenuSectionInventory;
+	private ViewModelMenuJournalSectionInventory _viewModelJournalMenuSectionInventory;
 	private Bootstrap _bootstrap;
 
 	private string _textMoneyRublesName;
@@ -62,7 +62,7 @@ public class MenuJournalSectionInventoryController : MonoBehaviour
 	public void Initialize(
 		Bootstrap bootstrap,
 		LocalizationManager localizationManager,
-		ViewModelJournalMenuSectionInventory viewModelJournalMenuSectionInventory)
+		ViewModelMenuJournalSectionInventory viewModelJournalMenuSectionInventory)
 	{
 		_localizationManager = localizationManager;
 		_viewModelJournalMenuSectionInventory = viewModelJournalMenuSectionInventory;

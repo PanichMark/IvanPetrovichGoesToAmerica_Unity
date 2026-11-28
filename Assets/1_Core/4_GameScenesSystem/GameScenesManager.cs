@@ -50,7 +50,7 @@ public class GameScenesManager : MonoBehaviour, IJsonSaveLoad
 		LocalizationManager localizationManager,
 		GameScenesList gameScenesList,
 		GameObject canvasLoadingScreen,
-		ViewModelSceneLoadingScreen viewModelSceneLoadingScreen)
+		ViewModelLoadingScreen viewModelSceneLoadingScreen)
 	{
 		_gameController = gameController;
 		_localizationManager = localizationManager;

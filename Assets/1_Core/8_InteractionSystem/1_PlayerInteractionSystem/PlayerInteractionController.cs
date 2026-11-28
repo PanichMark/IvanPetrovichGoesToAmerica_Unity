@@ -10,7 +10,7 @@ public class PlayerInteractionController : MonoBehaviour, IJsonSaveLoad
 	private GameObject _canvasHUDinteraction;
 
 	private float _interactionRange = 50f;
-	private ViewModelHUDInteraction _viewModelHUDInteraction;
+	private ViewModelHUDinteraction _viewModelHUDInteraction;
 	private LocalizationManager _localizationManager;
 	public delegate void PickableObjectsPickUpHandler(InteractionObjectsPickableTypes pickableType);
 
@@ -77,7 +77,7 @@ public class PlayerInteractionController : MonoBehaviour, IJsonSaveLoad
 		PlayerCameraController playerCameraController,
 		PlayerCameraStateMachineController playerCameraStateMachineController,
 		GameObject canvasHUDInteraction,
-		ViewModelHUDInteraction viewModelHUDInteraction)
+		ViewModelHUDinteraction viewModelHUDInteraction)
 	{
 		_bootstrap = bootstrap;
 		_gameController = gameController;

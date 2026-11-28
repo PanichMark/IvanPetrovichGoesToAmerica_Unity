@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-public class ViewModelHUDHealthAndMana
+public class ViewModelHUDhealthAndMana
 {
 	public GameObject HealthBar;
 	public GameObject SliderHealthBar;
@@ -10,7 +10,7 @@ public class ViewModelHUDHealthAndMana
 	public GameObject HUDhealthAndManaBars;
 	
 
-	public ViewModelHUDHealthAndMana(Bootstrap bootstrap, GameObject canvas)
+	public ViewModelHUDhealthAndMana(Bootstrap bootstrap, GameObject canvas)
 	{
 		HealthBar = bootstrap.FindDeepGameObject(canvas, "HealthBar");
 		SliderHealthBar = bootstrap.FindDeepGameObject(canvas, "SliderHealthBar");

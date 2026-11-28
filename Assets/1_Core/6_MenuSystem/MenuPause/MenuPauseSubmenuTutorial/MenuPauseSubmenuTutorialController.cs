@@ -9,7 +9,7 @@ public class MenuPauseSubmenuTutorialController : MonoBehaviour
 	private IInputDevice _inputDevice;
 	private GameObject _canvasPauseSubMenuTutorial;
 
-	private ViewModelPauseSubMenuTutorial _viewModelPauseSubMenuTutorial;
+	private ViewModelMenuPauseSubmenuTutorial _viewModelPauseSubMenuTutorial;
 
 	private GameTutorialsList _tutorialsList;
 
@@ -36,7 +36,7 @@ public class MenuPauseSubmenuTutorialController : MonoBehaviour
 		MenuPauseController pauseMenuController,
 		GameObject canvasPauseSubMenuTutorial,
 		GameTutorialsList tutorialsList,
-		ViewModelPauseSubMenuTutorial viewModelPauseSubMenuTutorial)
+		ViewModelMenuPauseSubmenuTutorial viewModelPauseSubMenuTutorial)
 	{
 		_inputDevice = inputDevice;
 		_localizationManager = localizationManager;

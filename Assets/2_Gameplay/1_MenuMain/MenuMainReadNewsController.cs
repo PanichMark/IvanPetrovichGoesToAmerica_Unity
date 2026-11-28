@@ -9,7 +9,7 @@ public class MenuMainReadNewsController : MonoBehaviour
 	private Button _buttonYouTube;
 	private Button _buttonGitHub;
 	private Button _buttonDTF;
-	private ViewModelMainMenuReadNews _viewModelMainMenuReadNews;
+	private ViewModelMenuMainReadNews _viewModelMainMenuReadNews;
 
 	private const string YOUTUBE_URL = "https://youtube.com/@panichmark";
 	private const string GITHUB_URL = "https://github.com/PanichMark/IvanPetrovichGoesToAmerica_Unity";
@@ -33,7 +33,7 @@ public class MenuMainReadNewsController : MonoBehaviour
 		_bootstrap = bootstrap;
 
 		_canvasReadNews = _bootstrap._canvasMainMenuReadNews;
-		_viewModelMainMenuReadNews = ServiceLocator.Resolve<ViewModelMainMenuReadNews>();
+		_viewModelMainMenuReadNews = ServiceLocator.Resolve<ViewModelMenuMainReadNews>();
 
 		_textComponentButtonCloseMainMenuReadNews = _viewModelMainMenuReadNews.TextButtonCloseMainMenuReadNews.GetComponent<TextMeshProUGUI>();
 

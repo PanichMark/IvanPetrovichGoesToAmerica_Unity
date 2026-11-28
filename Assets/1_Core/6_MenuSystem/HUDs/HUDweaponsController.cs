@@ -53,7 +53,7 @@ public class HUDweaponsController : MonoBehaviour, IJsonSaveLoad
 		PlayerWeaponAmmoController playerResourcesAmmoManager,
 		PlayerInteractionController interactionController,
 		GameObject canvasHUDammo,
-		ViewModelHUDWeapons viewModelHUDWeapons)
+		ViewModelHUDweapons viewModelHUDWeapons)
 	{
 		_gameSceneManager = gameSceneManager;
 		_menuManager = menuManager;

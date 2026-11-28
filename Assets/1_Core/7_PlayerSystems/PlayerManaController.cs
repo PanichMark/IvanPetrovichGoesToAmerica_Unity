@@ -19,7 +19,7 @@ public class PlayerManaController : MonoBehaviour, IJsonSaveLoad
 	public int CurrentManaReplenishItemsNumber { get; private set; }
 	private MenuJournalSectionInventoryController _journalMenuSectionInventoryController;
 	public void Initialize(
-		ViewModelHUDHealthAndMana viewModelHUDHealthAndMana,
+		ViewModelHUDhealthAndMana viewModelHUDHealthAndMana,
 		ViewModelMenuWeaponWheel viewModelMenuWeaponWheel,
 		MenuJournalSectionInventoryController journalMenuSectionInventoryController)
 	{

@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-public class ViewModelHUDWeapons
+public class ViewModelHUDweapons
 {
 	public GameObject HUDammo;
 	public GameObject TextRightWeaponAmmoMagazineNumber;
@@ -25,7 +25,7 @@ public class ViewModelHUDWeapons
 	public GameObject CrosshairCrossbow;
 	public GameObject[] ListCrosshairTypesCrossbow = new GameObject[4];
 
-	public ViewModelHUDWeapons(Bootstrap bootstrap, GameObject canvas)
+	public ViewModelHUDweapons(Bootstrap bootstrap, GameObject canvas)
 	{
 		HUDammo = bootstrap.FindDeepGameObject(canvas, "HUDammo");
 		TextRightWeaponAmmoMagazineNumber = bootstrap.FindDeepGameObject(canvas, "TextRightWeaponAmmoMagazineNumber");

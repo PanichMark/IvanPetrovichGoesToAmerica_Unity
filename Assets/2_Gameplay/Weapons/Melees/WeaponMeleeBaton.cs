@@ -17,7 +17,7 @@ public class WeaponMeleeBaton : WeaponMeleeSwinging
 	private PlayerWeaponFirstPersonRenderer _playerWeaponFirstPersonRenderer;
 
 	private float _strangleDuration = 3.292f;
-	private ViewModelHUDInteraction _viewModelHUDInteraction;
+	private ViewModelHUDinteraction _viewModelHUDInteraction;
 	private GameController _gameController;
 
 	protected override void InitializeWeaponMelee()
@@ -25,7 +25,7 @@ public class WeaponMeleeBaton : WeaponMeleeSwinging
 		base.InitializeWeaponMelee();
 		_gameController = ServiceLocator.Resolve<GameController>();
 		_playerWeaponFirstPersonRenderer = ServiceLocator.Resolve<PlayerWeaponFirstPersonRenderer>();
-		_viewModelHUDInteraction = ServiceLocator.Resolve<ViewModelHUDInteraction>();
+		_viewModelHUDInteraction = ServiceLocator.Resolve<ViewModelHUDinteraction>();
 		_strangleHintNPCtext = _viewModelHUDInteraction.TextStrangleHintNPC;
 		_strangleHintNPCtextComponent = _strangleHintNPCtext.GetComponent<TextMeshProUGUI>();
 		_inputDevice = ServiceLocator.Resolve<IInputDevice>();

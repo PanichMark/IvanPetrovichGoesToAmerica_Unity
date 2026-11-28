@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-public class ViewModelHUDMission
+public class ViewModelHUDmission
 {
 	public GameObject HUDmission;
 
@@ -9,7 +9,7 @@ public class ViewModelHUDMission
 	public GameObject TextNewMissionGoal;
 	public GameObject TextNewMissionGoalDisplay;
 
-	public ViewModelHUDMission(Bootstrap bootstrap, GameObject canvas)
+	public ViewModelHUDmission(Bootstrap bootstrap, GameObject canvas)
 	{
 		HUDmission = bootstrap.FindDeepGameObject(canvas, "HUDmission");
 

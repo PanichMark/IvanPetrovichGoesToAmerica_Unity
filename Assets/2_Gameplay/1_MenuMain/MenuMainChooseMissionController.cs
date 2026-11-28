@@ -7,7 +7,7 @@ public class MenuMainChooseMissionController : MonoBehaviour
 	private MenuConfirmActionController _pauseMenuConfirmActionController;
 	public delegate void MainMenuChooseMissionHandler();
 	public event MainMenuChooseMissionHandler OnCloseMainMenuChooseMission;
-	private ViewModelMainMenuChooseMission _viewModelMainMenuChooseMission;
+	private ViewModelMenuMainChooseMission _viewModelMainMenuChooseMission;
 	private MenuManager _menuManager;
 
 	private PlayerMovementController _playerMovementController;
@@ -66,7 +66,7 @@ public class MenuMainChooseMissionController : MonoBehaviour
 		_pauseMenuConfirmActionController = ServiceLocator.Resolve<MenuConfirmActionController>();
 		_menuManager = ServiceLocator.Resolve<MenuManager>();
 		_localizationManager = ServiceLocator.Resolve<LocalizationManager>();
-		_viewModelMainMenuChooseMission = ServiceLocator.Resolve<ViewModelMainMenuChooseMission>();
+		_viewModelMainMenuChooseMission = ServiceLocator.Resolve<ViewModelMenuMainChooseMission>();
 		_gameScenesList = ServiceLocator.Resolve<GameScenesList>();
 		_gameMissionsList = ServiceLocator.Resolve<GameMissionsList>();
 

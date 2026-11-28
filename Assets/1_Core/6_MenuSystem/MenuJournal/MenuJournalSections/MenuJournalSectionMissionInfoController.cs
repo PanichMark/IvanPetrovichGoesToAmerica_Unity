@@ -53,7 +53,7 @@ public class MenuJournalSectionMissionInfoController : MonoBehaviour
 		LocalizationManager localizationManager,
 		GameScenesManager gameSceneManager,
 		//JournalMenuController journalMenuController,
-		ViewModelJournalMenuSectionMissionInfo viewModel)
+		ViewModelMenuJournalSectionMissionInfo viewModel)
 	{
 		_bootstrap = bootstrap;
 		_gameSceneManager = gameSceneManager;

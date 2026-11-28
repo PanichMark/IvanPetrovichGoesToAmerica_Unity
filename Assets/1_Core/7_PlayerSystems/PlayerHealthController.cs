@@ -37,7 +37,7 @@ public class PlayerHealthController : MonoBehaviour, IDamageable, IJsonSaveLoad
 		GameController gameController,
 		PlayerMovementAnimationController playerMovementController,
 		PlayerMovementStateMachineController playerMovementStateMachineController,
-		ViewModelHUDHealthAndMana viewModelHUDHealthAndMana,
+		ViewModelHUDhealthAndMana viewModelHUDHealthAndMana,
 		ViewModelMenuWeaponWheel viewModelMenuWeaponWheel,
 		MenuJournalSectionInventoryController journalMenuSectionInventoryController)
 	{

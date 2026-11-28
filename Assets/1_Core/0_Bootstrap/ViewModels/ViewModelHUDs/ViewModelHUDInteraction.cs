@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-public class ViewModelHUDInteraction
+public class ViewModelHUDinteraction
 {
 	public GameObject TextInteractionMessageMain;
 	public GameObject TextInteractionMessageFail;
@@ -14,7 +14,7 @@ public class ViewModelHUDInteraction
 
 	public GameObject TextStrangleHintNPC;
 
-	public ViewModelHUDInteraction(Bootstrap bootstrap, GameObject canvas)
+	public ViewModelHUDinteraction(Bootstrap bootstrap, GameObject canvas)
 	{
 		DotInteraction = bootstrap.FindDeepGameObject(canvas, "DotInteraction");
 

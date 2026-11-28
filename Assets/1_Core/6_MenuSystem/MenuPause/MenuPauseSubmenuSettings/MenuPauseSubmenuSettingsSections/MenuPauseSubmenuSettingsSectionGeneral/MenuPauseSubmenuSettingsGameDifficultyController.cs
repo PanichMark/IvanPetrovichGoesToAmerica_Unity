@@ -36,7 +36,7 @@ public class MenuPauseSubmenuSettingsGameDifficultyController : MonoBehaviour
 		MenuPauseSubmenuSettingsSectionGeneralController pauseSubMenuSettingsSectionGeneralController,
 		GameDifficultiesList difficultiesList,
 		GameObject canvasGameDifficulty,
-		ViewModelPauseSubMenuSettingsGameDifficultyController viewModelPauseSubMenuSettingsGameDifficultyController)
+		ViewModelMenuPauseSubmenuSettingsGameDifficultyController viewModelPauseSubMenuSettingsGameDifficultyController)
 	{
 		_localizationManager = localizationManager;	
 		_pauseSubMenuSettingsSectionGeneralController = pauseSubMenuSettingsSectionGeneralController;

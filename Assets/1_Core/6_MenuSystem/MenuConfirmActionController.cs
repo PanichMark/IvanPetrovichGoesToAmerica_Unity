@@ -74,7 +74,7 @@ public class MenuConfirmActionController : MonoBehaviour
 		MenuPauseSubmenuSettingsSectionGraphicsController pauseSubMenuSettingsSectionGraphicsController,
 		MenuPauseSubmenuSettingsSectionAudioController pauseSubMenuSettingsSectionAudioController,
 		GameObject canvasPauseSubMenuConfirm,
-		ViewModelPauseMenuConfirmAction viewModelPauseMenuConfirmAction)
+		ViewModelMenuConfirmAction viewModelPauseMenuConfirmAction)
 	{
 		_gameController = gameController;
 		_localizationManager = localizationManager;

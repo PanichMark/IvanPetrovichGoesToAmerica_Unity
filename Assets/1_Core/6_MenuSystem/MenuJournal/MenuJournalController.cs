@@ -5,7 +5,7 @@ using UnityEngine.UI;
 public class MenuJournalController : MonoBehaviour
 {
 	private GameObject _canvasJournalMenu;
-	private ViewModelJournalMenu _viewModelJournalMenu;
+	private ViewModelMenuJournal _viewModelJournalMenu;
 	private MenuManager _menuManager;
 
 	public delegate void JournalMenuSectionEventHandler();
@@ -57,7 +57,7 @@ public class MenuJournalController : MonoBehaviour
 		LocalizationManager localizationManager,
 		MenuManager menuManager,
 		GameObject canvasJournalMenu,
-		ViewModelJournalMenu viewModelJournalMenu)
+		ViewModelMenuJournal viewModelJournalMenu)
 	{
 		_localizationManager = localizationManager;
 		_menuManager = menuManager;

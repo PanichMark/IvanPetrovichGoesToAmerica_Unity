@@ -7,7 +7,7 @@ public class MenuPauseSubmenuAppearanceController : MonoBehaviour
 	private GameObject _canvasPauseSubMenuAppearance;
 	private MenuPauseController _pauseMenuController;
 	private GameObject _buttonClosePauseSubMenuAppearance;
-	public void Initialize(MenuPauseController pauseMenuController, GameObject canvasPauseSubMenuAppearance, ViewModelPauseSubMenuAppearance viewModelPauseSubMenuAppearance)
+	public void Initialize(MenuPauseController pauseMenuController, GameObject canvasPauseSubMenuAppearance, ViewModelMenuPauseSubmenuAppearance viewModelPauseSubMenuAppearance)
 	{
 		_buttonClosePauseSubMenuAppearance = viewModelPauseSubMenuAppearance.ButtonClosePauseSubMenuAppearance;
 		_pauseMenuController = pauseMenuController;

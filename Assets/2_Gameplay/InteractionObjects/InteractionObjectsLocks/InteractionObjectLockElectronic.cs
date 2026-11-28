@@ -27,14 +27,14 @@ public class InteractionObjectLockElectronic : InteractionObjectLockAbstract
 	private Bootstrap _bootstrap;
 	private GameplayCanvases _gameCanvasesList;
 	private GameObject _canvasLockEletcronic;
-	private ViewModelMenuLockpickElectronic _viewModelMenuLockpickElectronic;
+	private ViewModelMenuLockElectronic _viewModelMenuLockpickElectronic;
 	private bool _isPuzzleActive;
 	void Awake()
 	{
 		_bootstrap = ServiceLocator.Resolve<Bootstrap>();
 		_gameCanvasesList = ServiceLocator.Resolve<GameplayCanvases>();
 		_canvasLockEletcronic = _gameCanvasesList.CanvasLockElectronic;
-		_viewModelMenuLockpickElectronic = ServiceLocator.Resolve<ViewModelMenuLockpickElectronic>();
+		_viewModelMenuLockpickElectronic = ServiceLocator.Resolve<ViewModelMenuLockElectronic>();
 		_localizationManager = ServiceLocator.Resolve<LocalizationManager>();
 _menuManager = ServiceLocator.Resolve<MenuManager>();
 		_buttonExitLockpickElectronicMenu = _viewModelMenuLockpickElectronic.ButtonCloseMenuLockpickElectronic.GetComponent<Button>();

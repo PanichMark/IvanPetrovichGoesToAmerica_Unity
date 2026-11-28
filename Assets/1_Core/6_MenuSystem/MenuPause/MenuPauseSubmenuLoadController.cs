@@ -13,7 +13,7 @@ public class MenuPauseSubmenuLoadController : MonoBehaviour
 	private MenuPauseController _pauseMenuController;
 
 	private GameScenesList _gameScenesList;
-	private ViewModelPauseSubMenuLoad _viewModelPauseSubMenuLoad;
+	private ViewModelMenuPauseSubmenuLoad _viewModelPauseSubMenuLoad;
 
 	private GameObject _canvasPauseSubMenuLoad;
 
@@ -44,7 +44,7 @@ public class MenuPauseSubmenuLoadController : MonoBehaviour
 		MenuPauseController pauseMenuController,
 		GameScenesList gameScenesList,
 		GameObject canvasPauseSubMenuLoad,
-		ViewModelPauseSubMenuLoad viewModelPauseSubMenuLoad)
+		ViewModelMenuPauseSubmenuLoad viewModelPauseSubMenuLoad)
 	{
 		_bootstrap = bootstrap;
 		_gameScenesList	= gameScenesList;
