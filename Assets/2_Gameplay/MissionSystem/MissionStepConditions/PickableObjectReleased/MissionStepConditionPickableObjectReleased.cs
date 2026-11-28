@@ -9,7 +9,7 @@ public class MissionStepConditionPickableObjectReleased : MissionStepConditionAb
 		{
 			_isConditionMet = true;
 			_missionStepAbstract.OnStepCompleted(GoToNextStep);
-			Debug.Log("[Условие] Подбираемый предмет выброшен.");
+			//Debug.Log("[Условие] Подбираемый предмет выброшен.");
 		}
 	}
 

@@ -74,7 +74,7 @@ public abstract class InteractionObjectLootAbstract : GameplayObjectJsonSaveLoad
 
 	protected void SendOnInteractedSignal()
 	{
-		Debug.Log("SEND ON INTERACT MESSAGE");
+		//Debug.Log("SEND ON INTERACT MESSAGE");
 		OnInteract?.Invoke();
 	}
 

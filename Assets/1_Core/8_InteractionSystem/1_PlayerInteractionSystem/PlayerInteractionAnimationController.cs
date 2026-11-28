@@ -56,13 +56,13 @@ public class PlayerInteractionAnimationController : MonoBehaviour
 
 	private void DropWithBothHands()
 	{
-		Debug.Log("DROP BOTH");
+		//Debug.Log("DROP BOTH");
 		_playerAnimator3rdPerson.SetLayerWeight(_layerPickableBothArms3rd, 0f);
 	}
 
 	private void DropWithRightHand()
 	{
-		Debug.Log("DROP RIGHT");
+		//Debug.Log("DROP RIGHT");
 		_playerAnimator3rdPerson.SetLayerWeight(_layerPickableRightArm3rd, 0f);
 
 		_playerAnimator1stPerson.SetLayerWeight(_layerPickableRightArm1st, 0f);

@@ -47,7 +47,7 @@ public event PickableObjectHandler OnPickableObjectReleased;
 
 	protected void SendSignalOnReleaseObject()
 	{
-		Debug.Log("RELEASED");
+		//Debug.Log("RELEASED");
 		OnPickableObjectReleased?.Invoke();
 	}
 
