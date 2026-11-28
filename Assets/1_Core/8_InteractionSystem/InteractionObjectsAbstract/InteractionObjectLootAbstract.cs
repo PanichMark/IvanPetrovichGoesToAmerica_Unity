@@ -72,6 +72,12 @@ public abstract class InteractionObjectLootAbstract : GameplayObjectJsonSaveLoad
 		}
 	}
 
+	protected void SendOnInteractedSignal()
+	{
+		Debug.Log("SEND ON INTERACT MESSAGE");
+		OnInteract?.Invoke();
+	}
+
 	public virtual void Interact()
 	{
 		Rigidbody rb = GetComponent<Rigidbody>();
@@ -84,7 +90,7 @@ public abstract class InteractionObjectLootAbstract : GameplayObjectJsonSaveLoad
 		LootObjectCollider.enabled = false;
 		gameObject.tag = "Untagged";
 		StartCoroutine(MoveTowardsPlayer());
-		OnInteract?.Invoke();
+		SendOnInteractedSignal();
 	}
 
 	public virtual void InteractAfterDialogueOrCutscene()
@@ -92,7 +98,7 @@ public abstract class InteractionObjectLootAbstract : GameplayObjectJsonSaveLoad
 		Debug.Log("DIALOGUE INTERACT!");
 		SendGainedItemInfoToInteractionController();
 		gameObject.SetActive(false);
-		OnInteract?.Invoke();
+		SendOnInteractedSignal();
 	}
 
 	public virtual void ChangeLanguage(LocalizationManager localizationManager)

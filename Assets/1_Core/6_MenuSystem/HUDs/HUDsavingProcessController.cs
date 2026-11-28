@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-public class SavingProcessController : MonoBehaviour
+public class HUDsavingProcessController : MonoBehaviour
 {
 	private JsonSaveLoadController _saveLoadController;
 	private GameObject _canvasSavingProcess;

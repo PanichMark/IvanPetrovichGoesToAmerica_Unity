@@ -26,7 +26,7 @@ public class BootstrapSubProcessMenuSystem
 	public ViewModelBootstrapSignTermsAndConditions ViewModelBootstrapSignTermsAndConditions { get; private set; }
 	public ViewModelSavingProcess ViewModelSavingProcess { get; private set; }
 	public ViewModelMainMenuChooseMission ViewModelMainMenuChooseMission { get; private set; }
-	private SavingProcessController _savingProcessController;
+	private HUDsavingProcessController _savingProcessController;
 	public ViewModelPauseMenu ViewModelPauseMenu {  get; private set; }
 	private ViewModelPauseSubMenuSave _viewModelPauseSubMenuSave;
 	private ViewModelPauseSubMenuLoad _viewModelPauseSubMenuLoad;
@@ -229,7 +229,7 @@ public class BootstrapSubProcessMenuSystem
 		HUDhealthAndManaController = _gameObjectBootstrapMenuSystem.AddComponent<HUDhealthAndManaController>();
 		HUDammoController = _gameObjectBootstrapMenuSystem.AddComponent<HUDweaponsController>();
 		HUDmissionsController = _gameObjectBootstrapMenuSystem.AddComponent<HUDmissionsController>();
-		_savingProcessController = _gameObjectBootstrapMenuSystem.AddComponent<SavingProcessController>();
+		_savingProcessController = _gameObjectBootstrapMenuSystem.AddComponent<HUDsavingProcessController>();
 		JournalMenuSectionMissionInfoController = _gameObjectBootstrapMenuSystem.AddComponent<JournalMenuSectionMissionInfoController>();
 		JournalMenuController = _gameObjectBootstrapMenuSystem.AddComponent<JournalMenuController>();
 		JournalMenuSectionInventoryController = _gameObjectBootstrapMenuSystem.AddComponent<JournalMenuSectionInventoryController>();
