@@ -4,6 +4,7 @@
 public class MissionStepConditionObjectsInsideZoneRegistrationOwner : MonoBehaviour
 {
 	[SerializeField] private MissionStepConditionAbstract _linkedMissionCondition;
+	public MissionStepConditionAbstract LinkedMissionCondition => _linkedMissionCondition;
 	private GameObject _playerSpine;
 
 	[SerializeField] private bool _updateZoneStatus;
@@ -98,46 +99,41 @@ public class MissionStepConditionObjectsInsideZoneRegistrationOwner : MonoBehavi
 		}
 	}
 
-	// Теперь ищем Transform (так быстрее) и возвращаем его GameObject
 	private GameObject HasRequiredComponent(GameObject obj)
 	{
-		// 1. Проверяем сам объект, который пересек границу (например, ящик в руках игрока)
-		if (obj.TryGetComponent<MissionStepConditionObjectsInsideZoneRegistrationSubject>(out _))
+		if (obj.TryGetComponent<MissionStepConditionObjectsInsideZoneRegistrationSubject>(out var component))
 		{
-			//Debug.Log($"[ZoneMain] Found on self: {obj.name}");
-			return obj;
-		}
-
-		// 2. Проверяем родителя этого объекта (если это деталь механизма)
-		var parent = obj.transform.parent;
-		if (parent != null)
-		{
-			if (parent.TryGetComponent<MissionStepConditionObjectsInsideZoneRegistrationSubject>(out _))
+			if (component.Owner.LinkedMissionCondition == _linkedMissionCondition)
 			{
-				//Debug.Log($"[ZoneMain] Found on direct parent: {parent.name}");
-				return parent.gameObject;
+				return obj;
 			}
 		}
 
-		// 3. Только если на них не нашли — лезем проверять ВСЕХ детей кости Spine у игрока
+		var parent = obj.transform.parent;
+		if (parent != null)
+		{
+			if (parent.TryGetComponent<MissionStepConditionObjectsInsideZoneRegistrationSubject>(out var componentParent))
+			{
+				if (componentParent.Owner.LinkedMissionCondition == _linkedMissionCondition)
+				{
+					return parent.gameObject;
+				}
+			}
+		}
+
 		if (_isSubjectPlayer)
 		{
-
 			var allChildren = _playerSpine.GetComponentsInChildren<Transform>(includeInactive: true);
 
 			foreach (var child in allChildren)
 			{
-				//Debug.Log($"[ZoneMain] Checking child of Spine: {child.name}"); // Закомментировано для чистоты лога
-
 				if (child.TryGetComponent<MissionStepConditionObjectsInsideZoneRegistrationSubject>(out _))
 				{
-					//Debug.Log($"[ZoneMain] SUCCESS! Found required component on Player's child: {child.name}");
 					return child.gameObject;
 				}
 			}
 		}
 
-		// Ничего не найдено нигде
 		return null;
 	}
 }
