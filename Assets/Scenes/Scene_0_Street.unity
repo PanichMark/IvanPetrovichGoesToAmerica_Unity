@@ -19403,6 +19403,7 @@ GameObject:
   - component: {fileID: 302916669}
   - component: {fileID: 302916670}
   - component: {fileID: 302916671}
+  - component: {fileID: 302916672}
   m_Layer: 0
   m_Name: RegisterMissionStepGoal
   m_TagString: Untagged
@@ -19451,6 +19452,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _missionStepGoalMarker: {fileID: 11400000, guid: 5c6ea1396f1490d4991d7dd76e77eace, type: 2}
+--- !u!114 &302916672
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 302916668}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 797ab6352ff3d5d4a93d59c58d04d522, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _missionStepGoalMarker: {fileID: 11400000, guid: a8b194b870db067428a59cd3b4591b3f, type: 2}
 --- !u!1 &303215939
 GameObject:
   m_ObjectHideFlags: 0

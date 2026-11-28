@@ -39,6 +39,7 @@ public class MissionStepConditionObjectsInsideZoneRegistrationOwner : MonoBehavi
 
 	private void OnTriggerEnter(Collider other)
 	{
+		//Debug.Log(other.name);
 		if (_linkedMissionCondition is MissionStepConditionObjectsInsideZone condition)
 		{
 			// Передаем того, кто реально вышел из триггера
@@ -119,18 +120,20 @@ public class MissionStepConditionObjectsInsideZoneRegistrationOwner : MonoBehavi
 		}
 
 		// 3. Только если на них не нашли — лезем проверять ВСЕХ детей кости Spine у игрока
-		if (_playerSpine == null) return null;
-
-		var allChildren = _playerSpine.GetComponentsInChildren<Transform>(includeInactive: true);
-
-		foreach (var child in allChildren)
+		if (_isSubjectPlayer)
 		{
-			//Debug.Log($"[ZoneMain] Checking child of Spine: {child.name}"); // Закомментировано для чистоты лога
 
-			if (child.TryGetComponent<MissionStepConditionObjectsInsideZoneRegistrationSubject>(out _))
+			var allChildren = _playerSpine.GetComponentsInChildren<Transform>(includeInactive: true);
+
+			foreach (var child in allChildren)
 			{
-				//Debug.Log($"[ZoneMain] SUCCESS! Found required component on Player's child: {child.name}");
-				return child.gameObject;
+				//Debug.Log($"[ZoneMain] Checking child of Spine: {child.name}"); // Закомментировано для чистоты лога
+
+				if (child.TryGetComponent<MissionStepConditionObjectsInsideZoneRegistrationSubject>(out _))
+				{
+					//Debug.Log($"[ZoneMain] SUCCESS! Found required component on Player's child: {child.name}");
+					return child.gameObject;
+				}
 			}
 		}
 
