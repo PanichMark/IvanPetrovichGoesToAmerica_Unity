@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.Playables;
 using UnityEngine.UI;
 
-public class MainMenuReadNewsController : MonoBehaviour
+public class MenuMainReadNewsController : MonoBehaviour
 {
 	private Button _buttonCloseMainMenuReadNews;
 	private Button _buttonYouTube;

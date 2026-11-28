@@ -526,8 +526,11 @@ public class CutsceneController : MonoBehaviour
 			}
 
 
+		if (_newPlayerTransform != null)
+		{
 			_playerMovementController.SetPlayerPosition(_newPlayerTransform.PlayerPosition);
 			_playerCameraController.SetCameraRotationY(_newPlayerTransform.PlayerRotationY);
+		}
 
 
 			if (_shouldLoadScene)

@@ -1,12 +1,12 @@
 ﻿using TMPro;
 using UnityEngine;
 
-public class MainMenuCanvasController : MonoBehaviour
+public class MenuMainCanvasController : MonoBehaviour
 {
     private LocalizationManager _localizationManager;
 	private GameObject _canvasMainMenu;
-	private MainMenuReadNewsController _mainMenuReadNews;
-	private MainMenuChooseMissionController _mainMenuChooseMission;
+	private MenuMainReadNewsController _mainMenuReadNews;
+	private MenuMainChooseMissionController _mainMenuChooseMission;
 	private MenuManager _menuManager;
 	private GameObject _canvasNewGameCutscene;
 
@@ -14,12 +14,12 @@ public class MainMenuCanvasController : MonoBehaviour
 
 	private GameObject[] _newGameCutsceneObjects;
 	private TextMeshProUGUI[] _newGameCutsceneObjectsTexts;
-	private MainMenuInitialize _mainMenuInitialize;
+	private MenuMainInitialize _mainMenuInitialize;
 
 	public void Initialize(
-		MainMenuInitialize mainMenuInitialize,
-		MainMenuChooseMissionController mainMenuChooseMission,
-		MainMenuReadNewsController mainMenuReadNews,
+		MenuMainInitialize mainMenuInitialize,
+		MenuMainChooseMissionController mainMenuChooseMission,
+		MenuMainReadNewsController mainMenuReadNews,
 		GameObject canvasMainMenu,
 		GameObject canvasNewGameCutscene)
     {

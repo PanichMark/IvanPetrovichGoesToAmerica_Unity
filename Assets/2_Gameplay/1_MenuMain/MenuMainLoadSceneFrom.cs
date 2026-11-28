@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 using System.Collections;
 
-public class LoadMainMenuScene : MonoBehaviour, IInteractable
+public class MenuMainLoadSceneFrom : MonoBehaviour, IInteractable
 {
 	public string InteractionObjectNameSystem => null;
 

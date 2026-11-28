@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class MainMenuDiegeticButtonController : MonoBehaviour
+public class MenuMainDiegeticButtonController : MonoBehaviour
 {
 	private PlayerMovementController _playerMovementController;
 	private PlayerCameraController _playerCameraController;
@@ -12,9 +12,9 @@ public class MainMenuDiegeticButtonController : MonoBehaviour
 	private PlayerWeaponController _weaponController;
 	private PlayerWeaponAmmoController _playerResourcesAmmoManager;
 	private MenuBackgroundController _menuBackgroundController;
-	private static List<MainMenuDiegeticButtonController> _instances = new List<MainMenuDiegeticButtonController>();
+	private static List<MenuMainDiegeticButtonController> _instances = new List<MenuMainDiegeticButtonController>();
 	private PlayerCameraVolumeController _playerCameraBlurFilter;
-	private MainMenuReadNewsController _mainMenuReadNews;
+	private MenuMainReadNewsController _mainMenuReadNews;
 	private MenuPauseController _pauseMenuController;
 	private GameController _gameController;
 	private Renderer _renderer;
@@ -26,19 +26,19 @@ public class MainMenuDiegeticButtonController : MonoBehaviour
 	private MenuPauseSubmenuSettingsController _pauseSubMenuSettingsController;
 	private KeyCode _keyPauseMenu;
 	private CutsceneController _cutsceneNewGame;
-	[SerializeField] private MainMenuDiegeticButtonsEnum _mainMenuDiegeticButtonsEnum;
-	private MainMenuChooseMissionController _mainMenuChooseMissionController;
+	[SerializeField] private MenuMainDiegeticButtonsEnum _mainMenuDiegeticButtonsEnum;
+	private MenuMainChooseMissionController _mainMenuChooseMissionController;
 
 	private PlayerCameraStateMachineController _playerCameraStateMachineController;
-	private MainMenuCanvasController _mainMenuCanvasController;
+	private MenuMainCanvasController _mainMenuCanvasController;
 	private MenuPauseSubmenuSettingsGameDifficultyController _pauseSubMenuSettingsGameDifficultyController;
-	private MainMenuInitialize _mainMenuInitialize;
+	private MenuMainInitialize _mainMenuInitialize;
 
 	public void Initialize(
 		Bootstrap bootstrap,
-		MainMenuInitialize mainMenuInitialize,
-		MainMenuChooseMissionController mainMenuChooseMissionController,
-		MainMenuReadNewsController mainMenuReadNews,
+		MenuMainInitialize mainMenuInitialize,
+		MenuMainChooseMissionController mainMenuChooseMissionController,
+		MenuMainReadNewsController mainMenuReadNews,
 		CutsceneController cutsceneNewGame,
 		PlayerMovementController playerMovementController,
 		PlayerCameraController playerCameraController,
@@ -63,7 +63,7 @@ public class MainMenuDiegeticButtonController : MonoBehaviour
 		_playerMovementController = ServiceLocator.Resolve<PlayerMovementController>();
 		_collider = GetComponent<Collider>();
 		_renderer = GetComponent<Renderer>();
-		_mainMenuCanvasController = GameObject.Find("MainMenuCanvasController").GetComponent<MainMenuCanvasController>();
+		_mainMenuCanvasController = GameObject.Find("MainMenuCanvasController").GetComponent<MenuMainCanvasController>();
 		_playerCameraStateMachineController = ServiceLocator.Resolve<PlayerCameraStateMachineController>();
 		_menuBackgroundController = ServiceLocator.Resolve<MenuBackgroundController>();
 		_keyPauseMenu = ServiceLocator.Resolve<KeyCode>();
@@ -76,7 +76,7 @@ public class MainMenuDiegeticButtonController : MonoBehaviour
 		_pauseSubMenuSettingsController = ServiceLocator.Resolve<MenuPauseSubmenuSettingsController>();
 		_pauseSubMenuSettingsGameDifficultyController = ServiceLocator.Resolve<MenuPauseSubmenuSettingsGameDifficultyController>();
 
-		if (_mainMenuDiegeticButtonsEnum == MainMenuDiegeticButtonsEnum.ChooseMission)
+		if (_mainMenuDiegeticButtonsEnum == MenuMainDiegeticButtonsEnum.ChooseMission)
 		{
 			_mainMenuChooseMissionController = mainMenuChooseMissionController;
 
@@ -85,7 +85,7 @@ public class MainMenuDiegeticButtonController : MonoBehaviour
 			_mainMenuChooseMissionController.OnCloseMainMenuChooseMission += _menuBackgroundController.HideCanvasMenuBackground;
 		}
 
-		if (_mainMenuDiegeticButtonsEnum == MainMenuDiegeticButtonsEnum.ReadNews)
+		if (_mainMenuDiegeticButtonsEnum == MenuMainDiegeticButtonsEnum.ReadNews)
 		{
 			_mainMenuReadNews = mainMenuReadNews;
 
@@ -103,14 +103,14 @@ public class MainMenuDiegeticButtonController : MonoBehaviour
 	{
 		_instances.Remove(this);
 
-		if (_mainMenuDiegeticButtonsEnum == MainMenuDiegeticButtonsEnum.ReadNews)
+		if (_mainMenuDiegeticButtonsEnum == MenuMainDiegeticButtonsEnum.ReadNews)
 		{
 			_mainMenuReadNews.OnCloseMainMenuReadNews -= _playerCameraBlurFilter.DeactivateCameraBlur;
 			_mainMenuReadNews.OnCloseMainMenuReadNews -= EnableAllColliders;
 			_mainMenuReadNews.OnCloseMainMenuReadNews -= _playerCameraBlurFilter.DeactivateCameraBlur;
 		}
 
-		if (_mainMenuDiegeticButtonsEnum == MainMenuDiegeticButtonsEnum.ChooseMission)
+		if (_mainMenuDiegeticButtonsEnum == MenuMainDiegeticButtonsEnum.ChooseMission)
 		{
 			_mainMenuChooseMissionController.OnCloseMainMenuChooseMission -= EnableAllColliders;
 			_mainMenuChooseMissionController.OnCloseMainMenuChooseMission -= _playerCameraBlurFilter.DeactivateCameraBlur;
@@ -130,7 +130,7 @@ public class MainMenuDiegeticButtonController : MonoBehaviour
 	{
 		if (!_mainMenuInitialize.IsCutsceneNewGamePlaying)
 		{
-			if (_mainMenuDiegeticButtonsEnum == MainMenuDiegeticButtonsEnum.NewGame)
+			if (_mainMenuDiegeticButtonsEnum == MenuMainDiegeticButtonsEnum.NewGame)
 			{
 				if (Input.GetKeyDown(_keyPauseMenu) && _menuManager.PauseMenuLevel.Count == 1)
 				{
@@ -159,14 +159,14 @@ public class MainMenuDiegeticButtonController : MonoBehaviour
 				}
 			}
 			if (Input.GetKeyDown(_keyPauseMenu) &&
-			((_mainMenuDiegeticButtonsEnum == MainMenuDiegeticButtonsEnum.ChooseMission) ||
-			 (_mainMenuDiegeticButtonsEnum == MainMenuDiegeticButtonsEnum.ReadNews)))
+			((_mainMenuDiegeticButtonsEnum == MenuMainDiegeticButtonsEnum.ChooseMission) ||
+			 (_mainMenuDiegeticButtonsEnum == MenuMainDiegeticButtonsEnum.ReadNews)))
 			{
-				if (_mainMenuDiegeticButtonsEnum == MainMenuDiegeticButtonsEnum.ChooseMission && _mainMenuChooseMissionController.IsMainMenuChooseMissionOpened && _menuManager.PauseMenuLevel.Count == 0)
+				if (_mainMenuDiegeticButtonsEnum == MenuMainDiegeticButtonsEnum.ChooseMission && _mainMenuChooseMissionController.IsMainMenuChooseMissionOpened && _menuManager.PauseMenuLevel.Count == 0)
 				{
 					_mainMenuChooseMissionController.HideCanvasMainMenuChooseMission();
 				}
-				if (_mainMenuDiegeticButtonsEnum == MainMenuDiegeticButtonsEnum.ReadNews && _mainMenuReadNews.IsMainMenuReadNewsOpened)
+				if (_mainMenuDiegeticButtonsEnum == MenuMainDiegeticButtonsEnum.ReadNews && _mainMenuReadNews.IsMainMenuReadNewsOpened)
 				{
 					_mainMenuReadNews.HideCanvasMainMenuReadNews();
 				}
@@ -186,7 +186,7 @@ public class MainMenuDiegeticButtonController : MonoBehaviour
 
 	void OnMouseDown()
 	{
-		if (_mainMenuDiegeticButtonsEnum == MainMenuDiegeticButtonsEnum.NewGame)
+		if (_mainMenuDiegeticButtonsEnum == MenuMainDiegeticButtonsEnum.NewGame)
 		{
 			Debug.Log("START NEW GAME");
 			DisableAllColliders();
@@ -200,20 +200,20 @@ public class MainMenuDiegeticButtonController : MonoBehaviour
 			// this is so Cutscene Splines and stuff in NewGame plays OK
 			Time.timeScale = 1f;
 		}
-		if (_mainMenuDiegeticButtonsEnum == MainMenuDiegeticButtonsEnum.TestScene)
+		if (_mainMenuDiegeticButtonsEnum == MenuMainDiegeticButtonsEnum.TestScene)
 		{
 			Debug.Log("TEST SCENE");
 			DisableAllColliders();
 			_gameController.DeactivateMainMenuOrEndGameTitlesActive();
 			StartCoroutine(LoadTestScene());
 		}
-		if (_mainMenuDiegeticButtonsEnum == MainMenuDiegeticButtonsEnum.EndGameTitles)
+		if (_mainMenuDiegeticButtonsEnum == MenuMainDiegeticButtonsEnum.EndGameTitles)
 		{
 			Debug.Log("END GAME TITLES SCENE");
 			_gameController.DeactivateMainMenuOrEndGameTitlesActive();
 			StartCoroutine(LoadEndGameTitlesScene());
 		}
-		if (_mainMenuDiegeticButtonsEnum == MainMenuDiegeticButtonsEnum.LoadGame)
+		if (_mainMenuDiegeticButtonsEnum == MenuMainDiegeticButtonsEnum.LoadGame)
 		{
 			Debug.Log("OPEN LOAD GAME");
 			_menuBackgroundController.ShowCanvasMenuBackground();
@@ -222,7 +222,7 @@ public class MainMenuDiegeticButtonController : MonoBehaviour
 			_menuManager.OpenAnyMenu();
 			_pauseMenuController.OpenLoadSubMenu();
 		}
-		if (_mainMenuDiegeticButtonsEnum == MainMenuDiegeticButtonsEnum.Settings)
+		if (_mainMenuDiegeticButtonsEnum == MenuMainDiegeticButtonsEnum.Settings)
 		{
 			Debug.Log("OPEN SETTINGS");
 			_menuBackgroundController.ShowCanvasMenuBackground();
@@ -231,7 +231,7 @@ public class MainMenuDiegeticButtonController : MonoBehaviour
 			_menuManager.OpenAnyMenu();
 			_pauseMenuController.OpenSettingsSubMenu();
 		}
-		if (_mainMenuDiegeticButtonsEnum == MainMenuDiegeticButtonsEnum.ChooseMission)
+		if (_mainMenuDiegeticButtonsEnum == MenuMainDiegeticButtonsEnum.ChooseMission)
 		{
 			Debug.Log("CHOOSE MISSION");
 			_menuBackgroundController.ShowCanvasMenuBackground();
@@ -241,7 +241,7 @@ public class MainMenuDiegeticButtonController : MonoBehaviour
 			_menuManager.PushPauseMenuLevel();
 			_playerCameraBlurFilter.ActivateCameraBlur();
 		}
-		if (_mainMenuDiegeticButtonsEnum == MainMenuDiegeticButtonsEnum.ReadNews)
+		if (_mainMenuDiegeticButtonsEnum == MenuMainDiegeticButtonsEnum.ReadNews)
 		{
 			Debug.Log("OPEN NEWS");
 			_menuBackgroundController.ShowCanvasMenuBackground();
@@ -250,7 +250,7 @@ public class MainMenuDiegeticButtonController : MonoBehaviour
 			DisableAllColliders();
 			_playerCameraBlurFilter.ActivateCameraBlur();
 		}
-		if (_mainMenuDiegeticButtonsEnum == MainMenuDiegeticButtonsEnum.ExitGame)
+		if (_mainMenuDiegeticButtonsEnum == MenuMainDiegeticButtonsEnum.ExitGame)
 		{
 			Debug.Log("EXIT GAME");
 			Application.Quit();

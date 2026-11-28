@@ -1,4 +1,4 @@
-﻿public enum MainMenuDiegeticButtonsEnum
+﻿public enum MenuMainDiegeticButtonsEnum
 {
 	NewGame,
 	LoadGame,

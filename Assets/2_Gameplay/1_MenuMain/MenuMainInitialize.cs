@@ -1,11 +1,11 @@
 ﻿using UnityEngine;
 
-public class MainMenuInitialize : MonoBehaviour
+public class MenuMainInitialize : MonoBehaviour
 {
-    [SerializeField] private MainMenuChooseMissionController _mainMenuChooseMissionController;
-    [SerializeField] private MainMenuReadNewsController _readNewsController;
-    [SerializeField] private MainMenuCanvasController _canvasController;
-    [SerializeField] private MainMenuDiegeticButtonController[] _diegeticButtonController;
+    [SerializeField] private MenuMainChooseMissionController _mainMenuChooseMissionController;
+    [SerializeField] private MenuMainReadNewsController _readNewsController;
+    [SerializeField] private MenuMainCanvasController _canvasController;
+    [SerializeField] private MenuMainDiegeticButtonController[] _diegeticButtonController;
 	[SerializeField] private CutsceneController _cutsceneNewGame;
 	[SerializeField] private GameObject _canvasMainMenu;
 	[SerializeField] private GameObject _canvasNewGameCutscene;

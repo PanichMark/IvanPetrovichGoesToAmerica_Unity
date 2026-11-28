@@ -1561,9 +1561,9 @@ Transform:
   m_Children:
   - {fileID: 308131229}
   - {fileID: 394655568081138430}
-  - {fileID: 533379219}
   - {fileID: 8754354432209188220}
   - {fileID: 5922751358073785276}
+  - {fileID: 533379219}
   - {fileID: 5520410755415925093}
   - {fileID: 6221561676320152961}
   - {fileID: 642605191361511369}
@@ -13586,7 +13586,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 173932774}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 759068dc7229d2343be1e51581daa36f, type: 3}
+  m_Script: {fileID: 11500000, guid: b7096a29358befd45b0a3ba9a9744f0d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &174530751
@@ -20578,7 +20578,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 308131228}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 53184a1acd29b4945b28fdb19e42a4ad, type: 3}
+  m_Script: {fileID: 11500000, guid: 71beb7f833a6331428271533b7070a56, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _mainMenuDiegeticButtonsEnum: 0
@@ -33155,7 +33155,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 533379218}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 53184a1acd29b4945b28fdb19e42a4ad, type: 3}
+  m_Script: {fileID: 11500000, guid: 71beb7f833a6331428271533b7070a56, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _mainMenuDiegeticButtonsEnum: 4
@@ -48669,7 +48669,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 817695963}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ef729b8b337e1c045971311dd9764bbc, type: 3}
+  m_Script: {fileID: 11500000, guid: 597441ac19457c4449a6647e1c466ddf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &823833778
@@ -65795,7 +65795,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1128389436}
-  - component: {fileID: 1128389435}
+  - component: {fileID: 1128389437}
   m_Layer: 0
   m_Name: === INITIALIZE MAIN MENU ===
   m_TagString: Untagged
@@ -65803,7 +65803,22 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1128389435
+--- !u!4 &1128389436
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1128389434}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.9914449, z: -0, w: 0.13052626}
+  m_LocalPosition: {x: 100.846, y: -7.789, z: -116.152}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 39541087}
+  m_LocalEulerAnglesHint: {x: 0, y: -165, z: 0}
+--- !u!114 &1128389437
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -65812,7 +65827,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1128389434}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 662205ac23206804a810ff7ffe3f8419, type: 3}
+  m_Script: {fileID: 11500000, guid: 15e2fdeec4df03144a0c4e1aca6348bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _mainMenuChooseMissionController: {fileID: 817695965}
@@ -65830,21 +65845,6 @@ MonoBehaviour:
   _cutsceneNewGame: {fileID: 1023867282}
   _canvasMainMenu: {fileID: 311566774}
   _canvasNewGameCutscene: {fileID: 479678885}
---- !u!4 &1128389436
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1128389434}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0.9914449, z: -0, w: 0.13052626}
-  m_LocalPosition: {x: 100.846, y: -7.789, z: -116.152}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 39541087}
-  m_LocalEulerAnglesHint: {x: 0, y: -165, z: 0}
 --- !u!1001 &1129099272
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -131403,7 +131403,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 2740696128518818524}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 53184a1acd29b4945b28fdb19e42a4ad, type: 3}
+  m_Script: {fileID: 11500000, guid: 71beb7f833a6331428271533b7070a56, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _mainMenuDiegeticButtonsEnum: 1
@@ -132011,7 +132011,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1827794457366655723}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 53184a1acd29b4945b28fdb19e42a4ad, type: 3}
+  m_Script: {fileID: 11500000, guid: 71beb7f833a6331428271533b7070a56, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _mainMenuDiegeticButtonsEnum: 5
@@ -132161,7 +132161,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 6447472785056010502}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 53184a1acd29b4945b28fdb19e42a4ad, type: 3}
+  m_Script: {fileID: 11500000, guid: 71beb7f833a6331428271533b7070a56, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _mainMenuDiegeticButtonsEnum: 3
@@ -132392,7 +132392,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 8229877887059210182}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 53184a1acd29b4945b28fdb19e42a4ad, type: 3}
+  m_Script: {fileID: 11500000, guid: 71beb7f833a6331428271533b7070a56, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _mainMenuDiegeticButtonsEnum: 2
@@ -132455,7 +132455,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 2318735222366393787}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 53184a1acd29b4945b28fdb19e42a4ad, type: 3}
+  m_Script: {fileID: 11500000, guid: 71beb7f833a6331428271533b7070a56, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _mainMenuDiegeticButtonsEnum: 7
@@ -132521,7 +132521,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 5151564707542781030}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 53184a1acd29b4945b28fdb19e42a4ad, type: 3}
+  m_Script: {fileID: 11500000, guid: 71beb7f833a6331428271533b7070a56, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _mainMenuDiegeticButtonsEnum: 6

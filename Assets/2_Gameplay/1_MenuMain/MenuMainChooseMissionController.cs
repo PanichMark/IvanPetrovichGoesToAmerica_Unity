@@ -2,7 +2,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-public class MainMenuChooseMissionController : MonoBehaviour
+public class MenuMainChooseMissionController : MonoBehaviour
 {
 	private MenuConfirmActionController _pauseMenuConfirmActionController;
 	public delegate void MainMenuChooseMissionHandler();
