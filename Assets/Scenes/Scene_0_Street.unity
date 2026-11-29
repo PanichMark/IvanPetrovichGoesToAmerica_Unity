@@ -6730,7 +6730,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _linkedMissionCondition: {fileID: 11400000, guid: 4141fb858b3f29543a2de2e0a3d1cbef, type: 2}
   _updateZoneStatus: 1
-  _isSubjectPlayer: 1
+  _isSubjectPlayer: 0
 --- !u!65 &133232665
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -39254,6 +39254,9 @@ PrefabInstance:
       addedObject: {fileID: 639967072}
     - targetCorrespondingSourceObject: {fileID: 4023577473073585539, guid: 6b16561caf5d6fa4180ccb63691ce508, type: 3}
       insertIndex: -1
+      addedObject: {fileID: 639967078}
+    - targetCorrespondingSourceObject: {fileID: 4023577473073585539, guid: 6b16561caf5d6fa4180ccb63691ce508, type: 3}
+      insertIndex: -1
       addedObject: {fileID: 639967076}
     - targetCorrespondingSourceObject: {fileID: 4023577473073585539, guid: 6b16561caf5d6fa4180ccb63691ce508, type: 3}
       insertIndex: -1
@@ -39373,6 +39376,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _linkedMissionCondition: {fileID: 11400000, guid: 8f41e362e580f274394e0726c387014a, type: 2}
+--- !u!114 &639967078
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 639967069}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 399b61c6b1a8c3442b282430bd494638, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _owner: {fileID: 133232664}
 --- !u!1 &640956703
 GameObject:
   m_ObjectHideFlags: 0

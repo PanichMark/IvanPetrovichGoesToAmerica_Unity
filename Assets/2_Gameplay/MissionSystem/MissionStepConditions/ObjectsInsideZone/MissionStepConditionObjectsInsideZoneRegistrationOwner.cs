@@ -70,18 +70,9 @@ public class MissionStepConditionObjectsInsideZoneRegistrationOwner : MonoBehavi
 				}
 			}
 
-			if (_missionsManager.ActiveMission.MissionSteps[_missionsManager.CurrentStepIndex].Conditions[0] is not MissionStepConditionObjectInteracted)
+			if (_isSubjectPlayer && other.gameObject == _player)
 			{
-				// so basically the thing is -
-				// its for the returning to releasing ChickenCage in BistroOwner MissionSteps
-				// if player has to pick up up AGAIN 
-				// and if he triggers the ObjectsInsideZone withOUT the cage
-				// it DOESNT count!
-
-				if (_isSubjectPlayer && other.gameObject == _player)
-				{
-					condition.ReportSubjectEntered(_player);
-				}
+				condition.ReportSubjectEntered(_player);
 			}
 
 		}
@@ -117,19 +108,11 @@ public class MissionStepConditionObjectsInsideZoneRegistrationOwner : MonoBehavi
 				}
 			}
 
-			if (_missionsManager.ActiveMission.MissionSteps[_missionsManager.CurrentStepIndex].Conditions[0] is not MissionStepConditionObjectInteracted)
+			if (_isSubjectPlayer && other.gameObject == _player)
 			{
-				// so basically the thing is -
-				// its for the returning to releasing ChickenCage in BistroOwner MissionSteps
-				// if player has to pick up up AGAIN 
-				// and if he triggers the ObjectsInsideZone withOUT the cage
-				// it DOESNT count!
-
-				if (_isSubjectPlayer && other.gameObject == _player)
-				{
-					condition.ReportSubjectExited(_player);
-				}
+				condition.ReportSubjectExited(_player);
 			}
+			
 		}
 	}
 
