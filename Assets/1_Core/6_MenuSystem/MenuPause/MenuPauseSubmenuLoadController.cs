@@ -19,6 +19,8 @@ public class MenuPauseSubmenuLoadController : MonoBehaviour
 
 	private TextMeshProUGUI _textComponentPauseSubMenuLoad;
 
+	private TextMeshProUGUI[] _textGameFileSlotNumber;
+
 	private GameObject[] _buttonsLoadGameFile;
 	private Button[] _buttonsComponentsLoadGameFile;
 	private TextMeshProUGUI[] _textComponentsGameFileDateAndTime;
@@ -56,6 +58,8 @@ public class MenuPauseSubmenuLoadController : MonoBehaviour
 
 		_textComponentPauseSubMenuLoad = _viewModelPauseSubMenuLoad.TextPauseSubMenuLoad.GetComponent<TextMeshProUGUI>();
 
+		_textGameFileSlotNumber = new TextMeshProUGUI[_bootstrap.GameData.NumberOfSafeFileSlots];
+
 		_buttonsLoadGameFile = _viewModelPauseSubMenuLoad.ButtonsLoadGameFile;
 		_buttonsComponentsLoadGameFile = new Button[_bootstrap.GameData.NumberOfSafeFileSlots];
 
@@ -67,6 +71,9 @@ public class MenuPauseSubmenuLoadController : MonoBehaviour
 		for (int i = 0; i < _bootstrap.GameData.NumberOfSafeFileSlots; i++)
 		{
 			int slot = i + 1;
+
+			_textGameFileSlotNumber[i] = _viewModelPauseSubMenuLoad.TextGameFileSlotNumber[i].GetComponent<TextMeshProUGUI>();
+			_textGameFileSlotNumber[i].text = slot.ToString();
 
 			_buttonsComponentsLoadGameFile[i] = _buttonsLoadGameFile[i].GetComponent<Button>();
 			_buttonsComponentsLoadGameFile[i].onClick.AddListener(() => OnRequestLoadSaveFileConfirmation?.Invoke(slot));

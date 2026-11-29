@@ -17,6 +17,8 @@ public class MenuPauseSubmenuSaveController : MonoBehaviour
 
 	private ViewModelMenuPauseSubmenuSave _viewModelPauseSubMenuSave;
 
+	private TextMeshProUGUI[] _textGameFileSlotNumber;
+
 	private GameObject _canvasPauseSubMenuSave;
 
 	private TextMeshProUGUI _textComponentPauseSubMenuSave;
@@ -85,6 +87,8 @@ public class MenuPauseSubmenuSaveController : MonoBehaviour
 		_containersSaveGameFile = new GameObject[_bootstrap.GameData.NumberOfSafeFileSlots];
 		_containersSaveGameFile = _viewModelPauseSubMenuSave.ContainersSaveGameFile;
 
+		_textGameFileSlotNumber = new TextMeshProUGUI[_bootstrap.GameData.NumberOfSafeFileSlots];
+
 		_buttonsRewriteGameFile = new GameObject[_bootstrap.GameData.NumberOfSafeFileSlots];
 		_buttonsRewriteGameFile = _viewModelPauseSubMenuSave.ButtonsRewriteGameFile;
 		_buttonsComponentsRewriteGameFile = new Button[_bootstrap.GameData.NumberOfSafeFileSlots];
@@ -102,6 +106,9 @@ public class MenuPauseSubmenuSaveController : MonoBehaviour
 		for (int i = 0; i < _bootstrap.GameData.NumberOfSafeFileSlots; i++)
 		{
 			int slot = i + 1;
+
+			_textGameFileSlotNumber[i] = _viewModelPauseSubMenuSave.TextGameFileSlotNumber[i].GetComponent<TextMeshProUGUI>();
+			_textGameFileSlotNumber[i].text = slot.ToString();
 
 			_buttonsComponentsRewriteGameFile[i] = _buttonsRewriteGameFile[i].GetComponent<Button>();
 			_buttonsComponentsRewriteGameFile[i].onClick.AddListener(() => OnRequestRewriteSaveFileConfirmation?.Invoke(slot));
