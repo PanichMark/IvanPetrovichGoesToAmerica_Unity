@@ -500,11 +500,12 @@ public class CutsceneController : MonoBehaviour
 		//_playerAnimator1stPerson.updateMode = AnimatorUpdateMode.Normal;
 		WasCutscenePlaying = false;
 		IsCutscenePlaying = false;
-		if (_shouldLoadScene)
+
+		if (_shouldLoadScene == false)
 		{
 			CutsceneResumeTime();
 		}
-			
+
 
 
 		_playerCameraStateMachineController.SetPlayerCameraState(_playerCameraController.PreviousPlayerCameraGameplayType);
@@ -538,7 +539,8 @@ public class CutsceneController : MonoBehaviour
 
 		if (_shouldLoadScene)
 		{
-			_gameSceneManager.StartCoroutine(_gameSceneManager.LoadGameplayScene((GameScenesGameplayEnum)_sceneToLoadAfterCutscene));
+
+			_gameSceneManager.StartCoroutine(_gameSceneManager.LoadGameplayScene(_sceneToLoadAfterCutscene));
 		}
 
 		if (_showMissionGoalHint)
