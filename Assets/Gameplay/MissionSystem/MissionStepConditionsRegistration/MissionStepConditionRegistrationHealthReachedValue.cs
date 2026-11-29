@@ -5,8 +5,7 @@ public class MissionStepConditionRegistrationHealthReachedValue : MonoBehaviour
 {
 	[SerializeField] private MissionStepConditionAbstract _linkedMissionCondition;
 
-	[SerializeField] private bool _isPlayerValue;
-	[SerializeField] private GameObject _targetNPC;
+	[SerializeField] private bool _isPlayerHealth;
 
 	[SerializeField] private float _targetHealthValue;
 
@@ -15,7 +14,7 @@ public class MissionStepConditionRegistrationHealthReachedValue : MonoBehaviour
 
 	private void Start()
 	{
-		if (_isPlayerValue)
+		if (_isPlayerHealth)
 		{
 			_playerHealthController = ServiceLocator.Resolve<PlayerHealthController>();
 	
@@ -26,7 +25,7 @@ public class MissionStepConditionRegistrationHealthReachedValue : MonoBehaviour
 		{
 
 
-			_NPChealthController = _targetNPC.GetComponent<NPChealthController>();
+			_NPChealthController = GetComponent<NPChealthController>();
 
 
 			_NPChealthController.OnHealthChanged += HandleHealthChanged;
@@ -49,7 +48,7 @@ public class MissionStepConditionRegistrationHealthReachedValue : MonoBehaviour
 	private void OnDestroy()
 	{
 
-		if (_isPlayerValue)
+		if (_isPlayerHealth)
 		{
 			_playerHealthController.OnHealthChanged -= HandleHealthChanged;
 		}
