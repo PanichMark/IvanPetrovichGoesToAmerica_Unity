@@ -4,11 +4,17 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "MissionStep", menuName = "Missions/MissionStep")]
 public class MissionStep : ScriptableObject
 {
+	public delegate void StepCompletedDelegate(int stepIndexCompleted);
+	public event StepCompletedDelegate OnStepCompletedEvent;
+
 	public string MissionStepGoal_RU;
 	public string MissionStepGoal_EN;
-	private MissionsManager _missionsManager;
+	private int _stepIndex;
+	private int _requestedNextStepIndex;
+	private bool _isCurrentStep;
 	public bool ShowMissionMarker => showMissionMarker;
-	public bool IsCurrentStep => _missionsManager.ActiveMission.MissionSteps[_missionsManager.CurrentStepIndex] == this;
+	public bool IsCurrentStep => _isCurrentStep;
+	public int RequestedNextStepIndex => _requestedNextStepIndex;
 
 	private readonly List<MonoBehaviour> _registeredActions = new List<MonoBehaviour>();
 
@@ -58,21 +64,25 @@ public class MissionStep : ScriptableObject
 
 	public void OnStepCompleted(int goToNextStep)
 	{
-		//if (_missionsManager.CurrentStepIndex <= _maxStepIndexIgnore && _missionsManager.CurrentStepIndex >= _minStepIndexIgnore)
-		//{
-			_missionsManager.GoToNextStep(goToNextStep);
-		//}
+		_requestedNextStepIndex = goToNextStep;
+		OnStepCompletedEvent?.Invoke(_stepIndex);
 	}
 
-	public void Initialize(MissionsManager missionsManager)
+	public void Initialize(int stepIndex)
 	{
-		_missionsManager = missionsManager;
+		_stepIndex = stepIndex;
+		_isCurrentStep = false;
 		ClearAllMissionStepActionsLists();
 
 		foreach (var condition in StepConditions)
 		{
 			condition.Initialize(this);
 		}
+	}
+
+	public void SetCurrentStep(bool isCurrentStep)
+	{
+		_isCurrentStep = isCurrentStep;
 	}
 
 	public void ClearAllMissionStepActionsLists()

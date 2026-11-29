@@ -14,9 +14,6 @@ public class MissionStepConditionDialogueOutcomeRegistration : MonoBehaviour
 	{
 		_dialogueController = GetComponent<NPCdialogueController>();
 
-		// Регистрируем владельца (самого NPC) в условии
-		_linkedMissionCondition.RegisterOwner(gameObject);
-
 		// Подписываемся на общий селектор диалога
 		_dialogueController.OnDialogueAnswerSelected += HandleDialogueSelection;
 	}

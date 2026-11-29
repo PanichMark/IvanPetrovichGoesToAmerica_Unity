@@ -118,9 +118,12 @@ public class MissionsManager : MonoBehaviour, IJsonSaveLoad
 	{
 		foreach (var mission in _gameMissions.MissionsInOrder)
 		{
-			foreach (var step in mission.MissionSteps)
+			for (int i = 0; i < mission.MissionSteps.Length; i++)
 			{
-				step.Initialize(this);
+				var step = mission.MissionSteps[i];
+				step.Initialize(i);
+				step.OnStepCompletedEvent -= HandleStepCompleted;
+				step.OnStepCompletedEvent += HandleStepCompleted;
 
 				if (step is MissionStep typedStep)
 				{
@@ -132,6 +135,38 @@ public class MissionsManager : MonoBehaviour, IJsonSaveLoad
 						}
 					}
 				}
+			}
+		}
+
+		if (ActiveMission != null && ActiveMission.MissionSteps.Length > 0)
+		{
+			ActiveMission.MissionSteps[CurrentStepIndex].SetCurrentStep(true);
+		}
+	}
+
+	private void HandleStepCompleted(int stepIndexCompleted)
+	{
+		if (ActiveMission == null || stepIndexCompleted < 0 || stepIndexCompleted >= ActiveMission.MissionSteps.Length)
+		{
+			return;
+		}
+
+		var completedStep = ActiveMission.MissionSteps[stepIndexCompleted];
+		GoToNextStep(completedStep.RequestedNextStepIndex);
+	}
+
+	private void ClearAllCurrentStepFlags()
+	{
+		if (_gameMissions == null || _gameMissions.MissionsInOrder == null)
+		{
+			return;
+		}
+
+		foreach (var mission in _gameMissions.MissionsInOrder)
+		{
+			foreach (var step in mission.MissionSteps)
+			{
+				step.SetCurrentStep(false);
 			}
 		}
 	}
@@ -205,6 +240,8 @@ public class MissionsManager : MonoBehaviour, IJsonSaveLoad
 			}
 		}
 
+		ClearAllCurrentStepFlags();
+
 		if (ActiveMission != null && CurrentStepIndex >= 0 && CurrentStepIndex < ActiveMission.MissionSteps.Length)
 		{
 			_previousMissionStepIndex = CurrentStepIndex;
@@ -225,6 +262,8 @@ public class MissionsManager : MonoBehaviour, IJsonSaveLoad
 
 		if (CurrentStepIndex < ActiveMission.MissionSteps.Length)
 		{
+			ActiveMission.MissionSteps[CurrentStepIndex].SetCurrentStep(true);
+
 			//ActiveMission.MissionSteps[CurrentStepIndex].OnMissionStepStartDoSomwthing();
 
 			ActiveMission.MissionSteps[CurrentStepIndex].OnStepStarted();
@@ -280,6 +319,17 @@ public class MissionsManager : MonoBehaviour, IJsonSaveLoad
 	// PERSISTENCE OBJECTS UNSUBS BECAUSE ITS SCRIPTABLE OBJECT!!!!!!
 	private void OnDestroy()
 	{
+		if (_gameMissions != null && _gameMissions.MissionsInOrder != null)
+		{
+			foreach (var mission in _gameMissions.MissionsInOrder)
+			{
+				foreach (var step in mission.MissionSteps)
+				{
+					step.OnStepCompletedEvent -= HandleStepCompleted;
+				}
+			}
+		}
+
 		if (_missionStepConditionWithProgress != null)
 		{
 			_missionStepConditionWithProgress.OnStepConditionProgressUpdated -= HandleStepProgress;

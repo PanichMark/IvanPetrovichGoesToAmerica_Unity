@@ -8,9 +8,6 @@ public class MissionStepConditionObjectInteractedRegistration : MonoBehaviour
 
 	private void Start()
 	{
-		_linkedMissionCondition.RegisterOwner(gameObject);
-		//Debug.Log($"{gameObject.name} зарегистрировал себя в условии {_linkedMissionCondition.name}");
-
 		_interactable = GetComponent<IInteractable>();
 		_interactable.OnInteract += TriggerInteraction;
 	}
