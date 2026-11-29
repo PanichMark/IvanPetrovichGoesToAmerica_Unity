@@ -23,9 +23,8 @@ MonoBehaviour:
     \u0432 \u043B\u043E\u0431\u0431\u0438 1 \u043B\u0438\u0431\u0431\u043E \u043F\u043E\u0433\u043E\u0432\u043E\u0440\u0438\u0442\u044C
     \u0441 \u043A\u043E\u043D\u0441\u044C\u0435\u0440\u0436\u043E\u043C \u043B\u043E\u0431\u0431\u0438
     2)"
-  showMissionMarker: 1
-  _minStepIndexIgnore: 0
-  _maxStepIndexIgnore: 0
+  showMissionMarker: 0
+  _canStepBeReturnedTo: 0
   StepConditions:
   - {fileID: 11400000, guid: 63389108c57cec643a041b711b6acfed, type: 2}
   - {fileID: 11400000, guid: 254bea2609621d849bfc6def875d405d, type: 2}

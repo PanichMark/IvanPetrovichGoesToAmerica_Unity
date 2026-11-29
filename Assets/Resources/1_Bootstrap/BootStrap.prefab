@@ -51,7 +51,7 @@ MonoBehaviour:
   _playerPrefsPresequisites: 0
   _playerPrefsReset: 1
   _applyConfigsPlayer: 1
-  _playerTransform: {fileID: 11400000, guid: 16f7f56b624dc4e49987a0d885e97b3e, type: 2}
+  _playerTransform: {fileID: 11400000, guid: 24133ea7fea9c0d4780b2970c7ece413, type: 2}
   _playerHealth: 100
   _playerHealingItems: 8
   _playerMana: 100
@@ -61,6 +61,6 @@ MonoBehaviour:
   _playerAmmo: {fileID: 11400000, guid: ba889de390a4d7648af20ff7494b8832, type: 2}
   _applyConfigsMission: 1
   _mission: {fileID: 11400000, guid: 3e12f522c0bdf7d4ba4b70092e6c1080, type: 2}
-  _missionStep: 24
+  _missionStep: 20
   _debugNPC: 1
   _immediateLocks: 1

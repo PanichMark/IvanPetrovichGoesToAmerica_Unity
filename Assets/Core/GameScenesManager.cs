@@ -83,7 +83,7 @@ public class GameScenesManager : MonoBehaviour, IJsonSaveLoad
 
 	public IEnumerator LoadGameplayScene(GameScenesGameplayEnum scene)
 	{
-		Time.timeScale = 0f;
+		
 		_imageComponentLoadingScreen.color = Color.white;
 		_loadingScreenInfo.SetActive(true);
 		Debug.Log($"Loading scene {scene} Started Initial");
@@ -95,6 +95,7 @@ public class GameScenesManager : MonoBehaviour, IJsonSaveLoad
 		_canvasLoadingScreen.SetActive(true);
 		Cursor.lockState = CursorLockMode.Locked;
 		Cursor.visible = false;
+		Time.timeScale = 0f;
 
 		string sceneName = scene.ToString();
 		string missionName = null;
