@@ -25,8 +25,8 @@ public class ViewModelMenuJournalSectionInventory : ViewModelAbstract
 	public ViewModelMenuJournalSectionInventory(GameObject canvas, int numberOfInventoryRows, int numberOfInventorySlots)
 	{
 		InventoryRows = new GameObject[numberOfInventoryRows];
-		ButtonsInventorySlots = new GameObject[numberOfInventoryRows];
-		ImagesInventorySlotItems = new GameObject[numberOfInventoryRows];
+		ButtonsInventorySlots = new GameObject[numberOfInventorySlots];
+		ImagesInventorySlotItems = new GameObject[numberOfInventorySlots];
 
 		TextPlayerMoneyRubles = FindDeepGameObject(canvas, "TextPlayerMoneyRubles");
 		TextHealingItems = FindDeepGameObject(canvas, "TextHealingItems");
@@ -51,9 +51,7 @@ public class ViewModelMenuJournalSectionInventory : ViewModelAbstract
 			string inventoryItemSlot = "InventoryItemSlot" + (i + 1);
 			string inventoryItemSlotImage = "InventoryItemSlotImage" + (i + 1);
 
-			
 			ButtonsInventorySlots[i] = FindDeepGameObject(canvas, inventoryItemSlot);
-			Debug.Log(ButtonsInventorySlots[i].name);
 			ImagesInventorySlotItems[i] = FindDeepGameObject(canvas, inventoryItemSlotImage);
 		}
 

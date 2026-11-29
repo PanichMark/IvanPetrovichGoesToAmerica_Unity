@@ -374,8 +374,8 @@ public class Bootstrap : MonoBehaviour
 
 	private IEnumerator InitializePlayerSystems()
 	{
-		_gameObjectPlayer = Instantiate((GameObject)Resources.Load("1_Bootstrap/Player/Bootstrap_PlayerGameObject"));
-		GameObjectPlayerCamera = Instantiate((GameObject)Resources.Load("1_Bootstrap/Player/Bootstrap_PlayerCameraGameObject"));
+		_gameObjectPlayer = Instantiate(GameData.PlayerGameObject);
+		GameObjectPlayerCamera = Instantiate(GameData.PlayerCameraGameObject);
 
 		_bootstrapSubProcessPlayerSystems = new BootstrapSubProcessPlayerSystems(
 			this,
