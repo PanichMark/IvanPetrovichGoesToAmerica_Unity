@@ -50,7 +50,7 @@ public class NPCdebugHUDcontroller : MonoBehaviour
 		if (_NPChealthController != null)
 		{
 			_textComponentNPCcurrentHealth.text = _NPChealthController.NPCconfigHealth.NPCcurrentHealth.ToString();
-			_NPChealthController.OnNPChealthChanged += ShowNewNPChealth;
+			_NPChealthController.OnHealthChanged += ShowNewNPChealth;
 		}
 
 		ShowNewNPCstate(_NPCstateMachineController.CurrentNPCState);

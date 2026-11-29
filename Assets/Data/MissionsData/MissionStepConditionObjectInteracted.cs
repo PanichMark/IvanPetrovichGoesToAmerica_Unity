@@ -24,7 +24,7 @@ public class MissionStepConditionObjectInteracted : MissionStepConditionAbstract
 		{
 			_isConditionMet = true;
 
-			Debug.Log(GoToNextStep);
+			//Debug.Log(GoToNextStep);
 			_missionStepAbstract.OnStepCompleted(GoToNextStep);
 			//Debug.Log($"[Условие] Взаимодействие с {_stepConditionOwner.name} засчитано.");
 			//NotifyMissionManagerOnStepCompletion(); // Сообщаем менеджеру о завершении шага

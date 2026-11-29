@@ -8,10 +8,7 @@ public class MissionStepActionRegistrationNPCdialogueEnable : MonoBehaviour, IMi
 
 	private void Start()
 	{
-		if (_linkedMissionStep != null)
-		{
-			_linkedMissionStep.RegisterAction(this);
-		}
+		_linkedMissionStep.RegisterAction(this);
 	}
 
 	public void PerformAction()

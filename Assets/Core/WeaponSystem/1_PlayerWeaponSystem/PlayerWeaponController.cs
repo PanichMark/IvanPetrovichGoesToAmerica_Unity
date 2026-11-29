@@ -258,6 +258,8 @@ public class PlayerWeaponController : MonoBehaviour, IJsonSaveLoad
 
 	public void UnlockWeapon(GameObject weaponPrefab)
 	{
+		//Debug.Log(weaponPrefab);
+
 		int index = ExtractWeaponIndex(weaponPrefab.name);
 
 		if (index == -1)

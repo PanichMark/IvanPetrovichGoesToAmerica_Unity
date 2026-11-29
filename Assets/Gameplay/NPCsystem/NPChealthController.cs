@@ -4,8 +4,6 @@ public class NPChealthController : MonoBehaviour, IDamageable
 {
 	[SerializeField] private ConfigNPCHealth _NPCconfigHealth;
 
-	public delegate void NPChealthHandler(float newHealth);
-	public event NPChealthHandler OnNPChealthChanged;
 	public delegate void HealthHandler(float newHealth);
 	public event HealthHandler OnHealthChanged;
 	public ConfigNPCHealth NPCconfigHealth => _NPCconfigHealth;	
@@ -30,7 +28,7 @@ public class NPChealthController : MonoBehaviour, IDamageable
 	{
 		_currentHealth = Health;
 
-		OnNPChealthChanged?.Invoke(_currentHealth);
+		OnHealthChanged?.Invoke(_currentHealth);
 
 		if (_currentHealth <= 0)
 		{
@@ -47,8 +45,8 @@ public class NPChealthController : MonoBehaviour, IDamageable
 			Debug.Log($"{_NPCabstract.InteractionObjectNameSystem} was damaged by {amount}, current health {CurrentHealth - amount}");
 
 			_currentHealth -= amount;
-
-			OnNPChealthChanged?.Invoke(_currentHealth);
+			
+			OnHealthChanged?.Invoke(_currentHealth);
 
 			if (_currentHealth <= 0)
 			{
@@ -56,7 +54,7 @@ public class NPChealthController : MonoBehaviour, IDamageable
 			}
 		}
 
-		OnHealthChanged?.Invoke(_currentHealth);
+		//OnHealthChanged?.Invoke(_currentHealth);
 	}
 
 	public void ObjectIsFullyDamaged()

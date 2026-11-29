@@ -25,7 +25,7 @@ public class TriggerZoneObject : GameplayObjectJsonSaveLoad
 		_triggerZone = GetComponent<Collider>();
 
 
-		Debug.Log("IT DID INITIALIZE");
+		//Debug.Log("IT DID INITIALIZE");
 		_triggerZone.isTrigger = true;
 
 		if (SceneManager.GetSceneAt(1).name == GameScenesSystemEnum.Scene_System_EndGameTitles.ToString())

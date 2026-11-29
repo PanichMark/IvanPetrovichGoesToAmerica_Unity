@@ -26,7 +26,7 @@ public class MissionStepConditionRegistrationHealthReachedValue : MonoBehaviour
 
 
 			_NPChealthController = GetComponent<NPChealthController>();
-
+			//Debug.Log(_NPChealthController);
 
 			_NPChealthController.OnHealthChanged += HandleHealthChanged;
 		
@@ -36,11 +36,16 @@ public class MissionStepConditionRegistrationHealthReachedValue : MonoBehaviour
 
 	private void HandleHealthChanged(float currentHealth)
 	{
+		//Debug.Log(1);
+
 		if (_linkedMissionCondition is not MissionStepConditionHealthReachedValue healthCondition) return;
+		//Debug.Log(2);
 		if (healthCondition.IsConditionMet) return;
+		//Debug.Log(3);
 
 		if (currentHealth <= _targetHealthValue)
 		{
+			//Debug.Log(4);
 			healthCondition.CompleteCondition();
 		}
 	}

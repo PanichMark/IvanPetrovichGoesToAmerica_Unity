@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-public class MissionStepConditionPickableObjectReleasedRegistration : MonoBehaviour
+public class MissionStepConditionRegistrationPickableObjectReleased : MonoBehaviour
 {
 	[SerializeField] private MissionStepConditionAbstract _linkedMissionCondition;
 

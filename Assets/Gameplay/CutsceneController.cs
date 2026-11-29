@@ -489,41 +489,44 @@ public class CutsceneController : MonoBehaviour
 			}
 		}
 
-			if (_playerBehaviourController.WasPlayerArmed)
-			{
-				_playerBehaviourController.ArmPlayer();
-			}
+		if (_playerBehaviourController.WasPlayerArmed)
+		{
+			_playerBehaviourController.ArmPlayer();
+		}
 
-			_menuManager.CloseCutsceneMenu();
+		_menuManager.CloseCutsceneMenu();
 
 
-			//_playerAnimator1stPerson.updateMode = AnimatorUpdateMode.Normal;
-			WasCutscenePlaying = false;
-			IsCutscenePlaying = false;
+		//_playerAnimator1stPerson.updateMode = AnimatorUpdateMode.Normal;
+		WasCutscenePlaying = false;
+		IsCutscenePlaying = false;
+		if (_shouldLoadScene)
+		{
 			CutsceneResumeTime();
+		}
 			
 
 
-			_playerCameraStateMachineController.SetPlayerCameraState(_playerCameraController.PreviousPlayerCameraGameplayType);
+		_playerCameraStateMachineController.SetPlayerCameraState(_playerCameraController.PreviousPlayerCameraGameplayType);
 
-			_gameController.MakePlayerControllable();
-			_gameController.MakeGameSavable();
+		_gameController.MakePlayerControllable();
+		_gameController.MakeGameSavable();
 
-			if (_shouldChangeNPCState)
+		if (_shouldChangeNPCState)
+		{
+			foreach (var data in _NPCstateChanges)
 			{
-				foreach (var data in _NPCstateChanges)
+				if (data.npcObject != null)
 				{
-					if (data.npcObject != null)
+					var controller = data.npcObject.GetComponent<NPCstateMachineController>();
+					if (controller != null)
 					{
-						var controller = data.npcObject.GetComponent<NPCstateMachineController>();
-						if (controller != null)
-						{
-							controller.SetNPCState(data.stateToSet);
-							//Debug.Log($"Катсцена {gameObject.name} изменила состояние NPC {data.npcObject.name} на {data.stateToSet}.");
-						}
+						controller.SetNPCState(data.stateToSet);
+						//Debug.Log($"Катсцена {gameObject.name} изменила состояние NPC {data.npcObject.name} на {data.stateToSet}.");
 					}
 				}
 			}
+		}
 
 
 		if (_newPlayerTransform != null)
@@ -533,10 +536,10 @@ public class CutsceneController : MonoBehaviour
 		}
 
 
-			if (_shouldLoadScene)
-			{
-				_gameSceneManager.StartCoroutine(_gameSceneManager.LoadGameplayScene((GameScenesGameplayEnum)_sceneToLoadAfterCutscene));
-			}
+		if (_shouldLoadScene)
+		{
+			_gameSceneManager.StartCoroutine(_gameSceneManager.LoadGameplayScene((GameScenesGameplayEnum)_sceneToLoadAfterCutscene));
+		}
 
 		if (_showMissionGoalHint)
 		{
@@ -544,22 +547,22 @@ public class CutsceneController : MonoBehaviour
 		}
 
 		if (_shouldInteractWithObjects)
+		{
+			foreach (var data in _interactionObjects)
 			{
-				foreach (var data in _interactionObjects)
+				if (data != null && data.GetComponent<IInteractable>() != null)
 				{
-					if (data != null && data.GetComponent<IInteractable>() != null)
-					{
-						data.GetComponent<IInteractable>().InteractAfterDialogueOrCutscene();
-					}
+					data.GetComponent<IInteractable>().InteractAfterDialogueOrCutscene();
 				}
 			}
+		}
 
 			//Destroy(gameObject);
 
 
 
 
-			gameObject.SetActive(false);
+		gameObject.SetActive(false);
 			//Debug.Log($"Post-cutscene {gameObject.name} actions executed.");
 	}
 	
