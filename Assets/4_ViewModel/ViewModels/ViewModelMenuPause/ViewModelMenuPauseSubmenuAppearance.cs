@@ -5,8 +5,8 @@ public class ViewModelMenuPauseSubmenuAppearance : ViewModelAbstract
 {
 	public GameObject ButtonClosePauseSubMenuAppearance;
 
-	public ViewModelMenuPauseSubmenuAppearance(Bootstrap bootstrap, GameObject canvas)
+	public ViewModelMenuPauseSubmenuAppearance(GameObject canvas)
 	{
-		ButtonClosePauseSubMenuAppearance = bootstrap.FindDeepGameObject(canvas, "ButtonClosePauseSubMenuAppearance");
+		ButtonClosePauseSubMenuAppearance = FindDeepGameObject(canvas, "ButtonClosePauseSubMenuAppearance");
 	}
 }

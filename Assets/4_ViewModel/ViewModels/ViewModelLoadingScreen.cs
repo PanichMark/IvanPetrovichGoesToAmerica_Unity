@@ -14,18 +14,18 @@ public class ViewModelLoadingScreen : ViewModelAbstract
 
 	public GameObject SliderSceneLoadingStatus;
 
-	public ViewModelLoadingScreen(Bootstrap bootstrap, GameObject canvas)
+	public ViewModelLoadingScreen(GameObject canvas)
 	{
-		LoadingScreenInfo = bootstrap.FindDeepGameObject(canvas, "LoadingScreenInfo");
+		LoadingScreenInfo = FindDeepGameObject(canvas, "LoadingScreenInfo");
 
-		ImageScene = bootstrap.FindDeepGameObject(canvas, "ImageScene");
+		ImageScene = FindDeepGameObject(canvas, "ImageScene");
 
-		TextMissionName = bootstrap.FindDeepGameObject(canvas, "TextMissionName");
-		TextSceneName = bootstrap.FindDeepGameObject(canvas, "TextSceneName");
-		TextSceneDescription = bootstrap.FindDeepGameObject(canvas, "TextSceneDescription");
-		TextLoadingIsReady = bootstrap.FindDeepGameObject(canvas, "TextLoadingIsReady");
-		BackgroundLoadingIsReady = bootstrap.FindDeepGameObject(canvas, "BackgroundLoadingIsReady");
+		TextMissionName = FindDeepGameObject(canvas, "TextMissionName");
+		TextSceneName = FindDeepGameObject(canvas, "TextSceneName");
+		TextSceneDescription = FindDeepGameObject(canvas, "TextSceneDescription");
+		TextLoadingIsReady = FindDeepGameObject(canvas, "TextLoadingIsReady");
+		BackgroundLoadingIsReady = FindDeepGameObject(canvas, "BackgroundLoadingIsReady");
 
-		SliderSceneLoadingStatus = bootstrap.FindDeepGameObject(canvas, "SliderSceneLoadingStatus");
+		SliderSceneLoadingStatus = FindDeepGameObject(canvas, "SliderSceneLoadingStatus");
 	}
 }

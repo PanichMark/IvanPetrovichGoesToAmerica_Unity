@@ -14,31 +14,31 @@ public class ViewModelHUDinteraction : ViewModelAbstract
 
 	public GameObject TextStrangleHintNPC;
 
-	public ViewModelHUDinteraction(Bootstrap bootstrap, GameObject canvas)
+	public ViewModelHUDinteraction(GameObject canvas)
 	{
-		DotInteraction = bootstrap.FindDeepGameObject(canvas, "DotInteraction");
+		DotInteraction = FindDeepGameObject(canvas, "DotInteraction");
 
-		TextInteractionMessageMain = bootstrap.FindDeepGameObject(canvas, "TextMainInteraction");
-		TextInteractionMessageFail = bootstrap.FindDeepGameObject(canvas, "TextFailInteraction");
+		TextInteractionMessageMain = FindDeepGameObject(canvas, "TextMainInteraction");
+		TextInteractionMessageFail = FindDeepGameObject(canvas, "TextFailInteraction");
 
 		TextsGainedItems = new GameObject[]
 		{
-			bootstrap.FindDeepGameObject(canvas,"TextGainedItem1"),
-			bootstrap.FindDeepGameObject(canvas,"TextGainedItem2"),
-			bootstrap.FindDeepGameObject(canvas,"TextGainedItem3")
+			FindDeepGameObject(canvas,"TextGainedItem1"),
+			FindDeepGameObject(canvas,"TextGainedItem2"),
+			FindDeepGameObject(canvas,"TextGainedItem3")
 		};
 
 		ImagesGainedItems = new GameObject[]
 		{
-			bootstrap.FindDeepGameObject(canvas,"ImageGainedItem1"),
-			bootstrap.FindDeepGameObject(canvas,"ImageGainedItem2"),
-			bootstrap.FindDeepGameObject(canvas,"ImageGainedItem3")
+			FindDeepGameObject(canvas,"ImageGainedItem1"),
+			FindDeepGameObject(canvas,"ImageGainedItem2"),
+			FindDeepGameObject(canvas,"ImageGainedItem3")
 		};
-		TextPhraseLine = bootstrap.FindDeepGameObject(canvas, "TextPhrase");
+		TextPhraseLine = FindDeepGameObject(canvas, "TextPhrase");
 
-		HUDinteraction= bootstrap.FindDeepGameObject(canvas, "HUDinteraction");
-		HUDphraseLine = bootstrap.FindDeepGameObject(canvas, "HUDphraseLine");
+		HUDinteraction= FindDeepGameObject(canvas, "HUDinteraction");
+		HUDphraseLine = FindDeepGameObject(canvas, "HUDphraseLine");
 
-		TextStrangleHintNPC = bootstrap.FindDeepGameObject(canvas, "TextChokeNPC");
+		TextStrangleHintNPC = FindDeepGameObject(canvas, "TextChokeNPC");
 	}
 }

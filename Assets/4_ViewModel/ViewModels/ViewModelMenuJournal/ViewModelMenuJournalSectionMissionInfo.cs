@@ -17,21 +17,21 @@ public class ViewModelMenuJournalSectionMissionInfo : ViewModelAbstract
 
 	public GameObject TextNoMapFound;
 
-	public ViewModelMenuJournalSectionMissionInfo(Bootstrap bootstrap, GameObject canvas)
+	public ViewModelMenuJournalSectionMissionInfo(GameObject canvas)
 	{
-		TextMissionStep = bootstrap.FindDeepGameObject(canvas, "TextMissionStep");
-		ImageMissionTarget = bootstrap.FindDeepGameObject(canvas, "ImageMissionTarget");
-		TextMissionDescription = bootstrap.FindDeepGameObject(canvas, "TextMissionDescription");
-		TextMissionName = bootstrap.FindDeepGameObject(canvas, "TextMissionName");
+		TextMissionStep = FindDeepGameObject(canvas, "TextMissionStep");
+		ImageMissionTarget = FindDeepGameObject(canvas, "ImageMissionTarget");
+		TextMissionDescription = FindDeepGameObject(canvas, "TextMissionDescription");
+		TextMissionName = FindDeepGameObject(canvas, "TextMissionName");
 
-		MissionMaps = bootstrap.FindDeepGameObject(canvas, "MissionMaps");
+		MissionMaps = FindDeepGameObject(canvas, "MissionMaps");
 
-		TextMissionMapName = bootstrap.FindDeepGameObject(canvas, "TextMissionMapName");
-		ImageMissionMap = bootstrap.FindDeepGameObject(canvas, "ImageMissionMap");
-		TextMissionMapDescription = bootstrap.FindDeepGameObject(canvas, "TextMissionMapDescription");
-		ButtonNextMissionMap = bootstrap.FindDeepGameObject(canvas, "ButtonNextMissionMap");
-		ButtonPreviousMissionMap = bootstrap.FindDeepGameObject(canvas, "ButtonPreviousMissionMap");
+		TextMissionMapName = FindDeepGameObject(canvas, "TextMissionMapName");
+		ImageMissionMap = FindDeepGameObject(canvas, "ImageMissionMap");
+		TextMissionMapDescription = FindDeepGameObject(canvas, "TextMissionMapDescription");
+		ButtonNextMissionMap = FindDeepGameObject(canvas, "ButtonNextMissionMap");
+		ButtonPreviousMissionMap = FindDeepGameObject(canvas, "ButtonPreviousMissionMap");
 
-		TextNoMapFound = bootstrap.FindDeepGameObject(canvas, "TextNoMapFound");
+		TextNoMapFound = FindDeepGameObject(canvas, "TextNoMapFound");
 	}
 }

@@ -13,17 +13,17 @@ public class ViewModelBootstrapSignTermsAndConditions : ViewModelAbstract
 	public GameObject ToggleAgreeWithTerms;
 	public GameObject TextToggleAgreeWithTerms;
 
-	public ViewModelBootstrapSignTermsAndConditions(Bootstrap bootstrap, GameObject canvas)
+	public ViewModelBootstrapSignTermsAndConditions(GameObject canvas)
 	{
-		TextHeaderTermsAndConditions = bootstrap.FindDeepGameObject(canvas, "TextHeaderTermsAndConditions");
-		TextTermsAndConditions = bootstrap.FindDeepGameObject(canvas, "TextTermsAndConditions");
+		TextHeaderTermsAndConditions = FindDeepGameObject(canvas, "TextHeaderTermsAndConditions");
+		TextTermsAndConditions = FindDeepGameObject(canvas, "TextTermsAndConditions");
 
-		ButtonSign = bootstrap.FindDeepGameObject(canvas, "ButtonSign");
-		TextButtonSign = bootstrap.FindDeepGameObject(canvas, "TextButtonSign");
-		ButtonRefuse = bootstrap.FindDeepGameObject(canvas, "ButtonRefuse");
-		TextButtonRefuse = bootstrap.FindDeepGameObject(canvas, "TextButtonRefuse");
+		ButtonSign = FindDeepGameObject(canvas, "ButtonSign");
+		TextButtonSign = FindDeepGameObject(canvas, "TextButtonSign");
+		ButtonRefuse = FindDeepGameObject(canvas, "ButtonRefuse");
+		TextButtonRefuse = FindDeepGameObject(canvas, "TextButtonRefuse");
 
-		ToggleAgreeWithTerms = bootstrap.FindDeepGameObject(canvas, "ToggleAgreeWithTerms");
-		TextToggleAgreeWithTerms = bootstrap.FindDeepGameObject(canvas, "TextToggleAgreeWithTerms");
+		ToggleAgreeWithTerms = FindDeepGameObject(canvas, "ToggleAgreeWithTerms");
+		TextToggleAgreeWithTerms = FindDeepGameObject(canvas, "TextToggleAgreeWithTerms");
 	}
 }

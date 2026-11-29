@@ -2,7 +2,7 @@
 
 public class ViewModelMenuJournalSectionStatistics : ViewModelAbstract
 {
-	public ViewModelMenuJournalSectionStatistics(Bootstrap bootstrap, GameObject canvas)
+	public ViewModelMenuJournalSectionStatistics(GameObject canvas)
 	{
 
 	}

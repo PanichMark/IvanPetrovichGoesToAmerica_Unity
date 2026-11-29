@@ -9,13 +9,13 @@ public class ViewModelMenuPauseSubmenuSettingsSectionGraphics : ViewModelAbstrac
 	public GameObject ToggleTurnOnSSAO;
 	public GameObject TextToggleTurnOnSSAO;
 
-	public ViewModelMenuPauseSubmenuSettingsSectionGraphics(Bootstrap bootstrap, GameObject canvas)
+	public ViewModelMenuPauseSubmenuSettingsSectionGraphics(GameObject canvas)
 	{
-		TextSectionGraphicsMessage = bootstrap.FindDeepGameObject(canvas, "TextSectionGraphicsMessage");
+		TextSectionGraphicsMessage = FindDeepGameObject(canvas, "TextSectionGraphicsMessage");
 
-		ToggleTurnOnShadows = bootstrap.FindDeepGameObject(canvas, "ToggleTurnOnShadows");
-		TextToggleTurnOnShadows = bootstrap.FindDeepGameObject(canvas, "TextToggleTurnOnShadows");
-		ToggleTurnOnSSAO = bootstrap.FindDeepGameObject(canvas, "ToggleTurnOnSSAO");
-		TextToggleTurnOnSSAO = bootstrap.FindDeepGameObject(canvas, "TextToggleTurnOnSSAO");
+		ToggleTurnOnShadows = FindDeepGameObject(canvas, "ToggleTurnOnShadows");
+		TextToggleTurnOnShadows = FindDeepGameObject(canvas, "TextToggleTurnOnShadows");
+		ToggleTurnOnSSAO = FindDeepGameObject(canvas, "ToggleTurnOnSSAO");
+		TextToggleTurnOnSSAO = FindDeepGameObject(canvas, "TextToggleTurnOnSSAO");
 	}
 }

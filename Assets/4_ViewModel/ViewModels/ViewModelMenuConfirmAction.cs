@@ -11,14 +11,14 @@ public class ViewModelMenuConfirmAction : ViewModelAbstract
 	public GameObject TextButtonCancelAction;
 
 
-	public ViewModelMenuConfirmAction(Bootstrap bootstrap, GameObject canvas)
+	public ViewModelMenuConfirmAction(GameObject canvas)
 	{
-		TextActionMessage = bootstrap.FindDeepGameObject(canvas, "TextActionMessage");
+		TextActionMessage = FindDeepGameObject(canvas, "TextActionMessage");
 
-		ButtonConfirmAction = bootstrap.FindDeepGameObject(canvas, "ButtonConfirmAction");
-		TextButtonConfirmAction = bootstrap.FindDeepGameObject(canvas, "TextButtonConfirmAction");
+		ButtonConfirmAction = FindDeepGameObject(canvas, "ButtonConfirmAction");
+		TextButtonConfirmAction = FindDeepGameObject(canvas, "TextButtonConfirmAction");
 
-		ButtonCancelAction = bootstrap.FindDeepGameObject(canvas, "ButtonCancelAction");
-		TextButtonCancelAction = bootstrap.FindDeepGameObject(canvas, "TextButtonCancelAction");
+		ButtonCancelAction = FindDeepGameObject(canvas, "ButtonCancelAction");
+		TextButtonCancelAction = FindDeepGameObject(canvas, "TextButtonCancelAction");
 	}
 }

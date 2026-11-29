@@ -7,29 +7,29 @@ public class ViewModelMenuPause : ViewModelAbstract
 
 	public GameObject TextDeathMessage;
 
-	public ViewModelMenuPause(Bootstrap bootstrap, GameObject canvas)
+	public ViewModelMenuPause(GameObject canvas)
 	{
 		ButtonsPauseMenu = new[]
 		{
-			bootstrap.FindDeepGameObject(canvas, "ButtonPauseMenuResume"),
-			bootstrap.FindDeepGameObject(canvas, "ButtonPauseMenuSave"),
-			bootstrap.FindDeepGameObject(canvas, "ButtonPauseMenuLoad"),
-			bootstrap.FindDeepGameObject(canvas, "ButtonPauseMenuAppearance"),
-			bootstrap.FindDeepGameObject(canvas, "ButtonPauseMenuTutorial"),
-			bootstrap.FindDeepGameObject(canvas, "ButtonPauseMenuSettings"),
-			bootstrap.FindDeepGameObject(canvas, "ButtonPauseMenuExitToMainMenu")
+			FindDeepGameObject(canvas, "ButtonPauseMenuResume"),
+			FindDeepGameObject(canvas, "ButtonPauseMenuSave"),
+			FindDeepGameObject(canvas, "ButtonPauseMenuLoad"),
+			FindDeepGameObject(canvas, "ButtonPauseMenuAppearance"),
+			FindDeepGameObject(canvas, "ButtonPauseMenuTutorial"),
+			FindDeepGameObject(canvas, "ButtonPauseMenuSettings"),
+			FindDeepGameObject(canvas, "ButtonPauseMenuExitToMainMenu")
 		};
 		TextButtonsPauseMenu = new[]
 		{
-			bootstrap.FindDeepGameObject(canvas, "TextButtonPauseMenuResume"),
-			bootstrap.FindDeepGameObject(canvas, "TextButtonPauseMenuSave"),
-			bootstrap.FindDeepGameObject(canvas, "TextButtonPauseMenuLoad"),
-			bootstrap.FindDeepGameObject(canvas, "TextButtonPauseMenuAppearance"),
-			bootstrap.FindDeepGameObject(canvas, "TextButtonPauseMenuTutorial"),
-			bootstrap.FindDeepGameObject(canvas, "TextButtonPauseMenuSettings"),
-			bootstrap.FindDeepGameObject(canvas, "TextButtonPauseMenuExitToMainMenu")
+			FindDeepGameObject(canvas, "TextButtonPauseMenuResume"),
+			FindDeepGameObject(canvas, "TextButtonPauseMenuSave"),
+			FindDeepGameObject(canvas, "TextButtonPauseMenuLoad"),
+			FindDeepGameObject(canvas, "TextButtonPauseMenuAppearance"),
+			FindDeepGameObject(canvas, "TextButtonPauseMenuTutorial"),
+			FindDeepGameObject(canvas, "TextButtonPauseMenuSettings"),
+			FindDeepGameObject(canvas, "TextButtonPauseMenuExitToMainMenu")
 		};
 
-		TextDeathMessage = bootstrap.FindDeepGameObject(canvas, "TextDeathMessage");
+		TextDeathMessage = FindDeepGameObject(canvas, "TextDeathMessage");
 	}
 }

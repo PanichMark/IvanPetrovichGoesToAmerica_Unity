@@ -4,8 +4,8 @@ public class ViewModelHUDsavingProcess : ViewModelAbstract
 {
 	public GameObject Gear;
 
-	public ViewModelHUDsavingProcess(Bootstrap bootstrap, GameObject canvas)
+	public ViewModelHUDsavingProcess(GameObject canvas)
 	{
-		Gear = bootstrap.FindDeepGameObject(canvas, "Gear");
+		Gear = FindDeepGameObject(canvas, "Gear");
 	}
 }

@@ -16,7 +16,7 @@ public class ViewModelMenuPauseSubmenuSave : ViewModelAbstract
 	public GameObject[] TextGameFileDateAndTime;
 	public GameObject[] ImageSceneGameFile;
 
-	public TextMeshProUGUI[] TextGameFileSlotNumber;
+	public GameObject[] TextGameFileSlotNumber;
 
 	public GameObject[] ButtonsDeleteGameFile;
 	public GameObject[] TextButtonsDeleteGameFile;
@@ -27,26 +27,26 @@ public class ViewModelMenuPauseSubmenuSave : ViewModelAbstract
 	public GameObject Scrollbar;
 	public GameObject ScrollbarHandle;
 
-	public ViewModelMenuPauseSubmenuSave(Bootstrap bootstrap, GameObject canvas)
+	public ViewModelMenuPauseSubmenuSave(GameObject canvas, int numberOfSafeFileSlots)
 	{
-		ContainersSaveGameFile = new GameObject[bootstrap.GameData.NumberOfSafeFileSlots];
+		ContainersSaveGameFile = new GameObject[numberOfSafeFileSlots];
 
-		ButtonsRewriteGameFile = new GameObject[bootstrap.GameData.NumberOfSafeFileSlots];
-		TextGameFileSceneName = new GameObject[bootstrap.GameData.NumberOfSafeFileSlots];
-		TextGameFileDateAndTime = new GameObject[bootstrap.GameData.NumberOfSafeFileSlots];
-		TextGameFileMissionName = new GameObject[bootstrap.GameData.NumberOfSafeFileSlots];
-		ImageSceneGameFile = new GameObject[bootstrap.GameData.NumberOfSafeFileSlots];
+		ButtonsRewriteGameFile = new GameObject[numberOfSafeFileSlots];
+		TextGameFileSceneName = new GameObject[numberOfSafeFileSlots];
+		TextGameFileDateAndTime = new GameObject[numberOfSafeFileSlots];
+		TextGameFileMissionName = new GameObject[numberOfSafeFileSlots];
+		ImageSceneGameFile = new GameObject[numberOfSafeFileSlots];
 
-		TextGameFileSlotNumber = new TextMeshProUGUI[bootstrap.GameData.NumberOfSafeFileSlots];
+		TextGameFileSlotNumber = new GameObject[numberOfSafeFileSlots];
 
-		ButtonsDeleteGameFile = new GameObject[bootstrap.GameData.NumberOfSafeFileSlots];
-		TextButtonsDeleteGameFile = new GameObject[bootstrap.GameData.NumberOfSafeFileSlots];
+		ButtonsDeleteGameFile = new GameObject[numberOfSafeFileSlots];
+		TextButtonsDeleteGameFile = new GameObject[numberOfSafeFileSlots];
 
-		TextPauseSubMenuSave = bootstrap.FindDeepGameObject(canvas, "TextPauseSubMenuSave");
+		TextPauseSubMenuSave = FindDeepGameObject(canvas, "TextPauseSubMenuSave");
 
-		ButtonBoxCreateNewGameFile = bootstrap.FindDeepGameObject(canvas, "ButtonBoxCreateNewGameFile");
-		ButtonCreateNewGameFile = bootstrap.FindDeepGameObject(canvas, "ButtonCreateNewGameFile");
-		TextButtonCreateNewGameFile = bootstrap.FindDeepGameObject(canvas, "TextCreateNewGameFile");
+		ButtonBoxCreateNewGameFile = FindDeepGameObject(canvas, "ButtonBoxCreateNewGameFile");
+		ButtonCreateNewGameFile = FindDeepGameObject(canvas, "ButtonCreateNewGameFile");
+		TextButtonCreateNewGameFile = FindDeepGameObject(canvas, "TextCreateNewGameFile");
 
 		string textMissionNameGameFile = "TextMissionName";
 		string textSceneNameGameFile = "TextSceneName";
@@ -55,32 +55,31 @@ public class ViewModelMenuPauseSubmenuSave : ViewModelAbstract
 
 		string textButtonDeleteGameFileName = "TextButtonDeleteGameFile";
 
-		for (int i = 0; i < bootstrap.GameData.NumberOfSafeFileSlots; i++)
+		for (int i = 0; i < numberOfSafeFileSlots; i++)
 		{
 			string containerSaveGameFile = "ButtonSave" + (i + 1);
 
 			string buttonRewriteGameFile = "ButtonSaveGameFile" + (i + 1);
 			string buttonDeleteGameFileName = "ButtonDeleteGameFile" + (i + 1);
 
-			ContainersSaveGameFile[i] = bootstrap.FindDeepGameObject(canvas, containerSaveGameFile);
+			ContainersSaveGameFile[i] = FindDeepGameObject(canvas, containerSaveGameFile);
 
-			ButtonsRewriteGameFile[i] = bootstrap.FindDeepGameObject(canvas, buttonRewriteGameFile);
-			TextGameFileSceneName[i] = bootstrap.FindDeepGameObject(ButtonsRewriteGameFile[i], textSceneNameGameFile);
-			TextGameFileDateAndTime[i] = bootstrap.FindDeepGameObject(ButtonsRewriteGameFile[i], textDateAndTimeGameFile);
-			TextGameFileMissionName[i] = bootstrap.FindDeepGameObject(ButtonsRewriteGameFile[i], textMissionNameGameFile);
-			ImageSceneGameFile[i] = bootstrap.FindDeepGameObject(ButtonsRewriteGameFile[i], imageSceneGameFile);
+			ButtonsRewriteGameFile[i] = FindDeepGameObject(canvas, buttonRewriteGameFile);
+			TextGameFileSceneName[i] = FindDeepGameObject(ButtonsRewriteGameFile[i], textSceneNameGameFile);
+			TextGameFileDateAndTime[i] = FindDeepGameObject(ButtonsRewriteGameFile[i], textDateAndTimeGameFile);
+			TextGameFileMissionName[i] = FindDeepGameObject(ButtonsRewriteGameFile[i], textMissionNameGameFile);
+			ImageSceneGameFile[i] = FindDeepGameObject(ButtonsRewriteGameFile[i], imageSceneGameFile);
 
-			ButtonsDeleteGameFile[i] = bootstrap.FindDeepGameObject(canvas, buttonDeleteGameFileName);
-			TextButtonsDeleteGameFile[i] = bootstrap.FindDeepGameObject(ButtonsDeleteGameFile[i], textButtonDeleteGameFileName);
+			ButtonsDeleteGameFile[i] = FindDeepGameObject(canvas, buttonDeleteGameFileName);
+			TextButtonsDeleteGameFile[i] = FindDeepGameObject(ButtonsDeleteGameFile[i], textButtonDeleteGameFileName);
 
-			TextGameFileSlotNumber[i] = bootstrap.FindDeepGameObject(ButtonsRewriteGameFile[i], "TextSlotNumber").GetComponent<TextMeshProUGUI>();
-			TextGameFileSlotNumber[i].text = $"{i + 1}";
+			TextGameFileSlotNumber[i] = FindDeepGameObject(ButtonsRewriteGameFile[i], "TextSlotNumber");
 		}
 
-		ButtonClosePauseSubMenuSave = bootstrap.FindDeepGameObject(canvas, "ButtonClosePauseSubMenuSave");
-		TextButtonClosePauseSubMenuSave = bootstrap.FindDeepGameObject(canvas, "TextButtonClosePauseSubMenuSave");
+		ButtonClosePauseSubMenuSave = FindDeepGameObject(canvas, "ButtonClosePauseSubMenuSave");
+		TextButtonClosePauseSubMenuSave = FindDeepGameObject(canvas, "TextButtonClosePauseSubMenuSave");
 
-		Scrollbar = bootstrap.FindDeepGameObject(canvas, "Scrollbar");
-		ScrollbarHandle = bootstrap.FindDeepGameObject(canvas, "ScrollbarHandle");
+		Scrollbar = FindDeepGameObject(canvas, "Scrollbar");
+		ScrollbarHandle = FindDeepGameObject(canvas, "ScrollbarHandle");
 	}
 }

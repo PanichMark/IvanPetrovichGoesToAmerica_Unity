@@ -25,38 +25,38 @@ public class ViewModelHUDweapons : ViewModelAbstract
 	public GameObject CrosshairCrossbow;
 	public GameObject[] ListCrosshairTypesCrossbow = new GameObject[4];
 
-	public ViewModelHUDweapons(Bootstrap bootstrap, GameObject canvas)
+	public ViewModelHUDweapons(GameObject canvas)
 	{
-		HUDammo = bootstrap.FindDeepGameObject(canvas, "HUDammo");
-		TextRightWeaponAmmoMagazineNumber = bootstrap.FindDeepGameObject(canvas, "TextRightWeaponAmmoMagazineNumber");
-		TextRightWeaponAmmoReserveNumber = bootstrap.FindDeepGameObject(canvas, "TextRightWeaponAmmoReserveNumber");
-		RightWeaponAmmoBox = bootstrap.FindDeepGameObject(canvas, "RightWeaponAmmoBox");
-		TextLeftWeaponAmmoMagazineNumber = bootstrap.FindDeepGameObject(canvas, "TextLeftWeaponAmmoMagazineNumber");
-		TextLeftWeaponAmmoReserveNumber = bootstrap.FindDeepGameObject(canvas, "TextLeftWeaponAmmoReserveNumber");
-		LeftWeaponAmmoBox = bootstrap.FindDeepGameObject(canvas, "LeftWeaponAmmoBox");
+		HUDammo = FindDeepGameObject(canvas, "HUDammo");
+		TextRightWeaponAmmoMagazineNumber = FindDeepGameObject(canvas, "TextRightWeaponAmmoMagazineNumber");
+		TextRightWeaponAmmoReserveNumber = FindDeepGameObject(canvas, "TextRightWeaponAmmoReserveNumber");
+		RightWeaponAmmoBox = FindDeepGameObject(canvas, "RightWeaponAmmoBox");
+		TextLeftWeaponAmmoMagazineNumber = FindDeepGameObject(canvas, "TextLeftWeaponAmmoMagazineNumber");
+		TextLeftWeaponAmmoReserveNumber = FindDeepGameObject(canvas, "TextLeftWeaponAmmoReserveNumber");
+		LeftWeaponAmmoBox = FindDeepGameObject(canvas, "LeftWeaponAmmoBox");
 
-		HUDcrosshiars = bootstrap.FindDeepGameObject(canvas, "HUDcrosshairs");
+		HUDcrosshiars = FindDeepGameObject(canvas, "HUDcrosshairs");
 
-		CrosshairRevolver = bootstrap.FindDeepGameObject(HUDcrosshiars, "CrosshairRevolver");
+		CrosshairRevolver = FindDeepGameObject(HUDcrosshiars, "CrosshairRevolver");
 
-		CrosshairAutoPistol = bootstrap.FindDeepGameObject(HUDcrosshiars, "CrosshairAutoPistol");
+		CrosshairAutoPistol = FindDeepGameObject(HUDcrosshiars, "CrosshairAutoPistol");
 		for (int i = 0; i < ListCrosshairPartsAutoPistol.Length; i++)
 		{
-			ListCrosshairPartsAutoPistol[i] = bootstrap.FindDeepGameObject(CrosshairAutoPistol, $"CrosshairAutoPistolPart{i + 1}");
+			ListCrosshairPartsAutoPistol[i] = FindDeepGameObject(CrosshairAutoPistol, $"CrosshairAutoPistolPart{i + 1}");
 		}
 
-		CrosshairShotgun = bootstrap.FindDeepGameObject(HUDcrosshiars, "CrosshairShotgun");
+		CrosshairShotgun = FindDeepGameObject(HUDcrosshiars, "CrosshairShotgun");
 		for (int i = 0; i < ListCrosshairPartsShotgun.Length; i++)
 		{
-			ListCrosshairPartsShotgun[i] = bootstrap.FindDeepGameObject(CrosshairShotgun, $"CrosshairShotgunPart{i + 1}");
+			ListCrosshairPartsShotgun[i] = FindDeepGameObject(CrosshairShotgun, $"CrosshairShotgunPart{i + 1}");
 		}
 
-		CrosshairTranquilizer = bootstrap.FindDeepGameObject(HUDcrosshiars, "CrosshairTranquilizer");
+		CrosshairTranquilizer = FindDeepGameObject(HUDcrosshiars, "CrosshairTranquilizer");
 
-		CrosshairCrossbow = bootstrap.FindDeepGameObject(HUDcrosshiars, "CrosshairCrossbow");
-		ListCrosshairTypesCrossbow[0] = bootstrap.FindDeepGameObject(CrosshairCrossbow, "CrosshairCrossbowDefault");
-		ListCrosshairTypesCrossbow[1] = bootstrap.FindDeepGameObject(CrosshairCrossbow, "CrosshairCrossbowPlungingAvailable");
-		ListCrosshairTypesCrossbow[2] = bootstrap.FindDeepGameObject(CrosshairCrossbow, "CrosshairCrossbowHookingObjectAvailable");
-		ListCrosshairTypesCrossbow[3] = bootstrap.FindDeepGameObject(CrosshairCrossbow, "CrosshairCrossbowFail");
+		CrosshairCrossbow = FindDeepGameObject(HUDcrosshiars, "CrosshairCrossbow");
+		ListCrosshairTypesCrossbow[0] = FindDeepGameObject(CrosshairCrossbow, "CrosshairCrossbowDefault");
+		ListCrosshairTypesCrossbow[1] = FindDeepGameObject(CrosshairCrossbow, "CrosshairCrossbowPlungingAvailable");
+		ListCrosshairTypesCrossbow[2] = FindDeepGameObject(CrosshairCrossbow, "CrosshairCrossbowHookingObjectAvailable");
+		ListCrosshairTypesCrossbow[3] = FindDeepGameObject(CrosshairCrossbow, "CrosshairCrossbowFail");
 	}
 }

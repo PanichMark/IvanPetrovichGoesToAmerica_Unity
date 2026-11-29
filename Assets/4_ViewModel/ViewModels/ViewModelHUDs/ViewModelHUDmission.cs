@@ -9,13 +9,13 @@ public class ViewModelHUDmission : ViewModelAbstract
 	public GameObject TextNewMissionGoal;
 	public GameObject TextNewMissionGoalDisplay;
 
-	public ViewModelHUDmission(Bootstrap bootstrap, GameObject canvas)
+	public ViewModelHUDmission(GameObject canvas)
 	{
-		HUDmission = bootstrap.FindDeepGameObject(canvas, "HUDmission");
+		HUDmission = FindDeepGameObject(canvas, "HUDmission");
 
-		ImageMissionGoalMarker = bootstrap.FindDeepGameObject(canvas, "MissionGoalMarker");
+		ImageMissionGoalMarker = FindDeepGameObject(canvas, "MissionGoalMarker");
 
-		TextNewMissionGoal = bootstrap.FindDeepGameObject(canvas, "TextNewMissionGoal");
-		TextNewMissionGoalDisplay = bootstrap.FindDeepGameObject(canvas, "TextNewMissionGoalDisplay");
+		TextNewMissionGoal = FindDeepGameObject(canvas, "TextNewMissionGoal");
+		TextNewMissionGoalDisplay = FindDeepGameObject(canvas, "TextNewMissionGoalDisplay");
 	}
 }

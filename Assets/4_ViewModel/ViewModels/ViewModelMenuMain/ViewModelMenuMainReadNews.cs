@@ -11,15 +11,15 @@ public class ViewModelMenuMainReadNews : ViewModelAbstract
 
 	public GameObject TextReadNews;
 
-	public ViewModelMenuMainReadNews(Bootstrap bootstrap, GameObject canvas)
+	public ViewModelMenuMainReadNews(GameObject canvas)
 	{
-		ButtonCloseMainMenuReadNews = bootstrap.FindDeepGameObject(canvas, "ButtonCloseMainMenuReadNews");
-		TextButtonCloseMainMenuReadNews = bootstrap.FindDeepGameObject(canvas, "TextButtonCloseMainMenuReadNews");
+		ButtonCloseMainMenuReadNews = FindDeepGameObject(canvas, "ButtonCloseMainMenuReadNews");
+		TextButtonCloseMainMenuReadNews = FindDeepGameObject(canvas, "TextButtonCloseMainMenuReadNews");
 
-		ButtonYouTube = bootstrap.FindDeepGameObject(canvas, "YouTube");
-		ButtonGitHub = bootstrap.FindDeepGameObject(canvas, "GitHub");
-		ButtonDTF = bootstrap.FindDeepGameObject(canvas, "DTF");
+		ButtonYouTube = FindDeepGameObject(canvas, "YouTube");
+		ButtonGitHub = FindDeepGameObject(canvas, "GitHub");
+		ButtonDTF = FindDeepGameObject(canvas, "DTF");
 
-		TextReadNews = bootstrap.FindDeepGameObject(canvas, "TextReadNews");
+		TextReadNews = FindDeepGameObject(canvas, "TextReadNews");
 	}
 }

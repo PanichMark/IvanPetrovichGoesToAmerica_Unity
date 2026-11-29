@@ -21,25 +21,25 @@ public class ViewModelMenuJournal : ViewModelAbstract
 	public GameObject ButtonJournalSectionStatistics;
 	public GameObject TextButtonJournalSectionStatistics;
 
-	public ViewModelMenuJournal(Bootstrap bootstrap, GameObject canvas)
+	public ViewModelMenuJournal(GameObject canvas)
 	{
-		ButtonCloseJournalMenu = bootstrap.FindDeepGameObject(canvas, "ButtonCloseJournalMenu");
-		TextButtonCloseJournalMenu = bootstrap.FindDeepGameObject(canvas, "TextButtonCloseJournalMenu");
+		ButtonCloseJournalMenu = FindDeepGameObject(canvas, "ButtonCloseJournalMenu");
+		TextButtonCloseJournalMenu = FindDeepGameObject(canvas, "TextButtonCloseJournalMenu");
 
-		JournalSectionMissionInfo = bootstrap.FindDeepGameObject(canvas, "JournalSubSectionMissionInfo");
-		ButtonJournalSectionMissionInfo = bootstrap.FindDeepGameObject(canvas, "ButtonJournalSubSectionMissionInfo");
-		TextButtonJournalSectionMissionInfo = bootstrap.FindDeepGameObject(canvas, "TextButtonJournalSubSectionMissionInfo");
+		JournalSectionMissionInfo = FindDeepGameObject(canvas, "JournalSubSectionMissionInfo");
+		ButtonJournalSectionMissionInfo = FindDeepGameObject(canvas, "ButtonJournalSubSectionMissionInfo");
+		TextButtonJournalSectionMissionInfo = FindDeepGameObject(canvas, "TextButtonJournalSubSectionMissionInfo");
 
-		JournalSectionSkillTree = bootstrap.FindDeepGameObject(canvas, "JournalSubSectionMissionSkillTree");
-		ButtonJournalSectionSkillTree = bootstrap.FindDeepGameObject(canvas, "ButtonJournalSubSectionMissionSkillTree");
-		TextButtonJournalSectionSkillTree = bootstrap.FindDeepGameObject(canvas, "TextButtonJournalSubSectionMissionSkillTree");
+		JournalSectionSkillTree = FindDeepGameObject(canvas, "JournalSubSectionMissionSkillTree");
+		ButtonJournalSectionSkillTree = FindDeepGameObject(canvas, "ButtonJournalSubSectionMissionSkillTree");
+		TextButtonJournalSectionSkillTree = FindDeepGameObject(canvas, "TextButtonJournalSubSectionMissionSkillTree");
 
-		JournalSectionInventory = bootstrap.FindDeepGameObject(canvas, "JournalSubSectionMissionInventory");
-		ButtonJournalSectionInventory = bootstrap.FindDeepGameObject(canvas, "ButtonJournalSubSectionMissionInventory");
-		TextButtonJournalSectionInventory = bootstrap.FindDeepGameObject(canvas, "TextButtonJournalSubSectionMissionInventory");
+		JournalSectionInventory = FindDeepGameObject(canvas, "JournalSubSectionMissionInventory");
+		ButtonJournalSectionInventory = FindDeepGameObject(canvas, "ButtonJournalSubSectionMissionInventory");
+		TextButtonJournalSectionInventory = FindDeepGameObject(canvas, "TextButtonJournalSubSectionMissionInventory");
 
-		JournalSectionStatistics = bootstrap.FindDeepGameObject(canvas, "JournalSubSectionMissionStatistics");
-		ButtonJournalSectionStatistics = bootstrap.FindDeepGameObject(canvas, "ButtonJournalSubSectionMissionStatistics");
-		TextButtonJournalSectionStatistics = bootstrap.FindDeepGameObject(canvas, "TextButtonJournalSubSectionMissionStatistics");
+		JournalSectionStatistics = FindDeepGameObject(canvas, "JournalSubSectionMissionStatistics");
+		ButtonJournalSectionStatistics = FindDeepGameObject(canvas, "ButtonJournalSubSectionMissionStatistics");
+		TextButtonJournalSectionStatistics = FindDeepGameObject(canvas, "TextButtonJournalSubSectionMissionStatistics");
 	}
 }

@@ -241,39 +241,39 @@ public class BootstrapSubProcessMenuSystem
 			_canvasMenuCutscene,
 			_canvasHUDmonocular);
 
-		ViewModelMenuChooseFirstLanguage = new ViewModelBootstrapChooseFirstLanguage(_bootstrap, _canvasMenuChooseFirstLanguage);
+		ViewModelMenuChooseFirstLanguage = new ViewModelBootstrapChooseFirstLanguage(_canvasMenuChooseFirstLanguage);
 
-		ViewModelPauseMenu = new ViewModelMenuPause(_bootstrap, _canvasPauseMenu);
-		_viewModelPauseSubMenuSave = new ViewModelMenuPauseSubmenuSave(_bootstrap, _canvasPauseSubMenuSave);
-		_viewModelPauseSubMenuLoad = new ViewModelMenuPauseSubmenuLoad(_bootstrap, _canvasPauseSubMenuLoad);
+		ViewModelPauseMenu = new ViewModelMenuPause(_canvasPauseMenu);
+		_viewModelPauseSubMenuSave = new ViewModelMenuPauseSubmenuSave(_canvasPauseSubMenuSave, _bootstrap.GameData.NumberOfSafeFileSlots);
+		_viewModelPauseSubMenuLoad = new ViewModelMenuPauseSubmenuLoad(_canvasPauseSubMenuLoad, _bootstrap.GameData.NumberOfSafeFileSlots);
 		//_viewModelPauseSubMenuAppearance = new ViewModelPauseSubMenuAppearance(_bootstrap, _canvasPauseSubMenuAppearance);
-		_viewModelPauseSubMenuTutorial = new ViewModelMenuPauseSubmenuTutorial(_bootstrap, _canvasPauseSubMenuTutorial);
-		_viewModelPauseSubMenuSettings = new ViewModelMenuPauseSubmenuSettings(_bootstrap, _canvasPauseSubMenuSettings);
-		_viewModelPauseSubMenuSettingsGameDifficultyController = new ViewModelMenuPauseSubmenuSettingsGameDifficultyController(_bootstrap, _canvasPauseSubMenuSettingsGameDifficultyController);
-		_viewModelPauseMenuConfirmAction = new ViewModelMenuConfirmAction(_bootstrap, _canvasMenuConfirmAction);
-		_viewModelMainMenuReadNews = new ViewModelMenuMainReadNews(_bootstrap, _canvasMainMenuReadNews);
-		ViewModelHUDhealthAndMana = new ViewModelHUDhealthAndMana(_bootstrap, _canvasHUDhealthAndMana);
-		ViewModelHUDAmmo = new ViewModelHUDweapons(_bootstrap, CanvasHUDammo);
-		ViewModelWeaponWheel = new ViewModelMenuWeaponWheel(_bootstrap, CanvasMenuWeaponWheel);
-		ViewModelHUDMission = new ViewModelHUDmission(_bootstrap, _canvasHUDmission);
-		ViewModelSavingProcess = new ViewModelHUDsavingProcess(_bootstrap, _canvasSavingProcess);
-		ViewModelHUDInteraction = new ViewModelHUDinteraction(_bootstrap, CanvasHUDinteraction);
-		ViewModelMenuNote = new ViewModelMenuNote(_bootstrap, _canvasMenuNote);
-		ViewModelMenuLockpickMechanical = new ViewModelMenuLockMechanical(_bootstrap, _canvasMenuLockpickMechanical);
-		ViewModelMenuLockpickElectronic = new ViewModelMenuLockElectronic(_bootstrap, _canvasMenuLockpickElectronic);
-		ViewModelMenuDialogue = new ViewModelMenuDialogue(_bootstrap, _canvasMenuDialogue);
-		ViewModelMenuCutscene = new ViewModelMenuCutscene(_bootstrap, _canvasMenuCutscene);
-		ViewModelBootstrapSignTermsAndConditions = new ViewModelBootstrapSignTermsAndConditions(_bootstrap, _canvasBootstrapSignTermsAndConditions);
-		ViewModelMainMenuChooseMission = new ViewModelMenuMainChooseMission(_bootstrap, _canvasMainMenuChooseMission);
+		_viewModelPauseSubMenuTutorial = new ViewModelMenuPauseSubmenuTutorial(_canvasPauseSubMenuTutorial);
+		_viewModelPauseSubMenuSettings = new ViewModelMenuPauseSubmenuSettings(_canvasPauseSubMenuSettings);
+		_viewModelPauseSubMenuSettingsGameDifficultyController = new ViewModelMenuPauseSubmenuSettingsGameDifficultyController(_canvasPauseSubMenuSettingsGameDifficultyController);
+		_viewModelPauseMenuConfirmAction = new ViewModelMenuConfirmAction(_canvasMenuConfirmAction);
+		_viewModelMainMenuReadNews = new ViewModelMenuMainReadNews(_canvasMainMenuReadNews);
+		ViewModelHUDhealthAndMana = new ViewModelHUDhealthAndMana(_canvasHUDhealthAndMana);
+		ViewModelHUDAmmo = new ViewModelHUDweapons(CanvasHUDammo);
+		ViewModelWeaponWheel = new ViewModelMenuWeaponWheel(CanvasMenuWeaponWheel);
+		ViewModelHUDMission = new ViewModelHUDmission(_canvasHUDmission);
+		ViewModelSavingProcess = new ViewModelHUDsavingProcess(_canvasSavingProcess);
+		ViewModelHUDInteraction = new ViewModelHUDinteraction(CanvasHUDinteraction);
+		ViewModelMenuNote = new ViewModelMenuNote(_canvasMenuNote);
+		ViewModelMenuLockpickMechanical = new ViewModelMenuLockMechanical(_canvasMenuLockpickMechanical);
+		ViewModelMenuLockpickElectronic = new ViewModelMenuLockElectronic(_canvasMenuLockpickElectronic);
+		ViewModelMenuDialogue = new ViewModelMenuDialogue(_canvasMenuDialogue);
+		ViewModelMenuCutscene = new ViewModelMenuCutscene(_canvasMenuCutscene);
+		ViewModelBootstrapSignTermsAndConditions = new ViewModelBootstrapSignTermsAndConditions(_canvasBootstrapSignTermsAndConditions);
+		ViewModelMainMenuChooseMission = new ViewModelMenuMainChooseMission(_canvasMainMenuChooseMission);
 
-		_viewModelPauseSubMenuSettingsSectionGeneral = new ViewModelMenuPauseSubmenuSettingsSectionGeneral(_bootstrap, _canvasPauseSubMenuSettings);
-		_viewModelPauseSubMenuSettingsSectionControls = new ViewModelMenuPauseSubmenuSettingsSectionControls(_bootstrap, _canvasPauseSubMenuSettings);
-		_viewModelPauseSubMenuSettingsSectionGraphics = new ViewModelMenuPauseSubmenuSettingsSectionGraphics(_bootstrap, _canvasPauseSubMenuSettings);
-		ViewModelPauseSubMenuSettingsSectionAudio = new ViewModelMenuPauseSubmenuSettingsSectionAudio(_bootstrap, _canvasPauseSubMenuSettings);
+		_viewModelPauseSubMenuSettingsSectionGeneral = new ViewModelMenuPauseSubmenuSettingsSectionGeneral(_canvasPauseSubMenuSettings);
+		_viewModelPauseSubMenuSettingsSectionControls = new ViewModelMenuPauseSubmenuSettingsSectionControls(_canvasPauseSubMenuSettings);
+		_viewModelPauseSubMenuSettingsSectionGraphics = new ViewModelMenuPauseSubmenuSettingsSectionGraphics(_canvasPauseSubMenuSettings);
+		ViewModelPauseSubMenuSettingsSectionAudio = new ViewModelMenuPauseSubmenuSettingsSectionAudio(_canvasPauseSubMenuSettings);
 
-		_viewModelJournalMenu = new ViewModelMenuJournal(_bootstrap, _canvasJournalMenu);
-		ViewModelJournalMenuSectionInventory  = new ViewModelMenuJournalSectionInventory(_bootstrap, _canvasJournalMenu);
-		_viewModelJournalMenuSectionMissionInfo = new ViewModelMenuJournalSectionMissionInfo(_bootstrap, _canvasJournalMenu);
+		_viewModelJournalMenu = new ViewModelMenuJournal(_canvasJournalMenu);
+		ViewModelJournalMenuSectionInventory  = new ViewModelMenuJournalSectionInventory(_canvasJournalMenu, _bootstrap.GameData.NumberOfInventoryRows, _bootstrap.GameData.NumberOfInventorySlots);
+		_viewModelJournalMenuSectionMissionInfo = new ViewModelMenuJournalSectionMissionInfo(_canvasJournalMenu);
 		//_viewModelJournalMenuSectionStatistics = new ViewModelJournalMenuSectionStatistics(_bootstrap, _canvasJournalMenu);
 
 

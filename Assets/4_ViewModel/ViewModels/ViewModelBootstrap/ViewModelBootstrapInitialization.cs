@@ -9,14 +9,14 @@ public class ViewModelBootstrapInitialization : ViewModelAbstract
 	public GameObject TextSavingProcessIcon;
 	public GameObject Gear;
 
-	public ViewModelBootstrapInitialization(Bootstrap bootstrap, GameObject canvas)
+	public ViewModelBootstrapInitialization(GameObject canvas)
 	{
-		BootstrapInitializationPart1 = bootstrap.FindDeepGameObject(canvas, "BootstrapInitializationPart1");
-		BootstrapInitializationPart2 = bootstrap.FindDeepGameObject(canvas, "BootstrapInitializationPart2");
-		BootstrapInitializationPart3 = bootstrap.FindDeepGameObject(canvas, "BootstrapInitializationPart3");
+		BootstrapInitializationPart1 = FindDeepGameObject(canvas, "BootstrapInitializationPart1");
+		BootstrapInitializationPart2 = FindDeepGameObject(canvas, "BootstrapInitializationPart2");
+		BootstrapInitializationPart3 = FindDeepGameObject(canvas, "BootstrapInitializationPart3");
 
-		TextSavingProcessIcon = bootstrap.FindDeepGameObject(canvas, "TextSavingProcessIcon");
-		Gear = bootstrap.FindDeepGameObject(canvas, "Gear");
+		TextSavingProcessIcon = FindDeepGameObject(canvas, "TextSavingProcessIcon");
+		Gear = FindDeepGameObject(canvas, "Gear");
 	}
 
 }

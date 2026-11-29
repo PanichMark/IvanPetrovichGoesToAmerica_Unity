@@ -11,15 +11,15 @@ public class ViewModelMenuPauseSubmenuTutorial : ViewModelAbstract
 	public GameObject ButtonClosePauseSubMenuTutorial;
 	public GameObject TextButtonClosePauseSubMenuTutorial;
 
-	public ViewModelMenuPauseSubmenuTutorial(Bootstrap bootstrap, GameObject canvas)
+	public ViewModelMenuPauseSubmenuTutorial(GameObject canvas)
 	{
-		ImageTutorial = bootstrap.FindDeepGameObject(canvas, "ImageTutorial");
-		TextTutorial = bootstrap.FindDeepGameObject(canvas, "TextTutorial");
+		ImageTutorial = FindDeepGameObject(canvas, "ImageTutorial");
+		TextTutorial = FindDeepGameObject(canvas, "TextTutorial");
 
-		ButtonNextTutorial = bootstrap.FindDeepGameObject(canvas, "ButtonNextTutorial");
-		ButtonPreviousTutorial = bootstrap.FindDeepGameObject(canvas, "ButtonPreviousTutorial");
+		ButtonNextTutorial = FindDeepGameObject(canvas, "ButtonNextTutorial");
+		ButtonPreviousTutorial = FindDeepGameObject(canvas, "ButtonPreviousTutorial");
 
-		ButtonClosePauseSubMenuTutorial = bootstrap.FindDeepGameObject(canvas, "ButtonClosePauseSubMenuTutorial");
-		TextButtonClosePauseSubMenuTutorial = bootstrap.FindDeepGameObject(canvas, "TextButtonClosePauseSubMenuTutorial");
+		ButtonClosePauseSubMenuTutorial = FindDeepGameObject(canvas, "ButtonClosePauseSubMenuTutorial");
+		TextButtonClosePauseSubMenuTutorial = FindDeepGameObject(canvas, "TextButtonClosePauseSubMenuTutorial");
 	}
 }

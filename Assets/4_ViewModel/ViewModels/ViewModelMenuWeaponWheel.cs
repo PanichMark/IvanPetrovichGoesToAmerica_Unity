@@ -29,23 +29,23 @@ public class ViewModelMenuWeaponWheel : ViewModelAbstract
 		GameObjectWeaponWheelSegment = Resources.Load<GameObject>("WeaponSystem/WeaponWheelSegment");
 		
 		TextWeaponWheelWeaponName = FindDeepGameObject(canvas, "TextWeaponWheelWeapon");
-		ImageWeaponWheelWeaponIcon = bootstrap.FindDeepGameObject(canvas, "ImageWeaponWheelWeapon");
-		TextWeaponAmmoMagazineNumber = bootstrap.FindDeepGameObject(canvas, "WeaponAmmoMagazineNumber");
-		TextWeaponAmmoReserveNumber = bootstrap.FindDeepGameObject(canvas, "WeaponAmmoReserveNumber");
-		TextWeaponAmmoSeparator = bootstrap.FindDeepGameObject(canvas, "WeaponAmmoSeparator");
+		ImageWeaponWheelWeaponIcon = FindDeepGameObject(canvas, "ImageWeaponWheelWeapon");
+		TextWeaponAmmoMagazineNumber = FindDeepGameObject(canvas, "WeaponAmmoMagazineNumber");
+		TextWeaponAmmoReserveNumber = FindDeepGameObject(canvas, "WeaponAmmoReserveNumber");
+		TextWeaponAmmoSeparator = FindDeepGameObject(canvas, "WeaponAmmoSeparator");
 
-		WeaponWheelRadius = bootstrap.FindDeepGameObject(canvas, "Radius");
+		WeaponWheelRadius = FindDeepGameObject(canvas, "Radius");
 		
-		TextWeaponWheelHandType = bootstrap.FindDeepGameObject(canvas, "TextWeaponWheelHandType");
+		TextWeaponWheelHandType = FindDeepGameObject(canvas, "TextWeaponWheelHandType");
 
-		ButtonUseHealingItem = bootstrap.FindDeepGameObject(canvas, "ButtonUseHealingItem");
-		TextHealingItemNumber = bootstrap.FindDeepGameObject(canvas, "TextHealingItemNumber");
+		ButtonUseHealingItem = FindDeepGameObject(canvas, "ButtonUseHealingItem");
+		TextHealingItemNumber = FindDeepGameObject(canvas, "TextHealingItemNumber");
 
-		ButtonUseManaReplenishItem = bootstrap.FindDeepGameObject(canvas, "ButtonUseManaReplenishItem");
-		TextManaReplenishItemNumber = bootstrap.FindDeepGameObject(canvas, "TextManaReplenishItemNumber");
+		ButtonUseManaReplenishItem = FindDeepGameObject(canvas, "ButtonUseManaReplenishItem");
+		TextManaReplenishItemNumber = FindDeepGameObject(canvas, "TextManaReplenishItemNumber");
 
-		TextWeaponWheelUnavailable = bootstrap.FindDeepGameObject(canvas, "TextWeaponWheelUnavailable");
+		TextWeaponWheelUnavailable = FindDeepGameObject(canvas, "TextWeaponWheelUnavailable");
 
-		WeaponWheelData = bootstrap.FindDeepGameObject(canvas, "WeaponWheelData");
+		WeaponWheelData = FindDeepGameObject(canvas, "WeaponWheelData");
 	}
 }

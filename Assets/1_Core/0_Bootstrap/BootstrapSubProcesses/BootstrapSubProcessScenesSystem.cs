@@ -1,6 +1,5 @@
 ﻿using System.Collections;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class BootstrapSubProcessScenesSystem
 {
@@ -28,7 +27,7 @@ public class BootstrapSubProcessScenesSystem
 		_gameObjectBootstrapGameSceneSystem = new GameObject("Bootstrap_GameSceneSystem");
 		GameSceneManager = _gameObjectBootstrapGameSceneSystem.AddComponent<GameScenesManager>();
 
-		_viewModelSceneLoadingScreen = new ViewModelLoadingScreen(_bootstrap, _canvasSceneLoadingScreen);
+		_viewModelSceneLoadingScreen = new ViewModelLoadingScreen(_canvasSceneLoadingScreen);
 
 		GameSceneManager.Initialize(
 			_gameController,

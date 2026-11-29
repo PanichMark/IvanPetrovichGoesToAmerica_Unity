@@ -35,39 +35,39 @@ public class ViewModelMenuPauseSubmenuSettingsSectionGeneral : ViewModelAbstract
 	public GameObject ToggleShowBlood;
 	public GameObject TextToggleShowBlood;
 
-	public ViewModelMenuPauseSubmenuSettingsSectionGeneral(Bootstrap bootstrap, GameObject canvas)
+	public ViewModelMenuPauseSubmenuSettingsSectionGeneral(GameObject canvas)
 	{
-		DropdownScreenResolution = bootstrap.FindDeepGameObject(canvas, "DropdownScreenResolution");
-		TextDropdownScreenResolution = bootstrap.FindDeepGameObject(canvas, "TextScreenResolution");
+		DropdownScreenResolution = FindDeepGameObject(canvas, "DropdownScreenResolution");
+		TextDropdownScreenResolution = FindDeepGameObject(canvas, "TextScreenResolution");
 
-		DropdownWindowType = bootstrap.FindDeepGameObject(canvas, "DropdownWindowType");
-		TextDropdownWindowType = bootstrap.FindDeepGameObject(canvas, "TextWindowType");
+		DropdownWindowType = FindDeepGameObject(canvas, "DropdownWindowType");
+		TextDropdownWindowType = FindDeepGameObject(canvas, "TextWindowType");
 
-		DropdownLimitFPS = bootstrap.FindDeepGameObject(canvas, "DropdownLimitFPS");
-		TextDropdownLimitFPS = bootstrap.FindDeepGameObject(canvas, "TextLimitFPS");
+		DropdownLimitFPS = FindDeepGameObject(canvas, "DropdownLimitFPS");
+		TextDropdownLimitFPS = FindDeepGameObject(canvas, "TextLimitFPS");
 
-		DropdownHUDType = bootstrap.FindDeepGameObject(canvas, "DropdownHUDtype");
-		TextDropdownHUDType = bootstrap.FindDeepGameObject(canvas, "TextHUDtype");
+		DropdownHUDType = FindDeepGameObject(canvas, "DropdownHUDtype");
+		TextDropdownHUDType = FindDeepGameObject(canvas, "TextHUDtype");
 
-		DropdownWeaponWheelType = bootstrap.FindDeepGameObject(canvas, "DropdownWeaponWheelType");
-		TextDropdownWeaponWheelType = bootstrap.FindDeepGameObject(canvas, "TextWeaponWheelType");
+		DropdownWeaponWheelType = FindDeepGameObject(canvas, "DropdownWeaponWheelType");
+		TextDropdownWeaponWheelType = FindDeepGameObject(canvas, "TextWeaponWheelType");
 
-		SliderCameraFOV = bootstrap.FindDeepGameObject(canvas, "SliderCameraFOV");
-		NumberSliderCameraFOV = bootstrap.FindDeepGameObject(canvas, "NumberCameraFOV");
-		TextSliderCameraFOV = bootstrap.FindDeepGameObject(canvas, "TextCameraFOV");
+		SliderCameraFOV = FindDeepGameObject(canvas, "SliderCameraFOV");
+		NumberSliderCameraFOV = FindDeepGameObject(canvas, "NumberCameraFOV");
+		TextSliderCameraFOV = FindDeepGameObject(canvas, "TextCameraFOV");
 
-		SliderScreenBrightness = bootstrap.FindDeepGameObject(canvas, "SliderScreenBrightness");
-		NumberSliderScreenBrightness = bootstrap.FindDeepGameObject(canvas, "NumberScreenBrightness");
-		TextSliderScreenBrightness = bootstrap.FindDeepGameObject(canvas, "TextScreenBrightness");
+		SliderScreenBrightness = FindDeepGameObject(canvas, "SliderScreenBrightness");
+		NumberSliderScreenBrightness = FindDeepGameObject(canvas, "NumberScreenBrightness");
+		TextSliderScreenBrightness = FindDeepGameObject(canvas, "TextScreenBrightness");
 
-		ButtonGameDifficulty = bootstrap.FindDeepGameObject(canvas, "ButtonGameDifficulty");
-		TextButtonGameDifficulty = bootstrap.FindDeepGameObject(canvas, "TextGameDifficulty");
-		TextButtonDifficultyNormal = bootstrap.FindDeepGameObject(canvas, "TextButtonDifficultyNormal");
+		ButtonGameDifficulty = FindDeepGameObject(canvas, "ButtonGameDifficulty");
+		TextButtonGameDifficulty = FindDeepGameObject(canvas, "TextGameDifficulty");
+		TextButtonDifficultyNormal = FindDeepGameObject(canvas, "TextButtonDifficultyNormal");
 
-		ToggleShowIngameHints = bootstrap.FindDeepGameObject(canvas, "ToggleShowIngameHints");
-		TextToggleShowIngameHints = bootstrap.FindDeepGameObject(canvas, "TextShowIngameHints");
+		ToggleShowIngameHints = FindDeepGameObject(canvas, "ToggleShowIngameHints");
+		TextToggleShowIngameHints = FindDeepGameObject(canvas, "TextShowIngameHints");
 
-		ToggleShowBlood = bootstrap.FindDeepGameObject(canvas, "ToggleShowBlood");
-		TextToggleShowBlood = bootstrap.FindDeepGameObject(canvas, "TextShowBlood");
+		ToggleShowBlood = FindDeepGameObject(canvas, "ToggleShowBlood");
+		TextToggleShowBlood = FindDeepGameObject(canvas, "TextShowBlood");
 	}
 }

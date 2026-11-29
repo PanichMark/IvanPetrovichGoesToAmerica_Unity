@@ -10,14 +10,14 @@ public class ViewModelMenuLockMechanical : ViewModelAbstract
 	public GameObject ButtonMoveLockMechanismLeft;
 
 
-	public ViewModelMenuLockMechanical(Bootstrap bootstrap, GameObject canvas)
+	public ViewModelMenuLockMechanical(GameObject canvas)
 	{
-		ButtonCloseMenuLockpickMechanical = bootstrap.FindDeepGameObject(canvas, "ButtonExitLockpickMechanicalMenu");
-		TextButtonCloseMenuLockpickMechanical = bootstrap.FindDeepGameObject(canvas, "TextButtonExitLockpickMechanicalMenu");
+		ButtonCloseMenuLockpickMechanical = FindDeepGameObject(canvas, "ButtonExitLockpickMechanicalMenu");
+		TextButtonCloseMenuLockpickMechanical = FindDeepGameObject(canvas, "TextButtonExitLockpickMechanicalMenu");
 
-		ButtonMoveLockMechanismUp = bootstrap.FindDeepGameObject(canvas, "ButtonUp");
-		ButtonMoveLockMechanismDown = bootstrap.FindDeepGameObject(canvas, "ButtonDown");
-		ButtonMoveLockMechanismRight = bootstrap.FindDeepGameObject(canvas, "ButtonRight");
-		ButtonMoveLockMechanismLeft = bootstrap.FindDeepGameObject(canvas, "ButtonLeft");
+		ButtonMoveLockMechanismUp = FindDeepGameObject(canvas, "ButtonUp");
+		ButtonMoveLockMechanismDown = FindDeepGameObject(canvas, "ButtonDown");
+		ButtonMoveLockMechanismRight = FindDeepGameObject(canvas, "ButtonRight");
+		ButtonMoveLockMechanismLeft = FindDeepGameObject(canvas, "ButtonLeft");
 	}
 }

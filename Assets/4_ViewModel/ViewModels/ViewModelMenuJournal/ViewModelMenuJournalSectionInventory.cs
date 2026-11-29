@@ -1,5 +1,4 @@
-﻿using System.Runtime.InteropServices;
-using UnityEngine;
+﻿using UnityEngine;
 
 public class ViewModelMenuJournalSectionInventory : ViewModelAbstract
 {
@@ -23,43 +22,44 @@ public class ViewModelMenuJournalSectionInventory : ViewModelAbstract
 
 	public GameObject Inventory;
 
-	public ViewModelMenuJournalSectionInventory(Bootstrap bootstrap, GameObject canvas)
+	public ViewModelMenuJournalSectionInventory(GameObject canvas, int numberOfInventoryRows, int numberOfInventorySlots)
 	{
-		InventoryRows = new GameObject[bootstrap.GameData.NumberOfInventoryRows];
-		ButtonsInventorySlots = new GameObject[bootstrap.GameData.NumberOfInventorySlots];
-		ImagesInventorySlotItems = new GameObject[bootstrap.GameData.NumberOfInventorySlots];
+		InventoryRows = new GameObject[numberOfInventoryRows];
+		ButtonsInventorySlots = new GameObject[numberOfInventoryRows];
+		ImagesInventorySlotItems = new GameObject[numberOfInventoryRows];
 
-		TextPlayerMoneyRubles = bootstrap.FindDeepGameObject(canvas, "TextPlayerMoneyRubles");
-		TextHealingItems = bootstrap.FindDeepGameObject(canvas, "TextHealingItems");
-		TextManaReplenishItems = bootstrap.FindDeepGameObject(canvas, "TextManaReplenishItems");
+		TextPlayerMoneyRubles = FindDeepGameObject(canvas, "TextPlayerMoneyRubles");
+		TextHealingItems = FindDeepGameObject(canvas, "TextHealingItems");
+		TextManaReplenishItems = FindDeepGameObject(canvas, "TextManaReplenishItems");
 
-		Scrollbar = bootstrap.FindDeepGameObject(canvas, "Scrollbar");
-		ScrollbarHandle = bootstrap.FindDeepGameObject(canvas, "ScrollbarHandle");
+		Scrollbar = FindDeepGameObject(canvas, "Scrollbar");
+		ScrollbarHandle = FindDeepGameObject(canvas, "ScrollbarHandle");
 
-		TextCurrentInventoryItemName = bootstrap.FindDeepGameObject(canvas, "TextCurrentInventoryItemName");
-		ImageCurrentInventoryItem = bootstrap.FindDeepGameObject(canvas, "ImageCurrentInventoryItem");
-		TextCurrentInventoryItemDescription = bootstrap.FindDeepGameObject(canvas, "TextCurrentInventoryItemDescription");
+		TextCurrentInventoryItemName = FindDeepGameObject(canvas, "TextCurrentInventoryItemName");
+		ImageCurrentInventoryItem = FindDeepGameObject(canvas, "ImageCurrentInventoryItem");
+		TextCurrentInventoryItemDescription = FindDeepGameObject(canvas, "TextCurrentInventoryItemDescription");
 
-		for (int i = 0; i < bootstrap.GameData.NumberOfInventoryRows; i++)
+		for (int i = 0; i < numberOfInventoryRows; i++)
 		{
 			string inventoryRow = "InventoryRow" + (i + 1);
-			InventoryRows[i] = bootstrap.FindDeepGameObject(canvas, inventoryRow);
+			InventoryRows[i] = FindDeepGameObject(canvas, inventoryRow);
 		}
 
-		for (int i = 0; i < bootstrap.GameData.NumberOfInventorySlots; i++)
+		for (int i = 0; i < numberOfInventorySlots; i++)
 		{
 			
 			string inventoryItemSlot = "InventoryItemSlot" + (i + 1);
 			string inventoryItemSlotImage = "InventoryItemSlotImage" + (i + 1);
 
 			
-			ButtonsInventorySlots[i] = bootstrap.FindDeepGameObject(canvas, inventoryItemSlot);
-			ImagesInventorySlotItems[i] = bootstrap.FindDeepGameObject(canvas, inventoryItemSlotImage);
+			ButtonsInventorySlots[i] = FindDeepGameObject(canvas, inventoryItemSlot);
+			Debug.Log(ButtonsInventorySlots[i].name);
+			ImagesInventorySlotItems[i] = FindDeepGameObject(canvas, inventoryItemSlotImage);
 		}
 
-		TextNoItemsFound = bootstrap.FindDeepGameObject(canvas, "TextNoItemsFound");
-		TextChooseItem = bootstrap.FindDeepGameObject(canvas, "TextChooseItem");
+		TextNoItemsFound = FindDeepGameObject(canvas, "TextNoItemsFound");
+		TextChooseItem = FindDeepGameObject(canvas, "TextChooseItem");
 
-		Inventory = bootstrap.FindDeepGameObject(canvas, "Inventory");
+		Inventory = FindDeepGameObject(canvas, "Inventory");
 	}
 }

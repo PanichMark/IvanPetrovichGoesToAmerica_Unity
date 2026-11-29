@@ -108,7 +108,7 @@ public class Bootstrap : MonoBehaviour
 
 		_canvasBootstrapInitialization = Instantiate(_gameData.GameCanvasesList.CanvasBootstrapInitialization);
 		_canvasBootstrapInitialization.SetActive(true);
-		_viewModelBootstrapInitialization = new ViewModelBootstrapInitialization(this, _canvasBootstrapInitialization);
+		_viewModelBootstrapInitialization = new ViewModelBootstrapInitialization(_canvasBootstrapInitialization);
 		_viewModelBootstrapInitialization.BootstrapInitializationPart1.SetActive(true);
 
 		Time.timeScale = 0f;

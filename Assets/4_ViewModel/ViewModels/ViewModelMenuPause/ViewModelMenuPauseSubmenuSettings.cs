@@ -27,31 +27,31 @@ public class ViewModelMenuPauseSubmenuSettings : ViewModelAbstract
 	public GameObject ButtonSubSettingsSectionAudio;
 	public GameObject TextButtonSubSettingsSectionAudio;
 
-	public ViewModelMenuPauseSubmenuSettings(Bootstrap bootstrap, GameObject canvas)
+	public ViewModelMenuPauseSubmenuSettings(GameObject canvas)
 	{
-		ButtonSaveGameSettings = bootstrap.FindDeepGameObject(canvas, "ButtonSaveGameSettings");
-		TextButtonSaveGameSettings = bootstrap.FindDeepGameObject(canvas, "TextButtonSaveGameSettings");
+		ButtonSaveGameSettings = FindDeepGameObject(canvas, "ButtonSaveGameSettings");
+		TextButtonSaveGameSettings = FindDeepGameObject(canvas, "TextButtonSaveGameSettings");
 
-		ButtonResetGameSettings = bootstrap.FindDeepGameObject(canvas, "ButtonResetGameSettings");
-		TextButtonResetGameSettings = bootstrap.FindDeepGameObject(canvas, "TextButtonResetGameSettings");
+		ButtonResetGameSettings = FindDeepGameObject(canvas, "ButtonResetGameSettings");
+		TextButtonResetGameSettings = FindDeepGameObject(canvas, "TextButtonResetGameSettings");
 
-		ButtonClosePauseSubMenuSettings = bootstrap.FindDeepGameObject(canvas, "ButtonClosePauseSubMenuSettings");
-		TextButtonClosePauseSubMenuSettings = bootstrap.FindDeepGameObject(canvas, "TextButtonClosePauseSubMenuSettings");
+		ButtonClosePauseSubMenuSettings = FindDeepGameObject(canvas, "ButtonClosePauseSubMenuSettings");
+		TextButtonClosePauseSubMenuSettings = FindDeepGameObject(canvas, "TextButtonClosePauseSubMenuSettings");
 
-		SubSettingsSectionGeneral = bootstrap.FindDeepGameObject(canvas, "SubSettingsSectionGeneral");
-		ButtonSubSettingsSectionGeneral = bootstrap.FindDeepGameObject(canvas, "ButtonSubSettingsSectionGeneral");
-		TextButtonSubSettingsSectionGeneral = bootstrap.FindDeepGameObject(canvas, "TextButtonSubSettingsSectionGeneral");
+		SubSettingsSectionGeneral = FindDeepGameObject(canvas, "SubSettingsSectionGeneral");
+		ButtonSubSettingsSectionGeneral = FindDeepGameObject(canvas, "ButtonSubSettingsSectionGeneral");
+		TextButtonSubSettingsSectionGeneral = FindDeepGameObject(canvas, "TextButtonSubSettingsSectionGeneral");
 
-		SubSettingsSectionControls = bootstrap.FindDeepGameObject(canvas, "SubSettingsSectionControls");
-		ButtonSubSettingsSectionControls = bootstrap.FindDeepGameObject(canvas, "ButtonSubSettingsSectionControls");
-		TextButtonSubSettingsSectionControls = bootstrap.FindDeepGameObject(canvas, "TextButtonSubSettingsSectionControls");
+		SubSettingsSectionControls = FindDeepGameObject(canvas, "SubSettingsSectionControls");
+		ButtonSubSettingsSectionControls = FindDeepGameObject(canvas, "ButtonSubSettingsSectionControls");
+		TextButtonSubSettingsSectionControls = FindDeepGameObject(canvas, "TextButtonSubSettingsSectionControls");
 
-		SubSettingsSectionGraphics = bootstrap.FindDeepGameObject(canvas, "SubSettingsSectionGraphics");
-		ButtonSubSettingsSectionGraphics = bootstrap.FindDeepGameObject(canvas, "ButtonSubSettingsSectionGraphics");
-		TextButtonSubSettingsSectionGraphics = bootstrap.FindDeepGameObject(canvas, "TextButtonSubSettingsSectionGraphics");
+		SubSettingsSectionGraphics = FindDeepGameObject(canvas, "SubSettingsSectionGraphics");
+		ButtonSubSettingsSectionGraphics = FindDeepGameObject(canvas, "ButtonSubSettingsSectionGraphics");
+		TextButtonSubSettingsSectionGraphics = FindDeepGameObject(canvas, "TextButtonSubSettingsSectionGraphics");
 
-		SubSettingsSectionAudio = bootstrap.FindDeepGameObject(canvas, "SubSettingsSectionAudio");
-		ButtonSubSettingsSectionAudio = bootstrap.FindDeepGameObject(canvas, "ButtonSubSettingsSectionAudio");
-		TextButtonSubSettingsSectionAudio = bootstrap.FindDeepGameObject(canvas, "TextButtonSubSettingsSectionAudio");
+		SubSettingsSectionAudio = FindDeepGameObject(canvas, "SubSettingsSectionAudio");
+		ButtonSubSettingsSectionAudio = FindDeepGameObject(canvas, "ButtonSubSettingsSectionAudio");
+		TextButtonSubSettingsSectionAudio = FindDeepGameObject(canvas, "TextButtonSubSettingsSectionAudio");
 	}
 }

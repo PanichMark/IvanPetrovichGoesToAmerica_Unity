@@ -15,19 +15,19 @@ public class ViewModelMenuPauseSubmenuSettingsGameDifficultyController : ViewMod
 	public GameObject DifficultyNotAvailable;
 	public GameObject TextDifficultyNotAvailable;
 
-	public ViewModelMenuPauseSubmenuSettingsGameDifficultyController(Bootstrap bootstrap, GameObject canvas)
+	public ViewModelMenuPauseSubmenuSettingsGameDifficultyController(GameObject canvas)
 	{
-		ImageGameDifficulty = bootstrap.FindDeepGameObject(canvas, "ImageGameDifficulty");
-		TextGameDifficultyHeader = bootstrap.FindDeepGameObject(canvas, "TextGameDifficultyHeader");
-		TextGameDifficultyDescription = bootstrap.FindDeepGameObject(canvas, "TextGameDifficultyDescription");
+		ImageGameDifficulty = FindDeepGameObject(canvas, "ImageGameDifficulty");
+		TextGameDifficultyHeader = FindDeepGameObject(canvas, "TextGameDifficultyHeader");
+		TextGameDifficultyDescription = FindDeepGameObject(canvas, "TextGameDifficultyDescription");
 
-		ButtonNextGameDifficulty = bootstrap.FindDeepGameObject(canvas, "ButtonNextGameDifficulty");
-		ButtonPreviousGameDifficulty = bootstrap.FindDeepGameObject(canvas, "ButtonPreviousGameDifficulty");
+		ButtonNextGameDifficulty = FindDeepGameObject(canvas, "ButtonNextGameDifficulty");
+		ButtonPreviousGameDifficulty = FindDeepGameObject(canvas, "ButtonPreviousGameDifficulty");
 
-		ButtonCloseSettingsGameDifficulty = bootstrap.FindDeepGameObject(canvas, "ButtonCloseSettingsGameDifficulty");
-		TextButtonCloseSettingsGameDifficulty = bootstrap.FindDeepGameObject(canvas, "TextButtonCloseSettingsGameDifficulty");
+		ButtonCloseSettingsGameDifficulty = FindDeepGameObject(canvas, "ButtonCloseSettingsGameDifficulty");
+		TextButtonCloseSettingsGameDifficulty = FindDeepGameObject(canvas, "TextButtonCloseSettingsGameDifficulty");
 
-		DifficultyNotAvailable = bootstrap.FindDeepGameObject(canvas, "DifficultyNotAvailable");
-		TextDifficultyNotAvailable = bootstrap.FindDeepGameObject(canvas, "TextDifficultyNotAvailable");
+		DifficultyNotAvailable = FindDeepGameObject(canvas, "DifficultyNotAvailable");
+		TextDifficultyNotAvailable = FindDeepGameObject(canvas, "TextDifficultyNotAvailable");
 	}
 }

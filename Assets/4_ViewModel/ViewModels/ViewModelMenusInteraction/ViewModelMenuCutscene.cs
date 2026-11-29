@@ -10,14 +10,14 @@ public class ViewModelMenuCutscene : ViewModelAbstract
 	public GameObject TextSkipCutscene;
 	public GameObject CircleSkipCutscene;
 
-	public ViewModelMenuCutscene(Bootstrap bootstrap, GameObject canvas)
+	public ViewModelMenuCutscene(GameObject canvas)
 	{
-		TextCutsceneDialogue = bootstrap.FindDeepGameObject(canvas, "TextCutsceneDialogue");
+		TextCutsceneDialogue = FindDeepGameObject(canvas, "TextCutsceneDialogue");
 
-		BlackLineUp = bootstrap.FindDeepGameObject(canvas, "BlackLineUp");
-		BlackLineDown = bootstrap.FindDeepGameObject(canvas, "BlackLineDown");
+		BlackLineUp = FindDeepGameObject(canvas, "BlackLineUp");
+		BlackLineDown = FindDeepGameObject(canvas, "BlackLineDown");
 
-		TextSkipCutscene = bootstrap.FindDeepGameObject(canvas, "TextSkipCutscene");
-		CircleSkipCutscene = bootstrap.FindDeepGameObject(canvas, "CircleSkipCutscene");
+		TextSkipCutscene = FindDeepGameObject(canvas, "TextSkipCutscene");
+		CircleSkipCutscene = FindDeepGameObject(canvas, "CircleSkipCutscene");
 	}
 }

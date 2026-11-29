@@ -8,14 +8,14 @@ public class ViewModelMenuDialogue : ViewModelAbstract
 	public GameObject TextDialogueYes;
 	public GameObject TextDialogueNo;
 
-	public ViewModelMenuDialogue(Bootstrap bootstrap, GameObject canvas)
+	public ViewModelMenuDialogue(GameObject canvas)
 	{
 		
-		TextDialogueLine = bootstrap.FindDeepGameObject(canvas, "TextDialogue");
+		TextDialogueLine = FindDeepGameObject(canvas, "TextDialogue");
 		
-		ButtonDialogueYes = bootstrap.FindDeepGameObject(canvas, "ButtonDialogueYes");
-		ButtonDialogueNo = bootstrap.FindDeepGameObject(canvas, "ButtonDialogueNo");
-		TextDialogueYes = bootstrap.FindDeepGameObject(canvas, "TextDialogueYes");
-		TextDialogueNo = bootstrap.FindDeepGameObject(canvas, "TextDialogueNo");
+		ButtonDialogueYes = FindDeepGameObject(canvas, "ButtonDialogueYes");
+		ButtonDialogueNo = FindDeepGameObject(canvas, "ButtonDialogueNo");
+		TextDialogueYes = FindDeepGameObject(canvas, "TextDialogueYes");
+		TextDialogueNo = FindDeepGameObject(canvas, "TextDialogueNo");
 	}
 }

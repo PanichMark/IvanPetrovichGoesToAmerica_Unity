@@ -8,12 +8,12 @@ public class ViewModelMenuNote : ViewModelAbstract
 	public GameObject ButtonCloseMenuNote;
 	public GameObject TextButtonCloseMenuNote;
 
-	public ViewModelMenuNote(Bootstrap bootstrap, GameObject canvas)
+	public ViewModelMenuNote( GameObject canvas)
 	{
-		ButtonCloseMenuNote = bootstrap.FindDeepGameObject(canvas, "ButtonExitReadNoteMenu");
-		TextButtonCloseMenuNote = bootstrap.FindDeepGameObject(canvas, "TextButtonExitReadNoteMenu");
-		ImageNote = bootstrap.FindDeepGameObject(canvas, "ImageNote");
-		TextNote = bootstrap.FindDeepGameObject(canvas, "TextNote");
-		ImageNoteBlackBackground = bootstrap.FindDeepGameObject(canvas, "ImageNoteBlackBackground");
+		ButtonCloseMenuNote = FindDeepGameObject(canvas, "ButtonExitReadNoteMenu");
+		TextButtonCloseMenuNote = FindDeepGameObject(canvas, "TextButtonExitReadNoteMenu");
+		ImageNote = FindDeepGameObject(canvas, "ImageNote");
+		TextNote = FindDeepGameObject(canvas, "TextNote");
+		ImageNoteBlackBackground = FindDeepGameObject(canvas, "ImageNoteBlackBackground");
 	}
 }

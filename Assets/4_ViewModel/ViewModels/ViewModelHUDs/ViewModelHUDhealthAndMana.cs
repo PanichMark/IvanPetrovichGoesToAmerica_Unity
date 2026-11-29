@@ -10,15 +10,15 @@ public class ViewModelHUDhealthAndMana : ViewModelAbstract
 	public GameObject HUDhealthAndManaBars;
 	
 
-	public ViewModelHUDhealthAndMana(Bootstrap bootstrap, GameObject canvas)
+	public ViewModelHUDhealthAndMana(GameObject canvas)
 	{
-		HealthBar = bootstrap.FindDeepGameObject(canvas, "HealthBar");
-		SliderHealthBar = bootstrap.FindDeepGameObject(canvas, "SliderHealthBar");
+		HealthBar = FindDeepGameObject(canvas, "HealthBar");
+		SliderHealthBar = FindDeepGameObject(canvas, "SliderHealthBar");
 
-		ManaBar = bootstrap.FindDeepGameObject(canvas, "ManaBar");
-		SliderManaBar = bootstrap.FindDeepGameObject(canvas, "SliderManaBar");
-		SliderManaBarFillArea = bootstrap.FindDeepGameObject(canvas, "SliderManaBarFillArea");
+		ManaBar = FindDeepGameObject(canvas, "ManaBar");
+		SliderManaBar = FindDeepGameObject(canvas, "SliderManaBar");
+		SliderManaBarFillArea = FindDeepGameObject(canvas, "SliderManaBarFillArea");
 
-		HUDhealthAndManaBars = bootstrap.FindDeepGameObject(canvas, "HUDhealthAndManaBars");
+		HUDhealthAndManaBars = FindDeepGameObject(canvas, "HUDhealthAndManaBars");
 	}
 }

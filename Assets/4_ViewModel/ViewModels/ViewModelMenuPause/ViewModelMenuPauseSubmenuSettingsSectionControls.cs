@@ -15,17 +15,17 @@ public class ViewModelMenuPauseSubmenuSettingsSectionControls : ViewModelAbstrac
 
 	public GameObject Scrollbar;
 
-	public ViewModelMenuPauseSubmenuSettingsSectionControls(Bootstrap bootstrap, GameObject canvas)
+	public ViewModelMenuPauseSubmenuSettingsSectionControls( GameObject canvas)
 	{
-		SliderMouseSensitivityX = bootstrap.FindDeepGameObject(canvas, "SliderMouseSensitivityX");
-		NumberSliderMouseSensitivityX = bootstrap.FindDeepGameObject(canvas, "NumberMouseSensitivityX");
-		TextSliderMouseSensitivityX = bootstrap.FindDeepGameObject(canvas, "TextMouseSensitivityX");
+		SliderMouseSensitivityX = FindDeepGameObject(canvas, "SliderMouseSensitivityX");
+		NumberSliderMouseSensitivityX = FindDeepGameObject(canvas, "NumberMouseSensitivityX");
+		TextSliderMouseSensitivityX = FindDeepGameObject(canvas, "TextMouseSensitivityX");
 
-		SliderMouseSensitivityY = bootstrap.FindDeepGameObject(canvas, "SliderMouseSensitivityY");
-		NumberSliderMouseSensitivityY = bootstrap.FindDeepGameObject(canvas, "NumberMouseSensitivityY");
-		TextSliderMouseSensitivityY = bootstrap.FindDeepGameObject(canvas, "TextMouseSensitivityY");
+		SliderMouseSensitivityY = FindDeepGameObject(canvas, "SliderMouseSensitivityY");
+		NumberSliderMouseSensitivityY = FindDeepGameObject(canvas, "NumberMouseSensitivityY");
+		TextSliderMouseSensitivityY = FindDeepGameObject(canvas, "TextMouseSensitivityY");
 
-		string[] nputFieldControlsNames = {
+		string[] inputFieldControlsNames = {
 			"MoveForward",
 			"MoveBackward",
 			"MoveRight",
@@ -43,16 +43,16 @@ public class ViewModelMenuPauseSubmenuSettingsSectionControls : ViewModelAbstrac
 			"WeaponReload",
 			"LegKick"};
 
-		for (int i = 0; i < nputFieldControlsNames.Length; i++)
+		for (int i = 0; i < inputFieldControlsNames.Length; i++)
 		{
-			InputFieldsControls[i] = bootstrap.FindDeepGameObject(canvas, $"KeyBinding_{nputFieldControlsNames[i]}");
+			InputFieldsControls[i] = FindDeepGameObject(canvas, $"KeyBinding_{inputFieldControlsNames[i]}");
 		}
 
-		for (int i = 0; i < nputFieldControlsNames.Length; i++)
+		for (int i = 0; i < inputFieldControlsNames.Length; i++)
 		{
-			TextControls[i] = bootstrap.FindDeepGameObject(canvas, $"TextControl{nputFieldControlsNames[i]}");
+			TextControls[i] = FindDeepGameObject(canvas, $"TextControl{inputFieldControlsNames[i]}");
 		}
 
-		Scrollbar = bootstrap.FindDeepGameObject(canvas, "Scrollbar");
+		Scrollbar = FindDeepGameObject(canvas, "Scrollbar");
 	}
 }

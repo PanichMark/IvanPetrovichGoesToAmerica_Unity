@@ -11,9 +11,9 @@ public class ViewModelMenuMainChooseMission : ViewModelAbstract
 	public GameObject ButtonCloseMainMenuChooseMission;
 	public GameObject TextButtonCloseMainMenuChooseMission;
 
-	public ViewModelMenuMainChooseMission(Bootstrap bootstrap, GameObject canvas)
+	public ViewModelMenuMainChooseMission(GameObject canvas)
 	{
-		TextMainMenuChooseMission = bootstrap.FindDeepGameObject(canvas, "TextMainMenuChooseMission");
+		TextMainMenuChooseMission = FindDeepGameObject(canvas, "TextMainMenuChooseMission");
 
 		for (int i = 0; i < Missions.Length; i++)
 		{
@@ -21,12 +21,12 @@ public class ViewModelMenuMainChooseMission : ViewModelAbstract
 			string textsMissionsNames = "TextMissionName";
 			string textsScenesNames = "TextSceneName";
 
-			Missions[i] = bootstrap.FindDeepGameObject(canvas, missions);
-			TextsMissionsNames[i] = bootstrap.FindDeepGameObject(Missions[i], textsMissionsNames);
-			TextsScenesNames[i] = bootstrap.FindDeepGameObject(Missions[i], textsScenesNames);
+			Missions[i] = FindDeepGameObject(canvas, missions);
+			TextsMissionsNames[i] = FindDeepGameObject(Missions[i], textsMissionsNames);
+			TextsScenesNames[i] = FindDeepGameObject(Missions[i], textsScenesNames);
 		}
 
-		ButtonCloseMainMenuChooseMission = bootstrap.FindDeepGameObject(canvas, "ButtonCloseMainMenuChooseMission");
-		TextButtonCloseMainMenuChooseMission = bootstrap.FindDeepGameObject(canvas, "TextButtonCloseMainMenuChooseMission");
+		ButtonCloseMainMenuChooseMission = FindDeepGameObject(canvas, "ButtonCloseMainMenuChooseMission");
+		TextButtonCloseMainMenuChooseMission = FindDeepGameObject(canvas, "TextButtonCloseMainMenuChooseMission");
 	}
 }

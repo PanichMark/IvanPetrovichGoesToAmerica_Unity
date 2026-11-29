@@ -29,35 +29,35 @@ public class ViewModelMenuPauseSubmenuSettingsSectionAudio : ViewModelAbstract
 	public GameObject NumberSliderVolumeMusicIngame;
 	public GameObject TextSliderVolumeMusicIngame;
 
-	public ViewModelMenuPauseSubmenuSettingsSectionAudio(Bootstrap bootstrap, GameObject canvas)
+	public ViewModelMenuPauseSubmenuSettingsSectionAudio(GameObject canvas)
 	{
-		ButtonsChangeLanguage[0] = bootstrap.FindDeepGameObject(canvas, "ButtonChangeLanguageRussian");
-		ButtonsChangeLanguage[1] = bootstrap.FindDeepGameObject(canvas, "ButtonChangeLanguageEnglish");
+		ButtonsChangeLanguage[0] = FindDeepGameObject(canvas, "ButtonChangeLanguageRussian");
+		ButtonsChangeLanguage[1] = FindDeepGameObject(canvas, "ButtonChangeLanguageEnglish");
 
-		TextChangeLanguage = bootstrap.FindDeepGameObject(canvas, "TextChangeLanguage");
+		TextChangeLanguage = FindDeepGameObject(canvas, "TextChangeLanguage");
 
-		SliderVolumeGeneral = bootstrap.FindDeepGameObject(canvas, "SliderVolumeGeneral");
-		NumberSliderVolumeGeneral = bootstrap.FindDeepGameObject(canvas, "NumberVolumeGeneral");
-		TextSliderVolumeGeneral = bootstrap.FindDeepGameObject(canvas, "TextVolumeGeneral");
+		SliderVolumeGeneral = FindDeepGameObject(canvas, "SliderVolumeGeneral");
+		NumberSliderVolumeGeneral = FindDeepGameObject(canvas, "NumberVolumeGeneral");
+		TextSliderVolumeGeneral = FindDeepGameObject(canvas, "TextVolumeGeneral");
 
-		SliderVolumeEnvironment = bootstrap.FindDeepGameObject(canvas, "SliderVolumeEnvironment");
-		NumberSliderVolumeEnvironment = bootstrap.FindDeepGameObject(canvas, "NumberVolumeEnvironment");
-		TextSliderVolumeEnvironment = bootstrap.FindDeepGameObject(canvas, "TextVolumeEnvironment");
+		SliderVolumeEnvironment = FindDeepGameObject(canvas, "SliderVolumeEnvironment");
+		NumberSliderVolumeEnvironment = FindDeepGameObject(canvas, "NumberVolumeEnvironment");
+		TextSliderVolumeEnvironment = FindDeepGameObject(canvas, "TextVolumeEnvironment");
 
-		SliderVolumeEffects = bootstrap.FindDeepGameObject(canvas, "SliderVolumeEffects");
-		NumberSliderVolumeEffects = bootstrap.FindDeepGameObject(canvas, "NumberVolumeEffects");
-		TextSliderVolumeEffects = bootstrap.FindDeepGameObject(canvas, "TextVolumeEffects");
+		SliderVolumeEffects = FindDeepGameObject(canvas, "SliderVolumeEffects");
+		NumberSliderVolumeEffects = FindDeepGameObject(canvas, "NumberVolumeEffects");
+		TextSliderVolumeEffects = FindDeepGameObject(canvas, "TextVolumeEffects");
 
-		SliderVolumeVoices = bootstrap.FindDeepGameObject(canvas, "SliderVolumeVoices");
-		NumberSliderVolumeVoices = bootstrap.FindDeepGameObject(canvas, "NumberVolumeVoices");
-		TextSliderVolumeVoices = bootstrap.FindDeepGameObject(canvas, "TextVolumeVoices");
+		SliderVolumeVoices = FindDeepGameObject(canvas, "SliderVolumeVoices");
+		NumberSliderVolumeVoices = FindDeepGameObject(canvas, "NumberVolumeVoices");
+		TextSliderVolumeVoices = FindDeepGameObject(canvas, "TextVolumeVoices");
 
-		SliderVolumeMusicAmbience = bootstrap.FindDeepGameObject(canvas, "SliderVolumeMusicAmbience");
-		NumberSliderVolumeMusicAmbience = bootstrap.FindDeepGameObject(canvas, "NumberVolumeMusicAmbience");
-		TextSliderVolumeMusicAmbience = bootstrap.FindDeepGameObject(canvas, "TextVolumeMusicAmbience");
+		SliderVolumeMusicAmbience = FindDeepGameObject(canvas, "SliderVolumeMusicAmbience");
+		NumberSliderVolumeMusicAmbience = FindDeepGameObject(canvas, "NumberVolumeMusicAmbience");
+		TextSliderVolumeMusicAmbience = FindDeepGameObject(canvas, "TextVolumeMusicAmbience");
 
-		SliderVolumeMusicIngame = bootstrap.FindDeepGameObject(canvas, "SliderVolumeMusicIngame");
-		NumberSliderVolumeMusicIngame = bootstrap.FindDeepGameObject(canvas, "NumberVolumeMusicIngame");
-		TextSliderVolumeMusicIngame = bootstrap.FindDeepGameObject(canvas, "TextVolumeMusicIngame");
+		SliderVolumeMusicIngame = FindDeepGameObject(canvas, "SliderVolumeMusicIngame");
+		NumberSliderVolumeMusicIngame = FindDeepGameObject(canvas, "NumberVolumeMusicIngame");
+		TextSliderVolumeMusicIngame = FindDeepGameObject(canvas, "TextVolumeMusicIngame");
 	}
 }

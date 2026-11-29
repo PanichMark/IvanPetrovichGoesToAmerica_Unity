@@ -5,9 +5,9 @@ public class ViewModelBootstrapChooseFirstLanguage : ViewModelAbstract
 	public GameObject ButtonRussianLangauge;
 	public GameObject ButtonEnglishLanguage;
 
-	public ViewModelBootstrapChooseFirstLanguage(Bootstrap bootstrap, GameObject canvas)
+	public ViewModelBootstrapChooseFirstLanguage(GameObject canvas)
 	{
-		ButtonRussianLangauge = bootstrap.FindDeepGameObject(canvas, "Russian");
-		ButtonEnglishLanguage = bootstrap.FindDeepGameObject(canvas, "English");
+		ButtonRussianLangauge = FindDeepGameObject(canvas, "Russian");
+		ButtonEnglishLanguage = FindDeepGameObject(canvas, "English");
 	}
 }
