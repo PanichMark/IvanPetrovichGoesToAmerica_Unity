@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Collections;
 
-public class TriggerZone : GameplayObjectJsonSaveLoad
+public class TriggerZoneObject : GameplayObjectJsonSaveLoad
 {
 	[SerializeField] private InteractionObjectNote _noteObject;
 	[SerializeField] private CutsceneController _cutscene;

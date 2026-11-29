@@ -3487,8 +3487,8 @@ GameObject:
   m_Component:
   - component: {fileID: 76198867}
   - component: {fileID: 76198866}
-  - component: {fileID: 76198865}
-  - component: {fileID: 76198864}
+  - component: {fileID: 76198869}
+  - component: {fileID: 76198868}
   m_Layer: 0
   m_Name: TriggerZoneFoundBistroMan
   m_TagString: Untagged
@@ -3496,36 +3496,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &76198864
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 76198863}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 97a91ec575386bf429f1f07c683dc9b3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _linkedMissionCondition: {fileID: 11400000, guid: 0edd7d820c84d5b4ea5a407c022c0592, type: 2}
-  _updateZoneStatus: 0
-  _isSubjectPlayer: 1
---- !u!114 &76198865
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 76198863}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 97a91ec575386bf429f1f07c683dc9b3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _linkedMissionCondition: {fileID: 11400000, guid: 76f0a46185581254a87b76650acca622, type: 2}
-  _updateZoneStatus: 1
-  _isSubjectPlayer: 1
 --- !u!65 &76198866
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -3562,6 +3532,36 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 15, z: 0}
+--- !u!114 &76198868
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 76198863}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f5b952741394194292817d06796c3e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _linkedMissionCondition: {fileID: 11400000, guid: 0edd7d820c84d5b4ea5a407c022c0592, type: 2}
+  _updateZoneStatus: 1
+  _isSubjectPlayer: 1
+--- !u!114 &76198869
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 76198863}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f5b952741394194292817d06796c3e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _linkedMissionCondition: {fileID: 11400000, guid: 76f0a46185581254a87b76650acca622, type: 2}
+  _updateZoneStatus: 1
+  _isSubjectPlayer: 1
 --- !u!1 &77351398
 GameObject:
   m_ObjectHideFlags: 0
@@ -6725,7 +6725,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 133232663}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 97a91ec575386bf429f1f07c683dc9b3, type: 3}
+  m_Script: {fileID: 11500000, guid: 6f5b952741394194292817d06796c3e3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _linkedMissionCondition: {fileID: 11400000, guid: 4141fb858b3f29543a2de2e0a3d1cbef, type: 2}
@@ -39349,7 +39349,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 399b61c6b1a8c3442b282430bd494638, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _owner: {fileID: 1527628464}
+  _owner: {fileID: 1527628467}
 --- !u!114 &639967076
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -39362,7 +39362,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 399b61c6b1a8c3442b282430bd494638, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _owner: {fileID: 1804744505}
+  _owner: {fileID: 1804744508}
 --- !u!114 &639967077
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -47145,11 +47145,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 786963424}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 97a91ec575386bf429f1f07c683dc9b3, type: 3}
+  m_Script: {fileID: 11500000, guid: 6f5b952741394194292817d06796c3e3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _linkedMissionCondition: {fileID: 11400000, guid: 126775fecf2e2d6498dc6a368f5c0a84, type: 2}
-  _updateZoneStatus: 0
+  _updateZoneStatus: 1
   _isSubjectPlayer: 1
 --- !u!1 &792194334
 GameObject:
@@ -48540,7 +48540,7 @@ GameObject:
   m_Component:
   - component: {fileID: 821623705}
   - component: {fileID: 821623704}
-  - component: {fileID: 821623703}
+  - component: {fileID: 821623706}
   m_Layer: 0
   m_Name: TriggerZonePickUpChickenCage
   m_TagString: Untagged
@@ -48548,21 +48548,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &821623703
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 821623702}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 97a91ec575386bf429f1f07c683dc9b3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _linkedMissionCondition: {fileID: 11400000, guid: 3022be30352f3724a84aa6ef460f2e97, type: 2}
-  _updateZoneStatus: 1
-  _isSubjectPlayer: 1
 --- !u!65 &821623704
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -48599,6 +48584,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 24.521, z: 0}
+--- !u!114 &821623706
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 821623702}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f5b952741394194292817d06796c3e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _linkedMissionCondition: {fileID: 11400000, guid: 3022be30352f3724a84aa6ef460f2e97, type: 2}
+  _updateZoneStatus: 1
+  _isSubjectPlayer: 1
 --- !u!1 &823395296
 GameObject:
   m_ObjectHideFlags: 0
@@ -57691,7 +57691,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 399b61c6b1a8c3442b282430bd494638, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _owner: {fileID: 821623703}
+  _owner: {fileID: 821623706}
 --- !u!114 &971369722
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -86356,63 +86356,6 @@ Transform:
   - {fileID: 1019539796}
   m_Father: {fileID: 1986794881}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &1449802867
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 377372103997981565, guid: 6552881ab8b00b645a20e13f2f2c0f72, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -16.415436
-      objectReference: {fileID: 0}
-    - target: {fileID: 377372103997981565, guid: 6552881ab8b00b645a20e13f2f2c0f72, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -0.691
-      objectReference: {fileID: 0}
-    - target: {fileID: 377372103997981565, guid: 6552881ab8b00b645a20e13f2f2c0f72, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -12.1463375
-      objectReference: {fileID: 0}
-    - target: {fileID: 377372103997981565, guid: 6552881ab8b00b645a20e13f2f2c0f72, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 377372103997981565, guid: 6552881ab8b00b645a20e13f2f2c0f72, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 377372103997981565, guid: 6552881ab8b00b645a20e13f2f2c0f72, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 377372103997981565, guid: 6552881ab8b00b645a20e13f2f2c0f72, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 377372103997981565, guid: 6552881ab8b00b645a20e13f2f2c0f72, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 377372103997981565, guid: 6552881ab8b00b645a20e13f2f2c0f72, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 377372103997981565, guid: 6552881ab8b00b645a20e13f2f2c0f72, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 751171582044607888, guid: 6552881ab8b00b645a20e13f2f2c0f72, type: 3}
-      propertyPath: m_Name
-      value: InteractionObject_Loot_Valuable_10RublesBanknote
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 6552881ab8b00b645a20e13f2f2c0f72, type: 3}
 --- !u!1 &1450130563
 GameObject:
   m_ObjectHideFlags: 0
@@ -89186,7 +89129,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1527628466}
   - component: {fileID: 1527628465}
-  - component: {fileID: 1527628464}
+  - component: {fileID: 1527628467}
   m_Layer: 0
   m_Name: TriggerPutChickenCage
   m_TagString: Untagged
@@ -89194,21 +89137,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1527628464
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1527628463}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 97a91ec575386bf429f1f07c683dc9b3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _linkedMissionCondition: {fileID: 11400000, guid: dce4fa352c3491245b4ffdafbbaf1b15, type: 2}
-  _updateZoneStatus: 1
-  _isSubjectPlayer: 0
 --- !u!65 &1527628465
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -89246,6 +89174,21 @@ Transform:
   - {fileID: 542754283}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1527628467
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1527628463}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f5b952741394194292817d06796c3e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _linkedMissionCondition: {fileID: 11400000, guid: dce4fa352c3491245b4ffdafbbaf1b15, type: 2}
+  _updateZoneStatus: 1
+  _isSubjectPlayer: 0
 --- !u!1 &1528550696
 GameObject:
   m_ObjectHideFlags: 0
@@ -111974,7 +111917,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1804744507}
   - component: {fileID: 1804744506}
-  - component: {fileID: 1804744505}
+  - component: {fileID: 1804744508}
   m_Layer: 0
   m_Name: TriggerInsideBistroGoPutChickenCage
   m_TagString: Untagged
@@ -111982,21 +111925,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1804744505
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1804744504}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 97a91ec575386bf429f1f07c683dc9b3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _linkedMissionCondition: {fileID: 11400000, guid: 742b63e284fe948428c9e42e9aaa03db, type: 2}
-  _updateZoneStatus: 1
-  _isSubjectPlayer: 0
 --- !u!65 &1804744506
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -112033,6 +111961,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1804744508
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1804744504}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f5b952741394194292817d06796c3e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _linkedMissionCondition: {fileID: 11400000, guid: 742b63e284fe948428c9e42e9aaa03db, type: 2}
+  _updateZoneStatus: 1
+  _isSubjectPlayer: 0
 --- !u!1 &1805686430
 GameObject:
   m_ObjectHideFlags: 0
@@ -165768,7 +165711,6 @@ SceneRoots:
   - {fileID: 720112527}
   - {fileID: 122125726}
   - {fileID: 2124069697}
-  - {fileID: 1449802867}
   - {fileID: 1759694457}
   - {fileID: 786963426}
   - {fileID: 314492436}

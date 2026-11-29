@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-public class MissionStepConditionNPCstateChangedRegistration : MonoBehaviour
+public class MissionStepConditionRegistrationNPCstateChanged : MonoBehaviour
 {
 	[SerializeField] private MissionStepConditionAbstract _linkedMissionCondition;
 

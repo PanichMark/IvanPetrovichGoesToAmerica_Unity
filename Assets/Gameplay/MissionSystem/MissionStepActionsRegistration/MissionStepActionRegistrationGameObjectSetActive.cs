@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-public class MissionStepActionGameObjectSetActive : MonoBehaviour, IMissionStepAction
+public class MissionStepActionRegistrationGameObjectSetActive : MonoBehaviour, IMissionStepAction
 {
 	[SerializeField] private MissionStep _linkedMissionStep;
 	[SerializeField] private bool _enable;

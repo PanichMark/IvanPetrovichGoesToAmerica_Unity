@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-public class MissionStepConditionLockPickedRegistration : MonoBehaviour
+public class MissionStepConditionRegistrationLockPicked : MonoBehaviour
 {
 	[SerializeField] private MissionStepConditionAbstract _linkedMissionCondition;
 

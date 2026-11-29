@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 using System.Collections;
 
-public class MissionStepConditionTimeCountdownRegistration : MonoBehaviour
+public class MissionStepConditionRegistrationCountdownTime : MonoBehaviour
 {
 	[SerializeField] private MissionStepConditionAbstract _linkedMissionCondition;
 

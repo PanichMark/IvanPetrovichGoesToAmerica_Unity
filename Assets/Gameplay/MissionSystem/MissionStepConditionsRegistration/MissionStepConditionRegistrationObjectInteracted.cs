@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-public class MissionStepConditionObjectInteractedRegistration : MonoBehaviour
+public class MissionStepConditionRegistrationObjectInteracted : MonoBehaviour
 {
 	private IInteractable _interactable;
 

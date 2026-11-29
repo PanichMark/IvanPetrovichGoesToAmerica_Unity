@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-public class MissionStepActionDoorShut : MonoBehaviour, IMissionStepAction
+public class MissionStepActionRegistrationDoorShut : MonoBehaviour, IMissionStepAction
 {
 	[SerializeField] private MissionStep _linkedMissionStep;
 	private InteractionObjectOpenableDoorUndestructable _doorController;

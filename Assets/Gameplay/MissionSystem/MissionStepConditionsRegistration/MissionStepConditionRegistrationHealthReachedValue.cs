@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 using System.Collections.Generic;
 
-public class MissionStepConditionHealthReachedValueRegistration : MonoBehaviour
+public class MissionStepConditionRegistrationHealthReachedValue : MonoBehaviour
 {
 	[SerializeField] private MissionStepConditionAbstract _linkedMissionCondition;
 

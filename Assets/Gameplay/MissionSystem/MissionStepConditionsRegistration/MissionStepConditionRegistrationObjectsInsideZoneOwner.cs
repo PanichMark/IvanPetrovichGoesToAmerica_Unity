@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 
 [RequireComponent(typeof(Collider))]
-public class MissionStepConditionObjectsInsideZoneRegistrationOwner : MonoBehaviour
+public class MissionStepConditionRegistrationObjectsInsideZoneOwner : MonoBehaviour
 {
 	[SerializeField] private MissionStepConditionAbstract _linkedMissionCondition;
 	public MissionStepConditionAbstract LinkedMissionCondition => _linkedMissionCondition;
@@ -46,7 +46,7 @@ public class MissionStepConditionObjectsInsideZoneRegistrationOwner : MonoBehavi
 			GameObject target = null;
 
 			// Передаем того, кто реально вышел из триггера
-			if (other.TryGetComponent<MissionStepConditionObjectsInsideZoneRegistrationSubject>(out _))
+			if (other.TryGetComponent<MissionStepConditionRegistrationObjectsInsideZoneSubject>(out _))
 			{
 				target = HasRequiredComponent(other.gameObject);
 
@@ -84,7 +84,7 @@ public class MissionStepConditionObjectsInsideZoneRegistrationOwner : MonoBehavi
 		{
 			GameObject target = null;
 
-			if (other.TryGetComponent<MissionStepConditionObjectsInsideZoneRegistrationSubject>(out _))
+			if (other.TryGetComponent<MissionStepConditionRegistrationObjectsInsideZoneSubject>(out _))
 			{
 
 				// Передаем того, кто реально вышел из триггера
@@ -119,7 +119,7 @@ public class MissionStepConditionObjectsInsideZoneRegistrationOwner : MonoBehavi
 	private GameObject HasRequiredComponent(GameObject obj)
 	{
 		// Все компоненты типа на самом объекте, не первый попавшийся
-		var componentsOnSelf = obj.GetComponents<MissionStepConditionObjectsInsideZoneRegistrationSubject>();
+		var componentsOnSelf = obj.GetComponents<MissionStepConditionRegistrationObjectsInsideZoneSubject>();
 		foreach (var c in componentsOnSelf)
 		{
 			if (c.Owner.LinkedMissionCondition == _linkedMissionCondition)
@@ -129,7 +129,7 @@ public class MissionStepConditionObjectsInsideZoneRegistrationOwner : MonoBehavi
 		var parent = obj.transform.parent;
 		if (parent != null)
 		{
-			var componentsOnParent = parent.GetComponents<MissionStepConditionObjectsInsideZoneRegistrationSubject>();
+			var componentsOnParent = parent.GetComponents<MissionStepConditionRegistrationObjectsInsideZoneSubject>();
 			foreach (var c in componentsOnParent)
 			{
 				if (c.Owner.LinkedMissionCondition == _linkedMissionCondition)
@@ -143,7 +143,7 @@ public class MissionStepConditionObjectsInsideZoneRegistrationOwner : MonoBehavi
 			var allChildren = _playerSpine.GetComponentsInChildren<Transform>(includeInactive: true);
 			foreach (var child in allChildren)
 			{
-				var componentsOnChild = child.GetComponents<MissionStepConditionObjectsInsideZoneRegistrationSubject>();
+				var componentsOnChild = child.GetComponents<MissionStepConditionRegistrationObjectsInsideZoneSubject>();
 				foreach (var c in componentsOnChild)
 				{
 					if (c.Owner.LinkedMissionCondition == _linkedMissionCondition)

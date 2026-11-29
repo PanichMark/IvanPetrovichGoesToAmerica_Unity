@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-public class MissionStepConditionDialogueOutcomeRegistration : MonoBehaviour
+public class MissionStepConditionRegistrationDialogueOutcome : MonoBehaviour
 {
 	[SerializeField] private MissionStepConditionAbstract _linkedMissionCondition;
 

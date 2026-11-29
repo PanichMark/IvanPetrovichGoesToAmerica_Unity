@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-public class MissionStepActionNPCdialogueEnable : MonoBehaviour, IMissionStepAction
+public class MissionStepActionRegistrationNPCdialogueEnable : MonoBehaviour, IMissionStepAction
 {
 	[SerializeField] private MissionStep _linkedMissionStep;
 	[SerializeField] private bool _enable;

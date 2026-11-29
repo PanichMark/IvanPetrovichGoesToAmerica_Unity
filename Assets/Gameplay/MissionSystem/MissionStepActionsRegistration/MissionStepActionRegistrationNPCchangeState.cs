@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-public class MissionStepActionNPCchangeState : MonoBehaviour, IMissionStepAction
+public class MissionStepActionRegistrationNPCchangeState : MonoBehaviour, IMissionStepAction
 {
 	[SerializeField] private MissionStep _linkedMissionStep;
 	private NPCstateMachineController _npcStateMachineController;
