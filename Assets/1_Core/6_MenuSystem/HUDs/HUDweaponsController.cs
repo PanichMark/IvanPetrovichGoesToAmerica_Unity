@@ -431,12 +431,12 @@ public class HUDweaponsController : MonoBehaviour, IJsonSaveLoad
 		}
 	}
 
-	public IEnumerator SaveJsonData(JsonGameData data)
+	public IEnumerator SaveJsonData(JsonSavefileData data)
 	{
 		yield return null;
 	}
 
-	public IEnumerator LoadJsonData(JsonGameData data)
+	public IEnumerator LoadJsonData(JsonSavefileData data)
 	{
 		if (_playerWeaponController != null && _playerWeaponController.RightHandWeapon != null)
 		{

@@ -97,11 +97,11 @@ public class MenuPauseSubmenuSettingsSectionControlsController : MonoBehaviour
 		// ... первый цикл (загрузка текста из _inputDevice) остается прежним ...
 		foreach (var field in _inputFieldsComponentsControls)
 		{
-			string actionName = field.name.Replace(PlayerPrefsSettingsSectionControlsEnum.KeyBinding_.ToString(), "");
+			string actionName = field.name.Replace(PlayerPrefsSettingsSectionControls.KeyBinding_.ToString(), "");
 
-			if (System.Enum.TryParse(typeof(InputControlsEnum), actionName, out object parsedEnum))
+			if (System.Enum.TryParse(typeof(InputControls), actionName, out object parsedEnum))
 			{
-				InputControlsEnum actionEnum = (InputControlsEnum)parsedEnum;
+				InputControls actionEnum = (InputControls)parsedEnum;
 				var matchingBinding = bindings.FirstOrDefault(b => b.action == actionEnum);
 				if (matchingBinding != default)
 				{
@@ -122,10 +122,10 @@ public class MenuPauseSubmenuSettingsSectionControlsController : MonoBehaviour
 			// Валидация символов во время набора (остается)
 			field.onValidateInput += ValidateAndConvertInput;
 
-			string actionName = field.name.Replace(PlayerPrefsSettingsSectionControlsEnum.KeyBinding_.ToString(), "");
-			if (System.Enum.TryParse(typeof(InputControlsEnum), actionName, out object parsedEnum))
+			string actionName = field.name.Replace(PlayerPrefsSettingsSectionControls.KeyBinding_.ToString(), "");
+			if (System.Enum.TryParse(typeof(InputControls), actionName, out object parsedEnum))
 			{
-				InputControlsEnum actionEnum = (InputControlsEnum)parsedEnum;
+				InputControls actionEnum = (InputControls)parsedEnum;
 
 				// Запуск физического захвата по клику
 				field.onSelect.AddListener((string text) =>
@@ -182,7 +182,7 @@ public class MenuPauseSubmenuSettingsSectionControlsController : MonoBehaviour
 		return '\0';
 	}
 
-	void HandleRebinding(InputControlsEnum actionName, string newKeyStr)
+	void HandleRebinding(InputControls actionName, string newKeyStr)
 	{
 		Debug.Log($"[HandleRebinding] Attempting to bind Action: {actionName} to Key String: '{newKeyStr}'");
 
@@ -221,7 +221,7 @@ public class MenuPauseSubmenuSettingsSectionControlsController : MonoBehaviour
 
 		// ... остальной код свапа биндов остается без изменений ...
 		var currentBindings = _inputDevice.GetCurrentKeyBindings().ToDictionary(kvp => kvp.action, kvp => kvp.key);
-		InputControlsEnum? conflictingAction = currentBindings.Where(kvp => kvp.Key != actionName && kvp.Value == parsedUnityKey).Select(kvp => (InputControlsEnum?)kvp.Key).FirstOrDefault();
+		InputControls? conflictingAction = currentBindings.Where(kvp => kvp.Key != actionName && kvp.Value == parsedUnityKey).Select(kvp => (InputControls?)kvp.Key).FirstOrDefault();
 
 		_inputDevice.RebindKey(actionName, parsedUnityKey);
 		UpdateInputFieldText(actionName, parsedUnityKey);
@@ -239,11 +239,11 @@ public class MenuPauseSubmenuSettingsSectionControlsController : MonoBehaviour
 		Debug.Log(debugLog);
 	}
 
-	private void UpdateInputFieldText(InputControlsEnum actionName, KeyCode key)
+	private void UpdateInputFieldText(InputControls actionName, KeyCode key)
 	{
 		foreach (var field in _inputFieldsComponentsControls)
 		{
-			if (field.name.StartsWith(PlayerPrefsSettingsSectionControlsEnum.KeyBinding_.ToString() + actionName.ToString()))
+			if (field.name.StartsWith(PlayerPrefsSettingsSectionControls.KeyBinding_.ToString() + actionName.ToString()))
 			{
 				// Отображаем имя ключа "как есть" (LeftShift, Space, Tab)
 				field.text = key.ToString();
@@ -278,7 +278,7 @@ public class MenuPauseSubmenuSettingsSectionControlsController : MonoBehaviour
 
 		currentData.MouseSensitivityX = _currentValueMouseSensitivityX;
 		currentData.MouseSensitivityY = _currentValueMouseSensitivityY;
-		currentData.KeyBindings = new Dictionary<InputControlsEnum, KeyCode>(_inputDevice.CurrentKeyboardKeyBindings);
+		currentData.KeyBindings = new Dictionary<InputControls, KeyCode>(_inputDevice.CurrentKeyboardKeyBindings);
 
 		_playerPrefsSettingsController.SaveSettingsControls(currentData);
 	}
@@ -310,11 +310,11 @@ public class MenuPauseSubmenuSettingsSectionControlsController : MonoBehaviour
 
 		foreach (var field in _inputFieldsComponentsControls)
 		{
-			string actionNameStr = field.name.Replace(PlayerPrefsSettingsSectionControlsEnum.KeyBinding_.ToString(), "");
+			string actionNameStr = field.name.Replace(PlayerPrefsSettingsSectionControls.KeyBinding_.ToString(), "");
 
-			if (System.Enum.TryParse(typeof(InputControlsEnum), actionNameStr, out object parsedEnum))
+			if (System.Enum.TryParse(typeof(InputControls), actionNameStr, out object parsedEnum))
 			{
-				InputControlsEnum actionEnum = (InputControlsEnum)parsedEnum;
+				InputControls actionEnum = (InputControls)parsedEnum;
 
 				if (defaultData.KeyBindings.TryGetValue(actionEnum, out var key))
 				{
@@ -341,10 +341,10 @@ public class MenuPauseSubmenuSettingsSectionControlsController : MonoBehaviour
 		{
 			foreach (var kvp in data.KeyBindings)
 			{
-				InputControlsEnum actionEnum = kvp.Key;
+				InputControls actionEnum = kvp.Key;
 				KeyCode savedKeyFromFile = kvp.Value;
 
-				string fieldActionNameStr = PlayerPrefsSettingsSectionControlsEnum.KeyBinding_.ToString() + actionEnum.ToString();
+				string fieldActionNameStr = PlayerPrefsSettingsSectionControls.KeyBinding_.ToString() + actionEnum.ToString();
 				var field = _inputFieldsComponentsControls.FirstOrDefault(f => f.name == fieldActionNameStr);
 				if (field != null)
 				{
@@ -356,7 +356,7 @@ public class MenuPauseSubmenuSettingsSectionControlsController : MonoBehaviour
 		}
 	}
 
-	private System.Collections.IEnumerator WaitForKeyPress(TMP_InputField targetField, InputControlsEnum action)
+	private System.Collections.IEnumerator WaitForKeyPress(TMP_InputField targetField, InputControls action)
 	{
 		Debug.Log($"[Rebind] Listening for key press for action: {action}...");
 
@@ -507,21 +507,21 @@ public class MenuPauseSubmenuSettingsSectionControlsController : MonoBehaviour
 		return results.Count > 0;
 	}
 
-	private bool IsMouseBindingAllowed(InputControlsEnum action)
+	private bool IsMouseBindingAllowed(InputControls action)
 	{
 		// Здесь перечислите действия, которые МОЖНО назначать на ЛКМ
 		switch (action)
 		{
-			case InputControlsEnum.WeaponAttackRightHand:
-			case InputControlsEnum.WeaponAttackLeftHand:
-			case InputControlsEnum.LegKick:
+			case InputControls.WeaponAttackRightHand:
+			case InputControls.WeaponAttackLeftHand:
+			case InputControls.LegKick:
 				return true;
 			default:
 				return false;
 		}
 	}
 
-	private void OnInputFieldFocusLost(TMP_InputField field, InputControlsEnum action, string enteredTextFromEvent)
+	private void OnInputFieldFocusLost(TMP_InputField field, InputControls action, string enteredTextFromEvent)
 	{
 		Debug.Log($"[UI] Focus lost for {action}. Checking value...");
 

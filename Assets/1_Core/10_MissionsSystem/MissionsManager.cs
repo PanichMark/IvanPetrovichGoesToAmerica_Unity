@@ -379,7 +379,7 @@ public class MissionsManager : MonoBehaviour, IJsonSaveLoad
 	{
 		if (step == null || _localizationManager == null) return string.Empty;
 
-		if (_localizationManager.CurrentLanguage == LanguagesEnum.Russian)
+		if (_localizationManager.CurrentLanguage == Languages.Russian)
 		{
 			return step.MissionStepGoal_RU;
 		}
@@ -410,7 +410,7 @@ public class MissionsManager : MonoBehaviour, IJsonSaveLoad
 		}
 	}
 
-	public IEnumerator SaveJsonData(JsonGameData data)
+	public IEnumerator SaveJsonData(JsonSavefileData data)
 	{
 		int currentMissionIndex = System.Array.IndexOf(_gameMissions.MissionsInOrder, ActiveMission);
 		data.MissionData.Mission = float.Parse(_gameMissions.MissionsInOrder[currentMissionIndex].name.Replace("Mission_", ""), System.Globalization.CultureInfo.InvariantCulture);
@@ -419,7 +419,7 @@ public class MissionsManager : MonoBehaviour, IJsonSaveLoad
 		yield return null;
 	}
 
-	public IEnumerator LoadJsonData(JsonGameData data)
+	public IEnumerator LoadJsonData(JsonSavefileData data)
 	{
 		string targetString = data.MissionData.Mission.ToString("F1", System.Globalization.CultureInfo.InvariantCulture);
 		bool isFound = false;

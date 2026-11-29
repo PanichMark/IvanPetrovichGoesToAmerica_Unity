@@ -1,4 +1,4 @@
-﻿public enum AnimationsHumanoidWeaponsEnum
+﻿public enum AnimationsHumanoidWeapons
 {
 	Hold,
 	Attack,

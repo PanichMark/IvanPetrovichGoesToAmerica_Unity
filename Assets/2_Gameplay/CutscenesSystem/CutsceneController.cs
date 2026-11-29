@@ -81,10 +81,10 @@ public class CutsceneController : MonoBehaviour
 	[Header("Dialogue actors mapping")]
 	[SerializeField] private GameObject[] _dialogueActorsMapping;
 
-	private Dictionary<LanguagesEnum, List<string>> _localizedCutsceneDialogues = new Dictionary<LanguagesEnum, List<string>>
+	private Dictionary<Languages, List<string>> _localizedCutsceneDialogues = new Dictionary<Languages, List<string>>
 	{
-		{ LanguagesEnum.Russian, new List<string>() },
-		{ LanguagesEnum.English, new List<string>() }
+		{ Languages.Russian, new List<string>() },
+		{ Languages.English, new List<string>() }
 	};
 
 	private int _currentCutsceneDialogueLineIndex;
@@ -301,7 +301,7 @@ public class CutsceneController : MonoBehaviour
 					{
 						if (!string.IsNullOrWhiteSpace(line))
 						{
-							_localizedCutsceneDialogues[LanguagesEnum.Russian].Add(line.Trim());
+							_localizedCutsceneDialogues[Languages.Russian].Add(line.Trim());
 						}
 					}
 				}
@@ -320,7 +320,7 @@ public class CutsceneController : MonoBehaviour
 					{
 						if (!string.IsNullOrWhiteSpace(line))
 						{
-							_localizedCutsceneDialogues[LanguagesEnum.English].Add(line.Trim());
+							_localizedCutsceneDialogues[Languages.English].Add(line.Trim());
 						}
 					}
 				}
@@ -363,7 +363,7 @@ public class CutsceneController : MonoBehaviour
 		AudioClip[] currentLanguageVoiceLines = null;
 
 
-		if (currentLanguage == LanguagesEnum.Russian)
+		if (currentLanguage == Languages.Russian)
 		{
 			currentLanguageVoiceLines = _cutsceneDialogueData.CutsceneVoicelinesRussian;
 		}

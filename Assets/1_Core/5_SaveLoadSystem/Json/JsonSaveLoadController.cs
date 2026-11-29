@@ -14,7 +14,7 @@ public class JsonSaveLoadController : MonoBehaviour
 	private GameController _gameController;
 
 	private JsonFileDataHandler _fileDataHandler;
-	private JsonGameData _gameData;
+	private JsonSavefileData _gameData;
 	private int LoadedObjectsCount;
 	private List<IJsonSaveLoad> _coreSaveLoadObjects;
 	private List<IJsonSaveLoad> _gameplaySaveLoadObjects;
@@ -92,7 +92,7 @@ public class JsonSaveLoadController : MonoBehaviour
 			_allCoreSaveLoadWereFound = true;
 		}
 
-		_gameData = new JsonGameData();
+		_gameData = new JsonSavefileData();
 
 		_fileDataHandler = new JsonFileDataHandler(Application.persistentDataPath, _SAFE_FILE_DATA_TEMP);
 		_fileDataHandler.Save(_gameData);
@@ -398,7 +398,7 @@ public class JsonSaveLoadController : MonoBehaviour
 	{
 		try
 		{
-			JsonGameData gameData = _fileDataHandler.LoadFromFile(fileName);
+			JsonSavefileData gameData = _fileDataHandler.LoadFromFile(fileName);
 			if (gameData != null)
 			{
 				return (

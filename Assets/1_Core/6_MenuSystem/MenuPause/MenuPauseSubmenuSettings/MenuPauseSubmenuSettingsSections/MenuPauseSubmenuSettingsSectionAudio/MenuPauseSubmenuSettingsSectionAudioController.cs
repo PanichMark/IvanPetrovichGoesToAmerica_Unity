@@ -99,8 +99,8 @@ public class MenuPauseSubmenuSettingsSectionAudioController : MonoBehaviour
 		{
 			_buttonsComponentsChangeLanguage[i] = viewModelPauseSubMenuSettingsAudio.ButtonsChangeLanguage[i].GetComponent<Button>();
 		}
-		_buttonsComponentsChangeLanguage[0].onClick.AddListener(() => ChangeLanguage(LanguagesEnum.Russian));
-		_buttonsComponentsChangeLanguage[1].onClick.AddListener(() => ChangeLanguage(LanguagesEnum.English));
+		_buttonsComponentsChangeLanguage[0].onClick.AddListener(() => ChangeLanguage(Languages.Russian));
+		_buttonsComponentsChangeLanguage[1].onClick.AddListener(() => ChangeLanguage(Languages.English));
 		_textChangeLanguage = viewModelPauseSubMenuSettingsAudio.TextChangeLanguage;
 		_textComponentChangeLanguage = viewModelPauseSubMenuSettingsAudio.TextChangeLanguage.GetComponent<TextMeshProUGUI>();
 
@@ -191,7 +191,7 @@ public class MenuPauseSubmenuSettingsSectionAudioController : MonoBehaviour
 		_sliderComponentVolumeMusicIngame.value = data.VolumeMusicIngame;
 	}
 
-	private void ChangeLanguage(LanguagesEnum language)
+	private void ChangeLanguage(Languages language)
 	{
 		_bootstrap.ChangeLanguage(language);
 		Debug.Log("Changed Language to: " + language);

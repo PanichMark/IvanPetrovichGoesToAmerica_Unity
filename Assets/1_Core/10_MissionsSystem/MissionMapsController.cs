@@ -101,7 +101,7 @@ public class MissionMapsController : MonoBehaviour, IJsonSaveLoad
 		return _collectedMissionMaps.ContainsKey(currentMissionKey) && _collectedMissionMaps[currentMissionKey].Contains(mapID);
 	}
 
-	public IEnumerator SaveJsonData(JsonGameData data)
+	public IEnumerator SaveJsonData(JsonSavefileData data)
 	{
 		if (_missionsManager == null || _missionsManager.ActiveMission == null) yield break;
 
@@ -132,7 +132,7 @@ public class MissionMapsController : MonoBehaviour, IJsonSaveLoad
 		yield return null;
 	}
 
-	public IEnumerator LoadJsonData(JsonGameData data)
+	public IEnumerator LoadJsonData(JsonSavefileData data)
 	{
 		_collectedMissionMaps.Clear();
 

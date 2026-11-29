@@ -164,9 +164,9 @@ public class MenuPauseSubmenuTutorialController : MonoBehaviour
 			string actionStringFromFile = match.Groups[1].Value;
 
 			// Пытаемся превратить строку из файла (например, "Run") в наш Enum
-			if (System.Enum.TryParse(typeof(InputControlsEnum), actionStringFromFile, out object parsedEnum))
+			if (System.Enum.TryParse(typeof(InputControls), actionStringFromFile, out object parsedEnum))
 			{
-				InputControlsEnum actionEnum = (InputControlsEnum)parsedEnum;
+				InputControls actionEnum = (InputControls)parsedEnum;
 
 				// Спрашиваем у инпута актуальное имя кнопки
 				string keyName = _inputDevice.GetNameOfKey(actionEnum);

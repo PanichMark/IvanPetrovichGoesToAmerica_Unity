@@ -60,10 +60,10 @@ public class NPCdialogueController : MonoBehaviour
 	private bool _performNPCStateChangeOnYes;
 	private bool _performNPCStateChangeOnNo;
 	private PlayerInteractionController _interactionController;
-	private Dictionary<LanguagesEnum, List<string>> _localizedDialogue = new Dictionary<LanguagesEnum, List<string>>
+	private Dictionary<Languages, List<string>> _localizedDialogue = new Dictionary<Languages, List<string>>
 	{
-		{ LanguagesEnum.Russian, new List<string>() },
-		{ LanguagesEnum.English, new List<string>() }
+		{ Languages.Russian, new List<string>() },
+		{ Languages.English, new List<string>() }
 	};
 	private bool _isIvanPetrovichSpeaking;
 	private GameObject _playerEyesLookAt;
@@ -321,7 +321,7 @@ _NPCdialogueText = _viewModelMenuDialogue.TextDialogueLine.GetComponent<TextMesh
 				{
 					if (!string.IsNullOrWhiteSpace(line))
 					{
-						_localizedDialogue[LanguagesEnum.Russian].Add(line.Trim());
+						_localizedDialogue[Languages.Russian].Add(line.Trim());
 					}
 				}
 			}
@@ -340,7 +340,7 @@ _NPCdialogueText = _viewModelMenuDialogue.TextDialogueLine.GetComponent<TextMesh
 				{
 					if (!string.IsNullOrWhiteSpace(line))
 					{
-						_localizedDialogue[LanguagesEnum.English].Add(line.Trim());
+						_localizedDialogue[Languages.English].Add(line.Trim());
 					}
 				}
 			}
@@ -476,11 +476,11 @@ _NPCdialogueText = _viewModelMenuDialogue.TextDialogueLine.GetComponent<TextMesh
 		}
 	}
 
-	private void PlayVoiceLineForCurrentStep(LanguagesEnum currentLanguage)
+	private void PlayVoiceLineForCurrentStep(Languages currentLanguage)
 	{
 		AudioClip[] currentLanguageVoicelines = null;
 
-		if (currentLanguage == LanguagesEnum.Russian)
+		if (currentLanguage == Languages.Russian)
 		{
 			currentLanguageVoicelines = _NPCdialogueData.DialogueVoicelinesRussian;
 		}

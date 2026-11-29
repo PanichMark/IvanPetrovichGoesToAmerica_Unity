@@ -1,4 +1,4 @@
-﻿public enum AnimationsHumanoidMovementEnum
+﻿public enum AnimationsHumanoidMovement
 {
 	Movement_WalkingStandingForward,
 	Movement_WalkingStandingBackward,
@@ -19,7 +19,7 @@
 	Movement_Falling,
 	Movement_Sliding,
 
-	MOvement_Vaulting,
+	Movement_Vaulting,
 	Movement_LedgeClimbingStanding,
 	Movement_LedgeClimbingCrouching,
 }

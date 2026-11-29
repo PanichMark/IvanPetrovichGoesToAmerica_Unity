@@ -204,14 +204,14 @@ public class PlayerHealthController : MonoBehaviour, IDamageable, IJsonSaveLoad
 		
 	}
 
-	public IEnumerator SaveJsonData(JsonGameData data)
+	public IEnumerator SaveJsonData(JsonSavefileData data)
 	{
 		data.PlayerResources.PlayerHealth = CurrentPlayerHealth;
 		data.PlayerResources.PlayerHealingItemsNumber = CurrentHealingItemsNumber;
 		yield return null;
 	}
 
-	public IEnumerator LoadJsonData(JsonGameData data)
+	public IEnumerator LoadJsonData(JsonSavefileData data)
 	{
 		//Debug.Log("LOAD HEALTH");
 

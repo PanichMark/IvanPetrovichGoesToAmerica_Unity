@@ -1,4 +1,4 @@
-﻿public enum PlayerPrefsSettingsSectionControlsEnum
+﻿public enum PlayerPrefsSettingsSectionControls
 {
 	KeyBinding_,
 	MouseSensitivityX,

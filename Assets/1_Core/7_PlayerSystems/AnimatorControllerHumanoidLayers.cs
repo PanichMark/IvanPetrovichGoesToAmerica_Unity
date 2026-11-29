@@ -1,4 +1,4 @@
-﻿public enum AnimatorControllerHumanoidLayersEnum
+﻿public enum AnimatorControllerHumanoidLayers
 {
 	LayerMovement,
 	LayerLookUpDown,

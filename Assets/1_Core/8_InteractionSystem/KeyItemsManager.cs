@@ -58,14 +58,14 @@ public class KeyItemsManager: MonoBehaviour, IJsonSaveLoad
 		_collectedKeyItems.Remove(keyItemID);
 	}
 
-	public IEnumerator SaveJsonData(JsonGameData data)
+	public IEnumerator SaveJsonData(JsonSavefileData data)
 	{
 		data.PlayerKeyItems = _collectedKeyItems;
 
 		yield return null;
 	}
 
-	public IEnumerator LoadJsonData(JsonGameData data)
+	public IEnumerator LoadJsonData(JsonSavefileData data)
 	{
 		_collectedKeyItems.Clear();
 

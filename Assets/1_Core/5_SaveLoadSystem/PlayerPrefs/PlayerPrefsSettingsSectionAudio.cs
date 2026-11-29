@@ -1,4 +1,4 @@
-﻿public enum PlayerPrefsSettingsSectionAudioEnum
+﻿public enum PlayerPrefsSettingsSectionAudio
 {
 	Language,
 	VolumeGeneral,

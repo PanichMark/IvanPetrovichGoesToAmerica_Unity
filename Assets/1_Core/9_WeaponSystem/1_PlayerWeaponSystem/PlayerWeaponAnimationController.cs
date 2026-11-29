@@ -96,23 +96,23 @@ public class PlayerWeaponAnimationController : MonoBehaviour
 
 		_aimUpDownParameter = _playerAnimator3rdPerson.GetFloat("UpDown");
 
-		_layer1stInspectWeapon = _playerAnimator1stPerson.GetLayerIndex(AnimatorControllerHumanoidLayersEnum.LayerInspectWeapon.ToString());
-		_layer1stWeaponRightEquip = _playerAnimator1stPerson.GetLayerIndex(AnimatorControllerHumanoidLayersEnum.LayerWeaponRightEquip.ToString());
-		_layer1stWeaponRightArm = _playerAnimator1stPerson.GetLayerIndex(AnimatorControllerHumanoidLayersEnum.LayerWeaponRightFullArm.ToString());
-		_layer1stWeaponRightPalm = _playerAnimator1stPerson.GetLayerIndex(AnimatorControllerHumanoidLayersEnum.LayerWeaponRightPalm.ToString());
-		_layer1stWeaponLeftEquip = _playerAnimator1stPerson.GetLayerIndex(AnimatorControllerHumanoidLayersEnum.LayerWeaponLeftEquip.ToString());
-		_layer1stWeaponLeftArm = _playerAnimator1stPerson.GetLayerIndex(AnimatorControllerHumanoidLayersEnum.LayerWeaponLeftFullArm.ToString());
-		_layer1stWeaponLeftPalm = _playerAnimator1stPerson.GetLayerIndex(AnimatorControllerHumanoidLayersEnum.LayerWeaponLeftPalm.ToString());
-		_layer1stWeaponBothArms = _playerAnimator1stPerson.GetLayerIndex(AnimatorControllerHumanoidLayersEnum.LayerWeaponBothArms.ToString());
+		_layer1stInspectWeapon = _playerAnimator1stPerson.GetLayerIndex(AnimatorControllerHumanoidLayers.LayerInspectWeapon.ToString());
+		_layer1stWeaponRightEquip = _playerAnimator1stPerson.GetLayerIndex(AnimatorControllerHumanoidLayers.LayerWeaponRightEquip.ToString());
+		_layer1stWeaponRightArm = _playerAnimator1stPerson.GetLayerIndex(AnimatorControllerHumanoidLayers.LayerWeaponRightFullArm.ToString());
+		_layer1stWeaponRightPalm = _playerAnimator1stPerson.GetLayerIndex(AnimatorControllerHumanoidLayers.LayerWeaponRightPalm.ToString());
+		_layer1stWeaponLeftEquip = _playerAnimator1stPerson.GetLayerIndex(AnimatorControllerHumanoidLayers.LayerWeaponLeftEquip.ToString());
+		_layer1stWeaponLeftArm = _playerAnimator1stPerson.GetLayerIndex(AnimatorControllerHumanoidLayers.LayerWeaponLeftFullArm.ToString());
+		_layer1stWeaponLeftPalm = _playerAnimator1stPerson.GetLayerIndex(AnimatorControllerHumanoidLayers.LayerWeaponLeftPalm.ToString());
+		_layer1stWeaponBothArms = _playerAnimator1stPerson.GetLayerIndex(AnimatorControllerHumanoidLayers.LayerWeaponBothArms.ToString());
 
-		_layer3rdWeaponRightEquip = _playerAnimator3rdPerson.GetLayerIndex(AnimatorControllerHumanoidLayersEnum.LayerWeaponRightEquip.ToString());
-		_layer3rdWeaponRightArm = _playerAnimator3rdPerson.GetLayerIndex(AnimatorControllerHumanoidLayersEnum.LayerWeaponRightFullArm.ToString());
-		_layer3rdWeaponRightPalm = _playerAnimator3rdPerson.GetLayerIndex(AnimatorControllerHumanoidLayersEnum.LayerWeaponRightPalm.ToString());
-		_layer3rdWeaponLeftEquip = _playerAnimator3rdPerson.GetLayerIndex(AnimatorControllerHumanoidLayersEnum.LayerWeaponLeftEquip.ToString());
-		_layer3rdWeaponLeftArm = _playerAnimator3rdPerson.GetLayerIndex(AnimatorControllerHumanoidLayersEnum.LayerWeaponLeftFullArm.ToString());
-		_layer3rdWeaponLeftPalm =_playerAnimator3rdPerson.GetLayerIndex(AnimatorControllerHumanoidLayersEnum.LayerWeaponLeftPalm.ToString());
-		_layer3rdWeaponBothArms = _playerAnimator3rdPerson.GetLayerIndex(AnimatorControllerHumanoidLayersEnum.LayerWeaponBothArms.ToString());
-		_layer3rdLegKick = _playerAnimator3rdPerson.GetLayerIndex(AnimatorControllerHumanoidLayersEnum.LayerLegKick.ToString());
+		_layer3rdWeaponRightEquip = _playerAnimator3rdPerson.GetLayerIndex(AnimatorControllerHumanoidLayers.LayerWeaponRightEquip.ToString());
+		_layer3rdWeaponRightArm = _playerAnimator3rdPerson.GetLayerIndex(AnimatorControllerHumanoidLayers.LayerWeaponRightFullArm.ToString());
+		_layer3rdWeaponRightPalm = _playerAnimator3rdPerson.GetLayerIndex(AnimatorControllerHumanoidLayers.LayerWeaponRightPalm.ToString());
+		_layer3rdWeaponLeftEquip = _playerAnimator3rdPerson.GetLayerIndex(AnimatorControllerHumanoidLayers.LayerWeaponLeftEquip.ToString());
+		_layer3rdWeaponLeftArm = _playerAnimator3rdPerson.GetLayerIndex(AnimatorControllerHumanoidLayers.LayerWeaponLeftFullArm.ToString());
+		_layer3rdWeaponLeftPalm =_playerAnimator3rdPerson.GetLayerIndex(AnimatorControllerHumanoidLayers.LayerWeaponLeftPalm.ToString());
+		_layer3rdWeaponBothArms = _playerAnimator3rdPerson.GetLayerIndex(AnimatorControllerHumanoidLayers.LayerWeaponBothArms.ToString());
+		_layer3rdLegKick = _playerAnimator3rdPerson.GetLayerIndex(AnimatorControllerHumanoidLayers.LayerLegKick.ToString());
 
 		_gameController.OnPlayerEarlyDeath += CancelAllWeaponsAnimation;
 
@@ -201,11 +201,11 @@ public class PlayerWeaponAnimationController : MonoBehaviour
 
 		if (weapon is WeaponMeleeAbstract meleeWeapon1st)
 		{
-			_playerAnimator1stPerson.Play($"{weapon.WeaponType}_{meleeWeapon1st.WeaponMeleeType}_{AnimationsHumanoidWeaponsEnum.Hold}_{weapon.WeaponHandType}", _layer1stWeaponRightPalm);
+			_playerAnimator1stPerson.Play($"{weapon.WeaponType}_{meleeWeapon1st.WeaponMeleeType}_{AnimationsHumanoidWeapons.Hold}_{weapon.WeaponHandType}", _layer1stWeaponRightPalm);
 		}
 		else
 		{
-			_playerAnimator1stPerson.Play($"{weapon.WeaponType}_{weapon.WeaponName}_{AnimationsHumanoidWeaponsEnum.Hold}_{weapon.WeaponHandType}", _layer1stWeaponRightPalm);
+			_playerAnimator1stPerson.Play($"{weapon.WeaponType}_{weapon.WeaponName}_{AnimationsHumanoidWeapons.Hold}_{weapon.WeaponHandType}", _layer1stWeaponRightPalm);
 		}
 
 		StartCoroutine(ChangePlayerWeaponEquipAnimation(_playerAnimator3rdPerson, _layer3rdWeaponRightEquip, WeaponHandType.Right, true));
@@ -213,11 +213,11 @@ public class PlayerWeaponAnimationController : MonoBehaviour
 
 		if (weapon is WeaponMeleeAbstract meleeWeapon3rd)
 		{
-			_playerAnimator3rdPerson.Play($"{weapon.WeaponType}_{meleeWeapon3rd.WeaponMeleeType}_{AnimationsHumanoidWeaponsEnum.Hold}_{weapon.WeaponHandType}", _layer3rdWeaponRightPalm);
+			_playerAnimator3rdPerson.Play($"{weapon.WeaponType}_{meleeWeapon3rd.WeaponMeleeType}_{AnimationsHumanoidWeapons.Hold}_{weapon.WeaponHandType}", _layer3rdWeaponRightPalm);
 		}
 		else
 		{
-			_playerAnimator3rdPerson.Play($"{weapon.WeaponType}_{weapon.WeaponName}_{AnimationsHumanoidWeaponsEnum.Hold}_{weapon.WeaponHandType}", _layer3rdWeaponRightPalm);
+			_playerAnimator3rdPerson.Play($"{weapon.WeaponType}_{weapon.WeaponName}_{AnimationsHumanoidWeapons.Hold}_{weapon.WeaponHandType}", _layer3rdWeaponRightPalm);
 		}
 
 		if (weapon is WeaponEugenicAbstract && _isNewRightWeaponShown == true)
@@ -243,11 +243,11 @@ public class PlayerWeaponAnimationController : MonoBehaviour
 
 		if (weapon is WeaponMeleeAbstract meleeWeapon1st)
 		{
-			_playerAnimator1stPerson.Play($"{weapon.WeaponType}_{meleeWeapon1st.WeaponMeleeType}_{AnimationsHumanoidWeaponsEnum.Hold}_{weapon.WeaponHandType}", _layer1stWeaponLeftPalm);
+			_playerAnimator1stPerson.Play($"{weapon.WeaponType}_{meleeWeapon1st.WeaponMeleeType}_{AnimationsHumanoidWeapons.Hold}_{weapon.WeaponHandType}", _layer1stWeaponLeftPalm);
 		}
 		else
 		{
-			_playerAnimator1stPerson.Play($"{weapon.WeaponType}_{weapon.WeaponName}_{AnimationsHumanoidWeaponsEnum.Hold}_{weapon.WeaponHandType}", _layer1stWeaponLeftPalm);
+			_playerAnimator1stPerson.Play($"{weapon.WeaponType}_{weapon.WeaponName}_{AnimationsHumanoidWeapons.Hold}_{weapon.WeaponHandType}", _layer1stWeaponLeftPalm);
 		}
 
 		StartCoroutine(ChangePlayerWeaponEquipAnimation(_playerAnimator3rdPerson, _layer3rdWeaponLeftEquip, WeaponHandType.Left, true));
@@ -255,11 +255,11 @@ public class PlayerWeaponAnimationController : MonoBehaviour
 
 		if (weapon is WeaponMeleeAbstract meleeWeapon3rd)
 		{
-			_playerAnimator3rdPerson.Play($"{weapon.WeaponType}_{meleeWeapon3rd.WeaponMeleeType}_{AnimationsHumanoidWeaponsEnum.Hold}_{weapon.WeaponHandType}", _layer3rdWeaponLeftPalm);
+			_playerAnimator3rdPerson.Play($"{weapon.WeaponType}_{meleeWeapon3rd.WeaponMeleeType}_{AnimationsHumanoidWeapons.Hold}_{weapon.WeaponHandType}", _layer3rdWeaponLeftPalm);
 		}
 		else
 		{
-			_playerAnimator3rdPerson.Play($"{weapon.WeaponType}_{weapon.WeaponName}_{AnimationsHumanoidWeaponsEnum.Hold}_{weapon.WeaponHandType}", _layer3rdWeaponLeftPalm);
+			_playerAnimator3rdPerson.Play($"{weapon.WeaponType}_{weapon.WeaponName}_{AnimationsHumanoidWeapons.Hold}_{weapon.WeaponHandType}", _layer3rdWeaponLeftPalm);
 		}
 
 		if (weapon is WeaponEugenicAbstract && _isNewLeftWeaponShown == true)
@@ -454,14 +454,14 @@ public class PlayerWeaponAnimationController : MonoBehaviour
 			if (weaponFullArm.WeaponHandType == WeaponHandType.Right)
 			{
 				Debug.Log("FULL ARM MELEE ATTACK RIGHT ANIMATION");
-				_playerAnimator1stPerson.Play($"{weaponFullArm.WeaponType}_{meleeWeapon.WeaponMeleeType}_{AnimationsHumanoidWeaponsEnum.Attack}_{weaponFullArm.WeaponHandType}", _layer1stWeaponRightArm, 0f);
-				_playerAnimator3rdPerson.Play($"{weaponFullArm.WeaponType}_{meleeWeapon.WeaponMeleeType}_{AnimationsHumanoidWeaponsEnum.Attack}_{weaponFullArm.WeaponHandType}", _layer3rdWeaponRightArm, 0f);
+				_playerAnimator1stPerson.Play($"{weaponFullArm.WeaponType}_{meleeWeapon.WeaponMeleeType}_{AnimationsHumanoidWeapons.Attack}_{weaponFullArm.WeaponHandType}", _layer1stWeaponRightArm, 0f);
+				_playerAnimator3rdPerson.Play($"{weaponFullArm.WeaponType}_{meleeWeapon.WeaponMeleeType}_{AnimationsHumanoidWeapons.Attack}_{weaponFullArm.WeaponHandType}", _layer3rdWeaponRightArm, 0f);
 			}
 			else
 			{
 				Debug.Log("FULL ARM MELEE ATTACK LEFT ANIMATION");
-				_playerAnimator1stPerson.Play($"{weaponFullArm.WeaponType}_{meleeWeapon.WeaponMeleeType}_{AnimationsHumanoidWeaponsEnum.Attack}_{weaponFullArm.WeaponHandType}", _layer1stWeaponLeftArm, 0f);
-				_playerAnimator3rdPerson.Play($"{weaponFullArm.WeaponType}_{meleeWeapon.WeaponMeleeType}_{AnimationsHumanoidWeaponsEnum.Attack}_{weaponFullArm.WeaponHandType}", _layer3rdWeaponLeftArm, 0f);
+				_playerAnimator1stPerson.Play($"{weaponFullArm.WeaponType}_{meleeWeapon.WeaponMeleeType}_{AnimationsHumanoidWeapons.Attack}_{weaponFullArm.WeaponHandType}", _layer1stWeaponLeftArm, 0f);
+				_playerAnimator3rdPerson.Play($"{weaponFullArm.WeaponType}_{meleeWeapon.WeaponMeleeType}_{AnimationsHumanoidWeapons.Attack}_{weaponFullArm.WeaponHandType}", _layer3rdWeaponLeftArm, 0f);
 			}
 		}
 		if (weaponFullArm is WeaponEugenicAbstract)
@@ -469,14 +469,14 @@ public class PlayerWeaponAnimationController : MonoBehaviour
 			if (weaponFullArm.WeaponHandType == WeaponHandType.Right)
 			{
 				Debug.Log("FULL ARM EUGENIxATTACK RIGHT ANIMATION");
-				_playerAnimator1stPerson.Play($"{weaponFullArm.WeaponType}_{weaponFullArm.WeaponName}_{AnimationsHumanoidWeaponsEnum.Attack}_{weaponFullArm.WeaponHandType}", _layer1stWeaponRightArm, 0f);
-				_playerAnimator3rdPerson.Play($"{weaponFullArm.WeaponType}_{weaponFullArm.WeaponName}_{AnimationsHumanoidWeaponsEnum.Attack}_{weaponFullArm.WeaponHandType}", _layer3rdWeaponRightArm, 0f);
+				_playerAnimator1stPerson.Play($"{weaponFullArm.WeaponType}_{weaponFullArm.WeaponName}_{AnimationsHumanoidWeapons.Attack}_{weaponFullArm.WeaponHandType}", _layer1stWeaponRightArm, 0f);
+				_playerAnimator3rdPerson.Play($"{weaponFullArm.WeaponType}_{weaponFullArm.WeaponName}_{AnimationsHumanoidWeapons.Attack}_{weaponFullArm.WeaponHandType}", _layer3rdWeaponRightArm, 0f);
 			}
 			else
 			{
 				Debug.Log("FULL ARM EUGENIC ATTACK LEFT ANIMATION");
-				_playerAnimator1stPerson.Play($"{weaponFullArm.WeaponType}_{weaponFullArm.WeaponName}_{AnimationsHumanoidWeaponsEnum.Attack}_{weaponFullArm.WeaponHandType}", _layer1stWeaponLeftArm, 0f);
-				_playerAnimator3rdPerson.Play($"{weaponFullArm.WeaponType}_{weaponFullArm.WeaponName}_{AnimationsHumanoidWeaponsEnum.Attack}_{weaponFullArm.WeaponHandType}", _layer3rdWeaponLeftArm, 0f);
+				_playerAnimator1stPerson.Play($"{weaponFullArm.WeaponType}_{weaponFullArm.WeaponName}_{AnimationsHumanoidWeapons.Attack}_{weaponFullArm.WeaponHandType}", _layer1stWeaponLeftArm, 0f);
+				_playerAnimator3rdPerson.Play($"{weaponFullArm.WeaponType}_{weaponFullArm.WeaponName}_{AnimationsHumanoidWeapons.Attack}_{weaponFullArm.WeaponHandType}", _layer3rdWeaponLeftArm, 0f);
 			}
 		}
 		if (weaponFullArm is not WeaponMeleeAbstract and not WeaponRangedAbstract and not WeaponEugenicAbstract)
@@ -484,14 +484,14 @@ public class PlayerWeaponAnimationController : MonoBehaviour
 			if (weaponFullArm.WeaponHandType == WeaponHandType.Right)
 			{
 				Debug.Log("MONOCULAR RIGHT ANIMATION");
-				_playerAnimator1stPerson.Play($"{weaponFullArm.WeaponType}_{weaponFullArm.WeaponName}_{AnimationsHumanoidWeaponsEnum.Attack}_{weaponFullArm.WeaponHandType}", _layer1stWeaponRightArm, 0f);
-				_playerAnimator3rdPerson.Play($"{weaponFullArm.WeaponType}_{weaponFullArm.WeaponName}_{AnimationsHumanoidWeaponsEnum.Attack}_{weaponFullArm.WeaponHandType}", _layer3rdWeaponRightArm, 0f);
+				_playerAnimator1stPerson.Play($"{weaponFullArm.WeaponType}_{weaponFullArm.WeaponName}_{AnimationsHumanoidWeapons.Attack}_{weaponFullArm.WeaponHandType}", _layer1stWeaponRightArm, 0f);
+				_playerAnimator3rdPerson.Play($"{weaponFullArm.WeaponType}_{weaponFullArm.WeaponName}_{AnimationsHumanoidWeapons.Attack}_{weaponFullArm.WeaponHandType}", _layer3rdWeaponRightArm, 0f);
 			}
 			else
 			{
 				Debug.Log("MONOCULAR LEFT ANIMATION");
-				_playerAnimator1stPerson.Play($"{weaponFullArm.WeaponType}_{weaponFullArm.WeaponName}_{AnimationsHumanoidWeaponsEnum.Attack}_{weaponFullArm.WeaponHandType}", _layer1stWeaponLeftArm, 0f);
-				_playerAnimator3rdPerson.Play($"{weaponFullArm.WeaponType}_{weaponFullArm.WeaponName}_{AnimationsHumanoidWeaponsEnum.Attack}_{weaponFullArm.WeaponHandType}", _layer3rdWeaponLeftArm, 0f);
+				_playerAnimator1stPerson.Play($"{weaponFullArm.WeaponType}_{weaponFullArm.WeaponName}_{AnimationsHumanoidWeapons.Attack}_{weaponFullArm.WeaponHandType}", _layer1stWeaponLeftArm, 0f);
+				_playerAnimator3rdPerson.Play($"{weaponFullArm.WeaponType}_{weaponFullArm.WeaponName}_{AnimationsHumanoidWeapons.Attack}_{weaponFullArm.WeaponHandType}", _layer3rdWeaponLeftArm, 0f);
 			}
 		}
 
@@ -724,14 +724,14 @@ public class PlayerWeaponAnimationController : MonoBehaviour
 		if (weaponPalm.WeaponHandType == WeaponHandType.Right)
 		{
 			Debug.Log("SHOOT RIGHT ANIMATION");
-			_playerAnimator1stPerson.Play($"{weaponPalm.WeaponType}_{weaponPalm.WeaponName}_{AnimationsHumanoidWeaponsEnum.Attack}_{weaponPalm.WeaponHandType}", _layer1stWeaponRightPalm, 0f);
-			_playerAnimator3rdPerson.Play($"{weaponPalm.WeaponType}_{weaponPalm.WeaponName}_{AnimationsHumanoidWeaponsEnum.Attack}_{weaponPalm.WeaponHandType}", _layer3rdWeaponRightPalm, 0f);
+			_playerAnimator1stPerson.Play($"{weaponPalm.WeaponType}_{weaponPalm.WeaponName}_{AnimationsHumanoidWeapons.Attack}_{weaponPalm.WeaponHandType}", _layer1stWeaponRightPalm, 0f);
+			_playerAnimator3rdPerson.Play($"{weaponPalm.WeaponType}_{weaponPalm.WeaponName}_{AnimationsHumanoidWeapons.Attack}_{weaponPalm.WeaponHandType}", _layer3rdWeaponRightPalm, 0f);
 		}
 		else
 		{
 			Debug.Log("SHOOT LEFT ANIMATION");
-			_playerAnimator1stPerson.Play($"{weaponPalm.WeaponType}_{weaponPalm.WeaponName}_{AnimationsHumanoidWeaponsEnum.Attack}_{weaponPalm.WeaponHandType}", _layer1stWeaponLeftPalm, 0f);
-			_playerAnimator3rdPerson.Play($"{weaponPalm.WeaponType}_{weaponPalm.WeaponName}_{AnimationsHumanoidWeaponsEnum.Attack}_{weaponPalm.WeaponHandType}", _layer3rdWeaponLeftPalm, 0f);
+			_playerAnimator1stPerson.Play($"{weaponPalm.WeaponType}_{weaponPalm.WeaponName}_{AnimationsHumanoidWeapons.Attack}_{weaponPalm.WeaponHandType}", _layer1stWeaponLeftPalm, 0f);
+			_playerAnimator3rdPerson.Play($"{weaponPalm.WeaponType}_{weaponPalm.WeaponName}_{AnimationsHumanoidWeapons.Attack}_{weaponPalm.WeaponHandType}", _layer3rdWeaponLeftPalm, 0f);
 		}
 
 		yield return new WaitForSeconds(weaponPalm.WeaponAttackSpeedRate); // return until animation plays TODO;
@@ -760,13 +760,13 @@ public class PlayerWeaponAnimationController : MonoBehaviour
 
 				if (weaponPalm.WeaponHandType == WeaponHandType.Right)
 				{
-					_playerAnimator1stPerson.Play($"{weaponPalm.WeaponType}_{weaponPalm.WeaponName}_{AnimationsHumanoidWeaponsEnum.Hold}_{weaponPalm.WeaponHandType}", _layer1stWeaponRightPalm);
-					_playerAnimator3rdPerson.Play($"{weaponPalm.WeaponType}_{weaponPalm.WeaponName}_{AnimationsHumanoidWeaponsEnum.Hold}_{weaponPalm.WeaponHandType}", _layer3rdWeaponRightPalm);
+					_playerAnimator1stPerson.Play($"{weaponPalm.WeaponType}_{weaponPalm.WeaponName}_{AnimationsHumanoidWeapons.Hold}_{weaponPalm.WeaponHandType}", _layer1stWeaponRightPalm);
+					_playerAnimator3rdPerson.Play($"{weaponPalm.WeaponType}_{weaponPalm.WeaponName}_{AnimationsHumanoidWeapons.Hold}_{weaponPalm.WeaponHandType}", _layer3rdWeaponRightPalm);
 				}
 				else
 				{
-					_playerAnimator1stPerson.Play($"{weaponPalm.WeaponType}_{weaponPalm.WeaponName}_{AnimationsHumanoidWeaponsEnum.Hold}_{weaponPalm.WeaponHandType}", _layer1stWeaponLeftPalm);
-					_playerAnimator3rdPerson.Play($"{weaponPalm.WeaponType}_{weaponPalm.WeaponName}_{AnimationsHumanoidWeaponsEnum.Hold}_{weaponPalm.WeaponHandType}", _layer3rdWeaponLeftPalm);
+					_playerAnimator1stPerson.Play($"{weaponPalm.WeaponType}_{weaponPalm.WeaponName}_{AnimationsHumanoidWeapons.Hold}_{weaponPalm.WeaponHandType}", _layer1stWeaponLeftPalm);
+					_playerAnimator3rdPerson.Play($"{weaponPalm.WeaponType}_{weaponPalm.WeaponName}_{AnimationsHumanoidWeapons.Hold}_{weaponPalm.WeaponHandType}", _layer3rdWeaponLeftPalm);
 				}
 				
 			}
@@ -778,13 +778,13 @@ public class PlayerWeaponAnimationController : MonoBehaviour
 
 				if (weaponPalm.WeaponHandType == WeaponHandType.Right)
 				{
-					_playerAnimator1stPerson.Play($"{weaponPalm.WeaponType}_{weaponPalm.WeaponName}_{AnimationsHumanoidWeaponsEnum.Hold}_{weaponPalm.WeaponHandType}", _layer1stWeaponRightPalm);
-					_playerAnimator3rdPerson.Play($"{weaponPalm.WeaponType}_{weaponPalm.WeaponName}_{AnimationsHumanoidWeaponsEnum.Hold}_{weaponPalm.WeaponHandType}", _layer3rdWeaponRightPalm);
+					_playerAnimator1stPerson.Play($"{weaponPalm.WeaponType}_{weaponPalm.WeaponName}_{AnimationsHumanoidWeapons.Hold}_{weaponPalm.WeaponHandType}", _layer1stWeaponRightPalm);
+					_playerAnimator3rdPerson.Play($"{weaponPalm.WeaponType}_{weaponPalm.WeaponName}_{AnimationsHumanoidWeapons.Hold}_{weaponPalm.WeaponHandType}", _layer3rdWeaponRightPalm);
 				}
 				else
 				{
-					_playerAnimator1stPerson.Play($"{weaponPalm.WeaponType}_{weaponPalm.WeaponName}_{AnimationsHumanoidWeaponsEnum.Hold}_{weaponPalm.WeaponHandType}", _layer1stWeaponLeftPalm);
-					_playerAnimator3rdPerson.Play($"{weaponPalm.WeaponType}_{weaponPalm.WeaponName}_{AnimationsHumanoidWeaponsEnum.Hold}_{weaponPalm.WeaponHandType}", _layer3rdWeaponLeftPalm);
+					_playerAnimator1stPerson.Play($"{weaponPalm.WeaponType}_{weaponPalm.WeaponName}_{AnimationsHumanoidWeapons.Hold}_{weaponPalm.WeaponHandType}", _layer1stWeaponLeftPalm);
+					_playerAnimator3rdPerson.Play($"{weaponPalm.WeaponType}_{weaponPalm.WeaponName}_{AnimationsHumanoidWeapons.Hold}_{weaponPalm.WeaponHandType}", _layer3rdWeaponLeftPalm);
 				}
 
 			}
@@ -850,8 +850,8 @@ public class PlayerWeaponAnimationController : MonoBehaviour
 
 		OnPlayerStartedReloading?.Invoke();
 
-		_playerAnimator1stPerson.Play($"{weapon.WeaponType}_{weapon.WeaponName}_{AnimationsHumanoidWeaponsEnum.Reload}_{weapon.WeaponHandType}", _layer1stWeaponBothArms, 0f);
-		_playerAnimator3rdPerson.Play($"{weapon.WeaponType}_{weapon.WeaponName}_{AnimationsHumanoidWeaponsEnum.Reload}_{weapon.WeaponHandType}", _layer3rdWeaponBothArms, 0f);
+		_playerAnimator1stPerson.Play($"{weapon.WeaponType}_{weapon.WeaponName}_{AnimationsHumanoidWeapons.Reload}_{weapon.WeaponHandType}", _layer1stWeaponBothArms, 0f);
+		_playerAnimator3rdPerson.Play($"{weapon.WeaponType}_{weapon.WeaponName}_{AnimationsHumanoidWeapons.Reload}_{weapon.WeaponHandType}", _layer3rdWeaponBothArms, 0f);
 
 		yield return null; // Make Unity wait to load Anim into RAM, else if not, Animator returns default Anim length = 1f sec 
 
@@ -889,22 +889,22 @@ public class PlayerWeaponAnimationController : MonoBehaviour
 			{
 				if (weaponRanged.PlayerMagazineAmmoCurrent == 0)
 				{
-					_playerAnimator1stPerson.Play(AnimationsHumanoidWeaponsEnum.Ranged_Revolver_ReloadInsert_Right.ToString(), _layer1stWeaponBothArms, 0f);
-					_playerAnimator3rdPerson.Play(AnimationsHumanoidWeaponsEnum.Ranged_Revolver_ReloadInsert_Right.ToString(), _layer3rdWeaponBothArms, 0f);
+					_playerAnimator1stPerson.Play(AnimationsHumanoidWeapons.Ranged_Revolver_ReloadInsert_Right.ToString(), _layer1stWeaponBothArms, 0f);
+					_playerAnimator3rdPerson.Play(AnimationsHumanoidWeapons.Ranged_Revolver_ReloadInsert_Right.ToString(), _layer3rdWeaponBothArms, 0f);
 
 					yield return null; // Make Unity wait to load Anim into RAM, else if not, Animator returns default Anim length = 1f sec 
 				}
 				else
 				{
-					_playerAnimator1stPerson.Play(AnimationsHumanoidWeaponsEnum.Ranged_Revolver_ReloadPush_Right.ToString(), _layer1stWeaponBothArms, 0f);
-					_playerAnimator3rdPerson.Play(AnimationsHumanoidWeaponsEnum.Ranged_Revolver_ReloadPush_Right.ToString(), _layer3rdWeaponBothArms, 0f);
+					_playerAnimator1stPerson.Play(AnimationsHumanoidWeapons.Ranged_Revolver_ReloadPush_Right.ToString(), _layer1stWeaponBothArms, 0f);
+					_playerAnimator3rdPerson.Play(AnimationsHumanoidWeapons.Ranged_Revolver_ReloadPush_Right.ToString(), _layer3rdWeaponBothArms, 0f);
 
 					yield return null; // Make Unity wait to load Anim into RAM, else if not, Animator returns default Anim length = 1f sec 
 
 					yield return new WaitForSeconds(_playerAnimator1stPerson.GetCurrentAnimatorStateInfo(_layer1stWeaponBothArms).length);
 
-					_playerAnimator1stPerson.Play(AnimationsHumanoidWeaponsEnum.Ranged_Revolver_ReloadInsert_Right.ToString(), _layer1stWeaponBothArms, 0f);
-					_playerAnimator3rdPerson.Play(AnimationsHumanoidWeaponsEnum.Ranged_Revolver_ReloadInsert_Right.ToString(), _layer3rdWeaponBothArms, 0f);
+					_playerAnimator1stPerson.Play(AnimationsHumanoidWeapons.Ranged_Revolver_ReloadInsert_Right.ToString(), _layer1stWeaponBothArms, 0f);
+					_playerAnimator3rdPerson.Play(AnimationsHumanoidWeapons.Ranged_Revolver_ReloadInsert_Right.ToString(), _layer3rdWeaponBothArms, 0f);
 
 					yield return null; // Make Unity wait to load Anim into RAM, else if not, Animator returns default Anim length = 1f sec 
 				}
@@ -913,22 +913,22 @@ public class PlayerWeaponAnimationController : MonoBehaviour
 			{
 				if (weaponRanged.PlayerMagazineAmmoCurrent == 0)
 				{
-					_playerAnimator1stPerson.Play(AnimationsHumanoidWeaponsEnum.Ranged_Revolver_ReloadInsert_Left.ToString(), _layer1stWeaponBothArms, 0f);
-					_playerAnimator3rdPerson.Play(AnimationsHumanoidWeaponsEnum.Ranged_Revolver_ReloadInsert_Left.ToString(), _layer3rdWeaponBothArms, 0f);
+					_playerAnimator1stPerson.Play(AnimationsHumanoidWeapons.Ranged_Revolver_ReloadInsert_Left.ToString(), _layer1stWeaponBothArms, 0f);
+					_playerAnimator3rdPerson.Play(AnimationsHumanoidWeapons.Ranged_Revolver_ReloadInsert_Left.ToString(), _layer3rdWeaponBothArms, 0f);
 
 					yield return null; // Make Unity wait to load Anim into RAM, else if not, Animator returns default Anim length = 1f sec 
 				}
 				else
 				{
-					_playerAnimator1stPerson.Play(AnimationsHumanoidWeaponsEnum.Ranged_Revolver_ReloadPush_Left.ToString(), _layer1stWeaponBothArms, 0f);
-					_playerAnimator3rdPerson.Play(AnimationsHumanoidWeaponsEnum.Ranged_Revolver_ReloadPush_Left.ToString(), _layer3rdWeaponBothArms, 0f);
+					_playerAnimator1stPerson.Play(AnimationsHumanoidWeapons.Ranged_Revolver_ReloadPush_Left.ToString(), _layer1stWeaponBothArms, 0f);
+					_playerAnimator3rdPerson.Play(AnimationsHumanoidWeapons.Ranged_Revolver_ReloadPush_Left.ToString(), _layer3rdWeaponBothArms, 0f);
 
 					yield return null; // Make Unity wait to load Anim into RAM, else if not, Animator returns default Anim length = 1f sec 
 
 					yield return new WaitForSeconds(_playerAnimator1stPerson.GetCurrentAnimatorStateInfo(_layer1stWeaponBothArms).length);
 
-					_playerAnimator1stPerson.Play(AnimationsHumanoidWeaponsEnum.Ranged_Revolver_ReloadInsert_Left.ToString(), _layer1stWeaponBothArms, 0f);
-					_playerAnimator3rdPerson.Play(AnimationsHumanoidWeaponsEnum.Ranged_Revolver_ReloadInsert_Left.ToString(), _layer3rdWeaponBothArms, 0f);
+					_playerAnimator1stPerson.Play(AnimationsHumanoidWeapons.Ranged_Revolver_ReloadInsert_Left.ToString(), _layer1stWeaponBothArms, 0f);
+					_playerAnimator3rdPerson.Play(AnimationsHumanoidWeapons.Ranged_Revolver_ReloadInsert_Left.ToString(), _layer3rdWeaponBothArms, 0f);
 
 					yield return null; // Make Unity wait to load Anim into RAM, else if not, Animator returns default Anim length = 1f sec 
 				}
@@ -1047,7 +1047,7 @@ public class PlayerWeaponAnimationController : MonoBehaviour
 		if (isKicking)
 		{
 			_playerAnimator3rdPerson.SetLayerWeight(_layer3rdLegKick, 1);
-			_playerAnimator3rdPerson.Play(AnimationsHumanoidWeaponsEnum.LegKick.ToString(), _layer3rdLegKick, 0f);
+			_playerAnimator3rdPerson.Play(AnimationsHumanoidWeapons.LegKick.ToString(), _layer3rdLegKick, 0f);
 		}
 		else
 		{
@@ -1137,8 +1137,8 @@ public class PlayerWeaponAnimationController : MonoBehaviour
 	{
 		Debug.Log("STRANGLE anim 1");
 		TurnOnBothArmsLayers();
-		_playerAnimator1stPerson.Play($"Melee_Baton_{AnimationsHumanoidWeaponsEnum.Strangle.ToString()}_{batonWeapon.WeaponHandType}", _layer1stWeaponBothArms, 0f);
-		_playerAnimator3rdPerson.Play($"Melee_Baton_{AnimationsHumanoidWeaponsEnum.Strangle.ToString()}_{batonWeapon.WeaponHandType}", _layer3rdWeaponBothArms, 0f);
+		_playerAnimator1stPerson.Play($"Melee_Baton_{AnimationsHumanoidWeapons.Strangle.ToString()}_{batonWeapon.WeaponHandType}", _layer1stWeaponBothArms, 0f);
+		_playerAnimator3rdPerson.Play($"Melee_Baton_{AnimationsHumanoidWeapons.Strangle.ToString()}_{batonWeapon.WeaponHandType}", _layer3rdWeaponBothArms, 0f);
 
 		yield return null;
 

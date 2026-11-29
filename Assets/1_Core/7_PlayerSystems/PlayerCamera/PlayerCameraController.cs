@@ -439,7 +439,7 @@ public class PlayerCameraController : MonoBehaviour, IJsonSaveLoad
 		_pauseSubMenuSettingsSectionGeneralController.GetCameraCurrentFOV(_currentFOV);
 	}
 
-	public IEnumerator SaveJsonData(JsonGameData data)
+	public IEnumerator SaveJsonData(JsonSavefileData data)
 	{
 		data.PlayerCamera.PLayerCameraDistanceY = Mathf.Round(PlayerCameraDistanceY * 100f) / 100f;
 		data.PlayerCamera.PlayerCameraDistanceZ = Mathf.Round(PlayerCameraDistanceZ * 100f) / 100f;
@@ -456,7 +456,7 @@ public class PlayerCameraController : MonoBehaviour, IJsonSaveLoad
 		yield return null;
 	}
 
-	public IEnumerator LoadJsonData(JsonGameData data)
+	public IEnumerator LoadJsonData(JsonSavefileData data)
 	{
 		PlayerCameraDistanceY = data.PlayerCamera.PLayerCameraDistanceY;
 		PlayerCameraDistanceZ = data.PlayerCamera.PlayerCameraDistanceZ;

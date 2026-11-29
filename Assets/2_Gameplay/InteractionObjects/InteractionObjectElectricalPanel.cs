@@ -91,7 +91,7 @@ _playerResourcesHealthManager = ServiceLocator.Resolve<PlayerHealthController>()
 		_localizationManager.OnLanguageChanged -= ChangeLanguage;
 	}
 
-	public override IEnumerator SaveJsonData(JsonGameData data)
+	public override IEnumerator SaveJsonData(JsonSavefileData data)
 	{
 		if (!System.Enum.TryParse(SceneManager.GetSceneAt(1).name, out GameScenesGameplayEnum currentScene)) yield break;
 
@@ -126,7 +126,7 @@ _playerResourcesHealthManager = ServiceLocator.Resolve<PlayerHealthController>()
 		yield return null;
 	}
 
-	public override IEnumerator LoadJsonData(JsonGameData data)
+	public override IEnumerator LoadJsonData(JsonSavefileData data)
 	{
 		if (!System.Enum.TryParse(SceneManager.GetSceneAt(1).name, out GameScenesGameplayEnum currentScene)) yield break;
 

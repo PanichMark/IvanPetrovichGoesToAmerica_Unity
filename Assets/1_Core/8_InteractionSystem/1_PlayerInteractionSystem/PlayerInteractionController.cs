@@ -242,7 +242,7 @@ public class PlayerInteractionController : MonoBehaviour, IJsonSaveLoad
 		{
 			OnPickUpThrowable?.Invoke(_currentIPickable.PickableType);
 
-			_mainInteractionText.text = $"{_HUDInteractionDropText} {_inputDevice.GetNameOfKey(InputControlsEnum.Interact)}\n{_HUDInteractionThrowText} {_inputDevice.GetNameOfKey(InputControlsEnum.WeaponAttackRightHand)}";
+			_mainInteractionText.text = $"{_HUDInteractionDropText} {_inputDevice.GetNameOfKey(InputControls.Interact)}\n{_HUDInteractionThrowText} {_inputDevice.GetNameOfKey(InputControls.WeaponAttackRightHand)}";
 			//ChangeLayerRecursively(CurrentPickableObject, LayerMask.NameToLayer("FirstPerson"));
 		}
 		else
@@ -252,11 +252,11 @@ public class PlayerInteractionController : MonoBehaviour, IJsonSaveLoad
 			var pickableRangedWeapon = CurrentPickableObject.GetComponent<InteractionObjectPickableWeaponAbstract>();
 			if (pickableRangedWeapon == null)
 			{
-				_mainInteractionText.text = $"{_HUDInteractionDropText} {_inputDevice.GetNameOfKey(InputControlsEnum.Interact)}";
+				_mainInteractionText.text = $"{_HUDInteractionDropText} {_inputDevice.GetNameOfKey(InputControls.Interact)}";
 			}
 			else
 			{
-				_mainInteractionText.text = $"{_HUDInteractionDropText} {_inputDevice.GetNameOfKey(InputControlsEnum.Interact)}\n{_localizationManager.GetLocalizedString(pickableRangedWeapon.WeaponRightMouseButtonAttackMessage)} {_inputDevice.GetNameOfKey(InputControlsEnum.WeaponAttackRightHand)}\n{_localizationManager.GetLocalizedString(pickableRangedWeapon.WeaponLeftMouseButtonAttackMessage)} {_inputDevice.GetNameOfKey(InputControlsEnum.WeaponAttackLeftHand)}";
+				_mainInteractionText.text = $"{_HUDInteractionDropText} {_inputDevice.GetNameOfKey(InputControls.Interact)}\n{_localizationManager.GetLocalizedString(pickableRangedWeapon.WeaponRightMouseButtonAttackMessage)} {_inputDevice.GetNameOfKey(InputControls.WeaponAttackRightHand)}\n{_localizationManager.GetLocalizedString(pickableRangedWeapon.WeaponLeftMouseButtonAttackMessage)} {_inputDevice.GetNameOfKey(InputControls.WeaponAttackLeftHand)}";
 			}
 
 			ChangeLayerRecursively(CurrentPickableObject, LayerMask.NameToLayer("Default"));
@@ -411,7 +411,7 @@ public class PlayerInteractionController : MonoBehaviour, IJsonSaveLoad
 
 				if (_currentInteractableObject != null)
 				{
-					_mainInteractionText.text = $"{_lookedAtIInteractable.InteractionHintMessageMain}\n{_HUDInteractionMainTextInteract} [{_inputDevice.GetNameOfKey(InputControlsEnum.Interact)}]";
+					_mainInteractionText.text = $"{_lookedAtIInteractable.InteractionHintMessageMain}\n{_HUDInteractionMainTextInteract} [{_inputDevice.GetNameOfKey(InputControls.Interact)}]";
 				}
 
 				if (_inputDevice.GetKeyInteract())
@@ -587,12 +587,12 @@ public class PlayerInteractionController : MonoBehaviour, IJsonSaveLoad
 		PickUpPickableObject();
 	}
 
-	public IEnumerator SaveJsonData(JsonGameData data)
+	public IEnumerator SaveJsonData(JsonSavefileData data)
 	{
 		yield return null;
 	}
 
-	public IEnumerator LoadJsonData(JsonGameData data)
+	public IEnumerator LoadJsonData(JsonSavefileData data)
 	{
 		if (CurrentPickableObject != null)
 		{

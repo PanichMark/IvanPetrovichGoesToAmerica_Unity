@@ -9,7 +9,7 @@ public class LocalizationManager
 
 	private Bootstrap _bootstrap;
 
-	public LanguagesEnum CurrentLanguage { get; private set; }
+	public Languages CurrentLanguage { get; private set; }
 	public delegate void ChangeLanguageEvent(LocalizationManager localizationManager);
 	public event ChangeLanguageEvent OnLanguageChanged;
 
@@ -22,7 +22,7 @@ public class LocalizationManager
 		Debug.Log("Localization Manager Initialized");
 	}
 
-	public void ChangeLanguage(LanguagesEnum language)
+	public void ChangeLanguage(Languages language)
 	{
 		CurrentLanguage = language;
 		OnLanguageChanged?.Invoke(this);
@@ -95,11 +95,11 @@ public class LocalizationManager
 		// Получаем суффикс языка
 		string suffix = null;
 
-		if (CurrentLanguage == LanguagesEnum.Russian)
+		if (CurrentLanguage == Languages.Russian)
 		{
 			suffix =  "RU";
 		}
-		if (CurrentLanguage == LanguagesEnum.English)
+		if (CurrentLanguage == Languages.English)
 		{
 			suffix = "EN";
 		}

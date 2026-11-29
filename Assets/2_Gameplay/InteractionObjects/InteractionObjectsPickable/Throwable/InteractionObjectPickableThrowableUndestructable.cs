@@ -29,7 +29,7 @@ public class InteractionObjectPickableThrowableUndestructable : InteractionObjec
 		}
 	}
 
-	public override IEnumerator SaveJsonData(JsonGameData data)
+	public override IEnumerator SaveJsonData(JsonSavefileData data)
 	{
 		if (!System.Enum.TryParse(SceneManager.GetSceneAt(1).name, out GameScenesGameplayEnum currentScene)) yield break;
 
@@ -74,7 +74,7 @@ public class InteractionObjectPickableThrowableUndestructable : InteractionObjec
 		yield return null;
 	}
 
-	public override IEnumerator LoadJsonData(JsonGameData data)
+	public override IEnumerator LoadJsonData(JsonSavefileData data)
 	{
 		if (!System.Enum.TryParse(SceneManager.GetSceneAt(1).name, out GameScenesGameplayEnum currentScene)) yield break;
 

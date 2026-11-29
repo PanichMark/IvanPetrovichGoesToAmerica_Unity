@@ -156,7 +156,7 @@ public class Bootstrap : MonoBehaviour
 		}
 		else
 		{
-			ChangeLanguage((LanguagesEnum)Enum.Parse(typeof(LanguagesEnum), PlayerPrefs.GetString(PlayerPrefsSettingsSectionAudioEnum.Language.ToString())));
+			ChangeLanguage((Languages)Enum.Parse(typeof(Languages), PlayerPrefs.GetString(PlayerPrefsSettingsSectionAudio.Language.ToString())));
 		}
 
 		_viewModelBootstrapInitialization.BootstrapInitializationPart2.SetActive(false);
@@ -476,7 +476,7 @@ public class Bootstrap : MonoBehaviour
 		_gameObjectBootstrapTemporaryCamera.AddComponent<Camera>();
 	}
 
-	public void ChangeLanguage(LanguagesEnum newLanguage)
+	public void ChangeLanguage(Languages newLanguage)
 	{
 		LocalizationManager.ChangeLanguage(newLanguage);
 
@@ -528,14 +528,14 @@ public class Bootstrap : MonoBehaviour
 
 		_bootstrapSubProcessMenuSystem.ViewModelMenuChooseFirstLanguage.ButtonRussianLangauge.GetComponent<Button>().onClick.AddListener(() =>
 		{
-			ChangeLanguage(LanguagesEnum.Russian);
+			ChangeLanguage(Languages.Russian);
 			_bootstrapSubProcessMenuSystem.PauseSubMenuSettingsSectionAudioController.SaveSettingsAudio();
 			languageSelected = true;
 		});
 
 		_bootstrapSubProcessMenuSystem.ViewModelMenuChooseFirstLanguage.ButtonEnglishLanguage.GetComponent<Button>().onClick.AddListener(() =>
 		{
-			ChangeLanguage(LanguagesEnum.English);
+			ChangeLanguage(Languages.English);
 			_bootstrapSubProcessMenuSystem.PauseSubMenuSettingsSectionAudioController.SaveSettingsAudio();
 			languageSelected = true;
 		});
@@ -568,7 +568,7 @@ public class Bootstrap : MonoBehaviour
 		_bootstrapSubProcessMenuSystem.ViewModelBootstrapSignTermsAndConditions.TextButtonRefuse.GetComponent<TextMeshProUGUI>().text = LocalizationManager.GetLocalizedString("UI_Menu_Bootstrap_SignTermsnAndConditions_ButtonRefuse");
 		_bootstrapSubProcessMenuSystem.ViewModelBootstrapSignTermsAndConditions.TextToggleAgreeWithTerms.GetComponent<TextMeshProUGUI>().text = LocalizationManager.GetLocalizedString("UI_Menu_Bootstrap_SignTermsnAndConditions_ToggleAcceptWithTerms");
 
-		if (LocalizationManager.CurrentLanguage == LanguagesEnum.Russian)
+		if (LocalizationManager.CurrentLanguage == Languages.Russian)
 		{
 			_bootstrapSubProcessMenuSystem.ViewModelBootstrapSignTermsAndConditions.TextTermsAndConditions.GetComponent<TextMeshProUGUI>().text = GameData.TermsAndConditions.TermsAndConditions_RU.text;
 		}

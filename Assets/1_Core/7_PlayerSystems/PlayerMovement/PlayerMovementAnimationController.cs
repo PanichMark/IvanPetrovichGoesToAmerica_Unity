@@ -31,7 +31,7 @@ public class PlayerMovementAnimationController : MonoBehaviour
 
 		_playerMovementStateMachineController.OnChangeMovementState += HandleMovementStateChanged;
 
-		ChangePlayerMovementAnimation(AnimationsHumanoidStationaryActionsEnum.StationaryAction_IdleStanding.ToString());
+		ChangePlayerMovementAnimation(AnimationsHumanoidStationaryActions.StationaryAction_IdleStanding.ToString());
 
 		_playerMovementController.OnChangePlayerMovementSpeedChangedByPickable += ChangeMovementAnimationsSpeed;
 
@@ -47,7 +47,7 @@ public class PlayerMovementAnimationController : MonoBehaviour
 		{
 			if (newStateType == PlayerMovementStateTypes.PlayerIdleStanding)
 			{
-				ChangePlayerMovementAnimation(AnimationsHumanoidStationaryActionsEnum.StationaryAction_IdleStanding.ToString());
+				ChangePlayerMovementAnimation(AnimationsHumanoidStationaryActions.StationaryAction_IdleStanding.ToString());
 			}
 			else if (newStateType == PlayerMovementStateTypes.PlayerWalkingStanding)
 			{
@@ -55,58 +55,58 @@ public class PlayerMovementAnimationController : MonoBehaviour
 				{
 					if (_inputDevice.GetKeyUp())
 					{
-						ChangePlayerMovementAnimation(AnimationsHumanoidMovementEnum.Movement_WalkingStandingForward.ToString());
+						ChangePlayerMovementAnimation(AnimationsHumanoidMovement.Movement_WalkingStandingForward.ToString());
 					}
 					else if (_inputDevice.GetKeyDown())
 					{
-						ChangePlayerMovementAnimation(AnimationsHumanoidMovementEnum.Movement_WalkingStandingBackward.ToString());
+						ChangePlayerMovementAnimation(AnimationsHumanoidMovement.Movement_WalkingStandingBackward.ToString());
 					}
 
 					if (_inputDevice.GetKeyRight())
 					{
-						ChangePlayerMovementAnimation(AnimationsHumanoidMovementEnum.Movement_WalkingStandingRight.ToString());
+						ChangePlayerMovementAnimation(AnimationsHumanoidMovement.Movement_WalkingStandingRight.ToString());
 					}
 					else if (_inputDevice.GetKeyLeft())
 					{
-						ChangePlayerMovementAnimation(AnimationsHumanoidMovementEnum.Movement_WalkingStandingLeft.ToString());
+						ChangePlayerMovementAnimation(AnimationsHumanoidMovement.Movement_WalkingStandingLeft.ToString());
 					}
 				}
 				else
 				{
-					ChangePlayerMovementAnimation(AnimationsHumanoidMovementEnum.Movement_WalkingStandingForward.ToString());
+					ChangePlayerMovementAnimation(AnimationsHumanoidMovement.Movement_WalkingStandingForward.ToString());
 				}
 			}
 			else if (newStateType == PlayerMovementStateTypes.PlayerRunning)
 			{
-				ChangePlayerMovementAnimation(AnimationsHumanoidMovementEnum.Movement_RunningForward.ToString());
+				ChangePlayerMovementAnimation(AnimationsHumanoidMovement.Movement_RunningForward.ToString());
 			}
 			else if (newStateType == PlayerMovementStateTypes.PlayerJumping)
 			{
-				ChangePlayerMovementAnimation(AnimationsHumanoidMovementEnum.Movement_Jumping.ToString());
+				ChangePlayerMovementAnimation(AnimationsHumanoidMovement.Movement_Jumping.ToString());
 			}
 			else if (newStateType == PlayerMovementStateTypes.PlayerFalling)
 			{
-				ChangePlayerMovementAnimation(AnimationsHumanoidMovementEnum.Movement_Falling.ToString());
+				ChangePlayerMovementAnimation(AnimationsHumanoidMovement.Movement_Falling.ToString());
 			}
 			else if (newStateType == PlayerMovementStateTypes.PlayerIdleCrouhcing)
 			{
-				ChangePlayerMovementAnimation(AnimationsHumanoidStationaryActionsEnum.StationaryAction_IdleCrouching.ToString());
+				ChangePlayerMovementAnimation(AnimationsHumanoidStationaryActions.StationaryAction_IdleCrouching.ToString());
 			}
 			else if (newStateType == PlayerMovementStateTypes.PlayerWalkingCrouching)
 			{
-				ChangePlayerMovementAnimation(AnimationsHumanoidMovementEnum.Movement_WalkingCrouchingForward.ToString());
+				ChangePlayerMovementAnimation(AnimationsHumanoidMovement.Movement_WalkingCrouchingForward.ToString());
 			}
 			else if (newStateType == PlayerMovementStateTypes.PlayerSliding)
 			{
-				ChangePlayerMovementAnimation(AnimationsHumanoidMovementEnum.Movement_Sliding.ToString());
+				ChangePlayerMovementAnimation(AnimationsHumanoidMovement.Movement_Sliding.ToString());
 			}
 			else if (newStateType == PlayerMovementStateTypes.PlayerLedgeClimbingStanding)
 			{
-				ChangePlayerMovementAnimation(AnimationsHumanoidMovementEnum.Movement_LedgeClimbingStanding.ToString());
+				ChangePlayerMovementAnimation(AnimationsHumanoidMovement.Movement_LedgeClimbingStanding.ToString());
 			}
 			else if (newStateType == PlayerMovementStateTypes.PlayerStranglingNPC)
 			{
-				ChangePlayerMovementAnimation(AnimationsHumanoidStationaryActionsEnum.StationaryAction_IdleStanding.ToString());
+				ChangePlayerMovementAnimation(AnimationsHumanoidStationaryActions.StationaryAction_IdleStanding.ToString());
 			}
 		}
 	}
@@ -127,6 +127,6 @@ public class PlayerMovementAnimationController : MonoBehaviour
 
 	public void PlayerDeathAnimation()
 	{
-		ChangePlayerMovementAnimation(AnimationsHumanoidStationaryActionsEnum.StationaryAction_Dying.ToString());
+		ChangePlayerMovementAnimation(AnimationsHumanoidStationaryActions.StationaryAction_Dying.ToString());
 	}
 }

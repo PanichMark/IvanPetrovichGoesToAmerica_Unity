@@ -324,7 +324,7 @@ public abstract class NPClivingBeing : NPCabstract
 		_interactionHintMessageFail = _localizationManager.GetLocalizedString("UI_HUD_Interaction_HintMessage_Fail_CantTalkToPlayerRightNow");
 	}
 
-	public override IEnumerator SaveJsonData(JsonGameData data)
+	public override IEnumerator SaveJsonData(JsonSavefileData data)
 	{
 		if (!System.Enum.TryParse(SceneManager.GetSceneAt(1).name, out GameScenesGameplayEnum currentScene)) yield break;
 
@@ -368,7 +368,7 @@ public abstract class NPClivingBeing : NPCabstract
 		yield return null;
 	}
 
-	public override IEnumerator LoadJsonData(JsonGameData data)
+	public override IEnumerator LoadJsonData(JsonSavefileData data)
 	{
 		if (!System.Enum.TryParse(SceneManager.GetSceneAt(1).name, out GameScenesGameplayEnum currentScene)) yield break;
 

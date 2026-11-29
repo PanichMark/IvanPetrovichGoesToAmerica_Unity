@@ -81,7 +81,7 @@ public class MenuMainReadNewsController : MonoBehaviour
 	{
 		_localizationManager = localizationManager;
 
-		if (_localizationManager.CurrentLanguage == LanguagesEnum.Russian)
+		if (_localizationManager.CurrentLanguage == Languages.Russian)
 		{
 			_textReadNews.text = _bootstrap.GameData.GameNews.GameNews_RU.text;
 		}

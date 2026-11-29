@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [System.Serializable]
-public class JsonGameData
+public class JsonSavefileData
 {
 	//DateAndTime
 	public string SafeFileDateAndTime;
@@ -89,7 +89,7 @@ public class JsonGameData
 	[JsonProperty("TriggerZones")]
 	public Dictionary<GameScenesGameplayEnum, List<TriggerZoneData>> TriggerZonesData;
 
-	public JsonGameData()
+	public JsonSavefileData()
 	{
 		//DateAndTime
 		SafeFileDateAndTime = DateTime.Now.ToString();

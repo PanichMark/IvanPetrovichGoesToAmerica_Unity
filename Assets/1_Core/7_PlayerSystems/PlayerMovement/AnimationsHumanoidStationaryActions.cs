@@ -1,4 +1,4 @@
-﻿public enum AnimationsHumanoidStationaryActionsEnum
+﻿public enum AnimationsHumanoidStationaryActions
 {
 	StationaryAction_IdleStanding,
 	StationaryAction_IdleCrouching,

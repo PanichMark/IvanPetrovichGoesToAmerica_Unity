@@ -166,7 +166,7 @@ public class PlayerWeaponAmmoController : MonoBehaviour, IJsonSaveLoad
 		}
 	}
 
-	public IEnumerator SaveJsonData(JsonGameData data)
+	public IEnumerator SaveJsonData(JsonSavefileData data)
 	{
 		List<AmmoTypeData> ammoList = new List<AmmoTypeData>();
 		foreach (var kvp in _ammoDictionary)
@@ -189,7 +189,7 @@ public class PlayerWeaponAmmoController : MonoBehaviour, IJsonSaveLoad
 		yield return null;
 	}
 
-	public IEnumerator LoadJsonData(JsonGameData data)
+	public IEnumerator LoadJsonData(JsonSavefileData data)
 	{
 		//Debug.Log("LOAD AMMO");
 

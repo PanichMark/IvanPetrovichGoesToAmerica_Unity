@@ -65,13 +65,13 @@ public class PlayerMoneyController : MonoBehaviour, IJsonSaveLoad
 		_journalMenuSectionInventoryController.UpdateInventoryMoneyRubles(PlayerMoneyRubles);
 	}
 
-	public IEnumerator SaveJsonData(JsonGameData data)
+	public IEnumerator SaveJsonData(JsonSavefileData data)
 	{
 		data.PlayerResources.PlayerMoneyRubles = PlayerMoneyRubles;
 		yield return null;
 	}
 
-	public IEnumerator LoadJsonData(JsonGameData data)
+	public IEnumerator LoadJsonData(JsonSavefileData data)
 	{
 		PlayerMoneyRubles = data.PlayerResources.PlayerMoneyRubles;
 		UpdateMoneyDisplay();

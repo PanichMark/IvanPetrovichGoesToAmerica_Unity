@@ -115,14 +115,14 @@ public class PlayerBehaviourController : MonoBehaviour, IJsonSaveLoad
 		}
 	}
 
-	public IEnumerator SaveJsonData(JsonGameData data)
+	public IEnumerator SaveJsonData(JsonSavefileData data)
 	{
 		IsPlayerArmed = data.PlayerBehaviour.IsPlayerArmed;
 		WasPlayerArmed = data.PlayerBehaviour.WasPlayerArmed;
 		yield return null;
 	}
 
-	public IEnumerator LoadJsonData(JsonGameData data)
+	public IEnumerator LoadJsonData(JsonSavefileData data)
 	{
 		IsPlayerArmed = false;
 		WasPlayerArmed = false;

@@ -20,9 +20,9 @@ public class PlayerInteractionAnimationController : MonoBehaviour
 		_playerAnimator1stPerson = playerCamera.GetComponent<Animator>();
 		_interactionController = interactionController;
 
-		_layerPickableBothArms3rd = _playerAnimator3rdPerson.GetLayerIndex(AnimatorControllerHumanoidLayersEnum.LayerPickableBothArms.ToString());
-		_layerPickableRightArm3rd = _playerAnimator3rdPerson.GetLayerIndex(AnimatorControllerHumanoidLayersEnum.LayerPickableRightArm.ToString());
-		_layerPickableRightArm1st = _playerAnimator1stPerson.GetLayerIndex(AnimatorControllerHumanoidLayersEnum.LayerPickableRightArm.ToString());
+		_layerPickableBothArms3rd = _playerAnimator3rdPerson.GetLayerIndex(AnimatorControllerHumanoidLayers.LayerPickableBothArms.ToString());
+		_layerPickableRightArm3rd = _playerAnimator3rdPerson.GetLayerIndex(AnimatorControllerHumanoidLayers.LayerPickableRightArm.ToString());
+		_layerPickableRightArm1st = _playerAnimator1stPerson.GetLayerIndex(AnimatorControllerHumanoidLayers.LayerPickableRightArm.ToString());
 
 		_interactionController.OnPickUpThrowable += PickUpWithRightHand;
 		_interactionController.OnPickUpNonThrowable += PickUpWithBothHands;
@@ -37,21 +37,21 @@ public class PlayerInteractionAnimationController : MonoBehaviour
 	private void PickUpWithBothHands(InteractionObjectsPickableTypes pickableType)
 	{
 		_playerAnimator3rdPerson.SetLayerWeight(_layerPickableBothArms3rd, 1f);
-		_playerAnimator3rdPerson.Play($"{pickableType.ToString()}_{AnimationsHumanoidPickableEnum.Hold}", _layerPickableBothArms3rd, 0f);
+		_playerAnimator3rdPerson.Play($"{pickableType.ToString()}_{AnimationsHumanoidPickable.Hold}", _layerPickableBothArms3rd, 0f);
 
 		if (pickableType == InteractionObjectsPickableTypes.MaximGun)
 		{
-			_playerAnimator3rdPerson.Play($"{WeaponTypes.Ranged}_{pickableType}_{AnimationsHumanoidPickableEnum.Hold}", _layerPickableBothArms3rd, 0f);
+			_playerAnimator3rdPerson.Play($"{WeaponTypes.Ranged}_{pickableType}_{AnimationsHumanoidPickable.Hold}", _layerPickableBothArms3rd, 0f);
 		}
 	}
 
 	private void PickUpWithRightHand(InteractionObjectsPickableTypes pickableType)
 	{
 		_playerAnimator3rdPerson.SetLayerWeight(_layerPickableRightArm3rd, 1f);
-		_playerAnimator3rdPerson.Play($"{pickableType.ToString()}_{AnimationsHumanoidPickableEnum.Hold}", _layerPickableRightArm3rd, 0f);
+		_playerAnimator3rdPerson.Play($"{pickableType.ToString()}_{AnimationsHumanoidPickable.Hold}", _layerPickableRightArm3rd, 0f);
 
 		_playerAnimator1stPerson.SetLayerWeight(_layerPickableRightArm1st, 1f);
-		_playerAnimator1stPerson.Play($"{pickableType.ToString()}_{AnimationsHumanoidPickableEnum.Hold}", _layerPickableRightArm1st, 0f);
+		_playerAnimator1stPerson.Play($"{pickableType.ToString()}_{AnimationsHumanoidPickable.Hold}", _layerPickableRightArm1st, 0f);
 	}
 
 	private void DropWithBothHands()
@@ -72,9 +72,9 @@ public class PlayerInteractionAnimationController : MonoBehaviour
 	{
 		StartCoroutine(ThrowWithRightHandCoroutine());
 
-		_playerAnimator3rdPerson.Play($"{throwableType.ToString()}_{AnimationsHumanoidPickableEnum.Throw}", _layerPickableRightArm3rd, 0f);
+		_playerAnimator3rdPerson.Play($"{throwableType.ToString()}_{AnimationsHumanoidPickable.Throw}", _layerPickableRightArm3rd, 0f);
 
-		_playerAnimator1stPerson.Play($"{throwableType.ToString()}_{AnimationsHumanoidPickableEnum.Throw}", _layerPickableRightArm1st, 0f);
+		_playerAnimator1stPerson.Play($"{throwableType.ToString()}_{AnimationsHumanoidPickable.Throw}", _layerPickableRightArm1st, 0f);
 	}
 
 	private IEnumerator ThrowWithRightHandCoroutine()

@@ -5,7 +5,7 @@ using UnityEngine;
 
 public class InputKeyboard : IInputDevice
 {
-	private readonly Dictionary<InputControlsEnum, KeyCode> _initialKeyboardKeyBindings;
+	private readonly Dictionary<InputControls, KeyCode> _initialKeyboardKeyBindings;
 
 	private GameController _gameController;
 
@@ -28,51 +28,51 @@ public class InputKeyboard : IInputDevice
 	{
 		_gameController = gameController;
 		_keyPauseMenu = keyPauseMenu;
-		_initialKeyboardKeyBindings = new Dictionary<InputControlsEnum, KeyCode>(_keyboardKeyBindings);
+		_initialKeyboardKeyBindings = new Dictionary<InputControls, KeyCode>(_keyboardKeyBindings);
 
 		Debug.Log("InputKeyboard Initialized");
 	}
 
-	private Dictionary<InputControlsEnum, KeyCode> _keyboardKeyBindings = new Dictionary<InputControlsEnum, KeyCode>()
+	private Dictionary<InputControls, KeyCode> _keyboardKeyBindings = new Dictionary<InputControls, KeyCode>()
 	{
-		{ InputControlsEnum.MoveForward, KeyCode.W },
-		{ InputControlsEnum.MoveBackward, KeyCode.S },
-		{ InputControlsEnum.MoveRight, KeyCode.D },
-		{ InputControlsEnum.MoveLeft, KeyCode.A },
-		{ InputControlsEnum.Run, KeyCode.LeftShift },
-		{ InputControlsEnum.Jump, KeyCode.Space },
-		{ InputControlsEnum.Crouch, KeyCode.LeftControl },
-		{ InputControlsEnum.Interact, KeyCode.F },
-		{ InputControlsEnum.ChangeCameraView, KeyCode.V },
-		{ InputControlsEnum.ChangeCameraShoulder, KeyCode.C },
-		{ InputControlsEnum.WeaponWheelRightHand, KeyCode.E },
-		{ InputControlsEnum.WeaponWheelLeftHand, KeyCode.Q },
-		{ InputControlsEnum.WeaponAttackRightHand, KeyCode.Mouse1 },
-		{ InputControlsEnum.WeaponAttackLeftHand, KeyCode.Mouse0 },
-		{ InputControlsEnum.WeaponReload, KeyCode.R },
-		{ InputControlsEnum.LegKick, KeyCode.Mouse2 }
+		{ InputControls.MoveForward, KeyCode.W },
+		{ InputControls.MoveBackward, KeyCode.S },
+		{ InputControls.MoveRight, KeyCode.D },
+		{ InputControls.MoveLeft, KeyCode.A },
+		{ InputControls.Run, KeyCode.LeftShift },
+		{ InputControls.Jump, KeyCode.Space },
+		{ InputControls.Crouch, KeyCode.LeftControl },
+		{ InputControls.Interact, KeyCode.F },
+		{ InputControls.ChangeCameraView, KeyCode.V },
+		{ InputControls.ChangeCameraShoulder, KeyCode.C },
+		{ InputControls.WeaponWheelRightHand, KeyCode.E },
+		{ InputControls.WeaponWheelLeftHand, KeyCode.Q },
+		{ InputControls.WeaponAttackRightHand, KeyCode.Mouse1 },
+		{ InputControls.WeaponAttackLeftHand, KeyCode.Mouse0 },
+		{ InputControls.WeaponReload, KeyCode.R },
+		{ InputControls.LegKick, KeyCode.Mouse2 }
 	};
 
-	public IReadOnlyDictionary<InputControlsEnum, KeyCode> CurrentKeyboardKeyBindings
+	public IReadOnlyDictionary<InputControls, KeyCode> CurrentKeyboardKeyBindings
 	{
 		get
 		{
-			return new ReadOnlyDictionary<InputControlsEnum, KeyCode>(_keyboardKeyBindings);
+			return new ReadOnlyDictionary<InputControls, KeyCode>(_keyboardKeyBindings);
 		}
 	}
 
-	public IReadOnlyDictionary<InputControlsEnum, KeyCode> GetDefaultKeyBindings()
+	public IReadOnlyDictionary<InputControls, KeyCode> GetDefaultKeyBindings()
 	{
-		var copyOfInitialBindings = new Dictionary<InputControlsEnum, KeyCode>(_initialKeyboardKeyBindings);
-		return new ReadOnlyDictionary<InputControlsEnum, KeyCode>(copyOfInitialBindings);
+		var copyOfInitialBindings = new Dictionary<InputControls, KeyCode>(_initialKeyboardKeyBindings);
+		return new ReadOnlyDictionary<InputControls, KeyCode>(copyOfInitialBindings);
 	}
 
-	public IEnumerable<(InputControlsEnum action, KeyCode key)> GetCurrentKeyBindings()
+	public IEnumerable<(InputControls action, KeyCode key)> GetCurrentKeyBindings()
 	{
 		return _keyboardKeyBindings.Select(kvp => (kvp.Key, kvp.Value));
 	}
 
-	public void RebindKey(InputControlsEnum actionName, KeyCode newKey)
+	public void RebindKey(InputControls actionName, KeyCode newKey)
 	{
 		if (!_keyboardKeyBindings.ContainsKey(actionName))
 			Debug.LogError($"Нет такого действия '{actionName}'.");
@@ -101,12 +101,12 @@ public class InputKeyboard : IInputDevice
 
 	public bool GetKeyUp()
 	{
-		if (Input.GetKey(_keyboardKeyBindings[InputControlsEnum.MoveForward]) &&
-			Input.GetKey(_keyboardKeyBindings[InputControlsEnum.MoveBackward]) && _gameController.IsPlayerControllable && _gameController.IsPlayerAbleToMove)
+		if (Input.GetKey(_keyboardKeyBindings[InputControls.MoveForward]) &&
+			Input.GetKey(_keyboardKeyBindings[InputControls.MoveBackward]) && _gameController.IsPlayerControllable && _gameController.IsPlayerAbleToMove)
 		{
 			return false;
 		}
-		else if (Input.GetKey(_keyboardKeyBindings[InputControlsEnum.MoveForward]) && _gameController.IsPlayerControllable && _gameController.IsPlayerAbleToMove)
+		else if (Input.GetKey(_keyboardKeyBindings[InputControls.MoveForward]) && _gameController.IsPlayerControllable && _gameController.IsPlayerAbleToMove)
 		{
 			return true;
 		}
@@ -115,12 +115,12 @@ public class InputKeyboard : IInputDevice
 
 	public bool GetKeyDown()
 	{
-		if (Input.GetKey(_keyboardKeyBindings[InputControlsEnum.MoveForward]) &&
-			Input.GetKey(_keyboardKeyBindings[InputControlsEnum.MoveBackward]) && _gameController.IsPlayerControllable && _gameController.IsPlayerAbleToMove)
+		if (Input.GetKey(_keyboardKeyBindings[InputControls.MoveForward]) &&
+			Input.GetKey(_keyboardKeyBindings[InputControls.MoveBackward]) && _gameController.IsPlayerControllable && _gameController.IsPlayerAbleToMove)
 		{
 			return false;
 		}
-		else if (Input.GetKey(_keyboardKeyBindings[InputControlsEnum.MoveBackward]) && _gameController.IsPlayerControllable && _gameController.IsPlayerAbleToMove)
+		else if (Input.GetKey(_keyboardKeyBindings[InputControls.MoveBackward]) && _gameController.IsPlayerControllable && _gameController.IsPlayerAbleToMove)
 		{
 			return true;
 		}
@@ -129,12 +129,12 @@ public class InputKeyboard : IInputDevice
 
 	public bool GetKeyRight()
 	{
-		if (Input.GetKey(_keyboardKeyBindings[InputControlsEnum.MoveRight]) &&
-			Input.GetKey(_keyboardKeyBindings[InputControlsEnum.MoveLeft]) && _gameController.IsPlayerControllable && _gameController.IsPlayerAbleToMove)
+		if (Input.GetKey(_keyboardKeyBindings[InputControls.MoveRight]) &&
+			Input.GetKey(_keyboardKeyBindings[InputControls.MoveLeft]) && _gameController.IsPlayerControllable && _gameController.IsPlayerAbleToMove)
 		{
 			return false;
 		}
-		else if (Input.GetKey(_keyboardKeyBindings[InputControlsEnum.MoveRight]) && _gameController.IsPlayerControllable && _gameController.IsPlayerAbleToMove)
+		else if (Input.GetKey(_keyboardKeyBindings[InputControls.MoveRight]) && _gameController.IsPlayerControllable && _gameController.IsPlayerAbleToMove)
 		{
 			return true;
 		}
@@ -143,12 +143,12 @@ public class InputKeyboard : IInputDevice
 
 	public bool GetKeyLeft()
 	{
-		if (Input.GetKey(_keyboardKeyBindings[InputControlsEnum.MoveRight]) &&
-			Input.GetKey(_keyboardKeyBindings[InputControlsEnum.MoveLeft]) && _gameController.IsPlayerControllable && _gameController.IsPlayerAbleToMove)
+		if (Input.GetKey(_keyboardKeyBindings[InputControls.MoveRight]) &&
+			Input.GetKey(_keyboardKeyBindings[InputControls.MoveLeft]) && _gameController.IsPlayerControllable && _gameController.IsPlayerAbleToMove)
 		{
 			return false;
 		}
-		else if (Input.GetKey(_keyboardKeyBindings[InputControlsEnum.MoveLeft]) && _gameController.IsPlayerControllable && _gameController.IsPlayerAbleToMove)
+		else if (Input.GetKey(_keyboardKeyBindings[InputControls.MoveLeft]) && _gameController.IsPlayerControllable && _gameController.IsPlayerAbleToMove)
 		{
 			return true;
 		}
@@ -157,7 +157,7 @@ public class InputKeyboard : IInputDevice
 
 	public bool GetKeyChangeCameraView()
 	{
-		if (Input.GetKeyDown(_keyboardKeyBindings[InputControlsEnum.ChangeCameraView]) && _gameController.IsPlayerControllable)
+		if (Input.GetKeyDown(_keyboardKeyBindings[InputControls.ChangeCameraView]) && _gameController.IsPlayerControllable)
 		{
 			return true;
 		}
@@ -166,7 +166,7 @@ public class InputKeyboard : IInputDevice
 
 	public bool GetKeyChangeCameraShoulder()
 	{
-		if (Input.GetKeyDown(_keyboardKeyBindings[InputControlsEnum.ChangeCameraShoulder]) && _gameController.IsPlayerControllable)
+		if (Input.GetKeyDown(_keyboardKeyBindings[InputControls.ChangeCameraShoulder]) && _gameController.IsPlayerControllable)
 		{
 			return true;
 		}
@@ -177,14 +177,14 @@ public class InputKeyboard : IInputDevice
 	{
 		if (!_isKeyInteractBeingHeld)
 		{
-			if (Input.GetKeyDown(_keyboardKeyBindings[InputControlsEnum.Interact]) && _gameController.IsPlayerControllable)
+			if (Input.GetKeyDown(_keyboardKeyBindings[InputControls.Interact]) && _gameController.IsPlayerControllable)
 			{
 				_lastTimeSinceKeyHideWeaponWasHeld = Time.time;
 			
 				_isKeyInteractBeingHeld = true;
 			}
 		}
-		else if (Input.GetKeyUp(_keyboardKeyBindings[InputControlsEnum.Interact]) && _gameController.IsPlayerControllable) 
+		else if (Input.GetKeyUp(_keyboardKeyBindings[InputControls.Interact]) && _gameController.IsPlayerControllable) 
 		{
 			_isKeyInteractBeingHeld = false;
 		}
@@ -199,7 +199,7 @@ public class InputKeyboard : IInputDevice
 
 	public bool GetKeyReload()
 	{
-		if (Input.GetKeyDown(_keyboardKeyBindings[InputControlsEnum.WeaponReload]) && _gameController.IsPlayerControllable)
+		if (Input.GetKeyDown(_keyboardKeyBindings[InputControls.WeaponReload]) && _gameController.IsPlayerControllable)
 		{
 			return true;
 		}
@@ -208,7 +208,7 @@ public class InputKeyboard : IInputDevice
 
 	public bool GetKeyRun()
 	{
-		if (Input.GetKey(_keyboardKeyBindings[InputControlsEnum.Run]) && _gameController.IsPlayerControllable && _gameController.IsPlayerAbleToMove && !_gameController.IsPlayerMovementRestrictedByCarryingNonThrowable)
+		if (Input.GetKey(_keyboardKeyBindings[InputControls.Run]) && _gameController.IsPlayerControllable && _gameController.IsPlayerAbleToMove && !_gameController.IsPlayerMovementRestrictedByCarryingNonThrowable)
 		{
 			return true;
 		}
@@ -217,7 +217,7 @@ public class InputKeyboard : IInputDevice
 
 	public bool GetKeyJump()
 	{
-		if (Input.GetKeyDown(_keyboardKeyBindings[InputControlsEnum.Jump]) && _gameController.IsPlayerControllable && _gameController.IsPlayerAbleToMove && !_gameController.IsPlayerMovementRestrictedByCarryingNonThrowable && _gameController.IsPlayerAbleToRunAndJump)
+		if (Input.GetKeyDown(_keyboardKeyBindings[InputControls.Jump]) && _gameController.IsPlayerControllable && _gameController.IsPlayerAbleToMove && !_gameController.IsPlayerMovementRestrictedByCarryingNonThrowable && _gameController.IsPlayerAbleToRunAndJump)
 		{
 			return true;
 		}
@@ -226,7 +226,7 @@ public class InputKeyboard : IInputDevice
 
 	public bool GetKeyJumpBeingHeld()
 	{
-		if (Input.GetKey(_keyboardKeyBindings[InputControlsEnum.Jump]) && _gameController.IsPlayerControllable && _gameController.IsPlayerAbleToMove && !_gameController.IsPlayerMovementRestrictedByCarryingNonThrowable)
+		if (Input.GetKey(_keyboardKeyBindings[InputControls.Jump]) && _gameController.IsPlayerControllable && _gameController.IsPlayerAbleToMove && !_gameController.IsPlayerMovementRestrictedByCarryingNonThrowable)
 		{
 			return true;
 		}
@@ -235,7 +235,7 @@ public class InputKeyboard : IInputDevice
 
 	public bool GetKeyCrouch()
 	{
-		if (Input.GetKeyDown(_keyboardKeyBindings[InputControlsEnum.Crouch]) && _gameController.IsPlayerControllable && _gameController.IsPlayerAbleToMove)
+		if (Input.GetKeyDown(_keyboardKeyBindings[InputControls.Crouch]) && _gameController.IsPlayerControllable && _gameController.IsPlayerAbleToMove)
 		{
 			return true;
 		}
@@ -244,7 +244,7 @@ public class InputKeyboard : IInputDevice
 
 	public bool GetKeyLegKick()
 	{
-		if (Input.GetKeyDown(_keyboardKeyBindings[InputControlsEnum.LegKick]) && _gameController.IsPlayerControllable && !_gameController.IsPlayerMovementRestrictedByCarryingNonThrowable)
+		if (Input.GetKeyDown(_keyboardKeyBindings[InputControls.LegKick]) && _gameController.IsPlayerControllable && !_gameController.IsPlayerMovementRestrictedByCarryingNonThrowable)
 		{
 			return true;
 		}
@@ -258,7 +258,7 @@ public class InputKeyboard : IInputDevice
 			return false; 
 		}
 
-		if (Input.GetKeyDown(_keyboardKeyBindings[InputControlsEnum.Interact]) && _gameController.IsPlayerControllable)
+		if (Input.GetKeyDown(_keyboardKeyBindings[InputControls.Interact]) && _gameController.IsPlayerControllable)
 		{
 			_isKeyInteractBeingHeld = false;
 			return true;
@@ -269,7 +269,7 @@ public class InputKeyboard : IInputDevice
 
 	public bool GetKeyRightHandWeaponWheel()
 	{
-		if (Input.GetKey(_keyboardKeyBindings[InputControlsEnum.WeaponWheelRightHand]) && !_isLeftHandWeaponWheelOpened && _gameController.IsPlayerControllable)
+		if (Input.GetKey(_keyboardKeyBindings[InputControls.WeaponWheelRightHand]) && !_isLeftHandWeaponWheelOpened && _gameController.IsPlayerControllable)
 		{
 			_isRightHandWeaponWheelOpened = true;
 			
@@ -285,7 +285,7 @@ public class InputKeyboard : IInputDevice
 
 	public bool GetKeyLeftHandWeaponWheel()
 	{
-		if (Input.GetKey(_keyboardKeyBindings[InputControlsEnum.WeaponWheelLeftHand]) && !_isRightHandWeaponWheelOpened && _gameController.IsPlayerControllable)
+		if (Input.GetKey(_keyboardKeyBindings[InputControls.WeaponWheelLeftHand]) && !_isRightHandWeaponWheelOpened && _gameController.IsPlayerControllable)
 		{
 			_isLeftHandWeaponWheelOpened = true;
 			
@@ -300,7 +300,7 @@ public class InputKeyboard : IInputDevice
 
 	public bool GetKeyRightHandWeaponAttack()
 	{
-		if (Input.GetKeyDown(_keyboardKeyBindings[InputControlsEnum.WeaponAttackRightHand]) && _gameController.IsPlayerControllable)
+		if (Input.GetKeyDown(_keyboardKeyBindings[InputControls.WeaponAttackRightHand]) && _gameController.IsPlayerControllable)
 		{
 			return true;
 		}
@@ -309,7 +309,7 @@ public class InputKeyboard : IInputDevice
 
 	public bool GetKeyLeftHandWeaponAttack()
 	{
-		if (Input.GetKeyDown(_keyboardKeyBindings[InputControlsEnum.WeaponAttackLeftHand]) && _gameController.IsPlayerControllable)
+		if (Input.GetKeyDown(_keyboardKeyBindings[InputControls.WeaponAttackLeftHand]) && _gameController.IsPlayerControllable)
 		{
 			return true;
 		}
@@ -318,7 +318,7 @@ public class InputKeyboard : IInputDevice
 
 	public bool GetKeyRightHandWeaponAttackReleased()
 	{
-		if (Input.GetKeyUp(_keyboardKeyBindings[InputControlsEnum.WeaponAttackRightHand]) && _gameController.IsPlayerControllable)
+		if (Input.GetKeyUp(_keyboardKeyBindings[InputControls.WeaponAttackRightHand]) && _gameController.IsPlayerControllable)
 		{
 			return true;
 		}
@@ -327,7 +327,7 @@ public class InputKeyboard : IInputDevice
 
 	public bool GetKeyLeftHandWeaponAttackReleased()
 	{
-		if (Input.GetKeyUp(_keyboardKeyBindings[InputControlsEnum.WeaponAttackLeftHand]) && _gameController.IsPlayerControllable)
+		if (Input.GetKeyUp(_keyboardKeyBindings[InputControls.WeaponAttackLeftHand]) && _gameController.IsPlayerControllable)
 		{
 			return true;
 		}
@@ -369,7 +369,7 @@ public class InputKeyboard : IInputDevice
 		return Time.unscaledTime - _lastTimeSinceKeySkipCutsceneWasHeld;
 	}
 
-	public string GetNameOfKey(InputControlsEnum actionName)
+	public string GetNameOfKey(InputControls actionName)
 	{
 		if (_keyboardKeyBindings.TryGetValue(actionName, out KeyCode key))
 		{

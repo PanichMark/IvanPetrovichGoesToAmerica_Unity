@@ -167,11 +167,11 @@ public class MenuJournalSectionInventoryController : MonoBehaviour
 		InteractionObjectKeyItemData itemData = _bootstrap.GameData.KeyItemsList.KeyItemsInOrder
 			.FirstOrDefault(x => x.KeyItemID.ToString() == keyItemID);
 
-		if (_localizationManager.CurrentLanguage == LanguagesEnum.Russian)
+		if (_localizationManager.CurrentLanguage == Languages.Russian)
 		{
 			_textComponentCurrentInventoryItemDescription.text = itemData.KeyItemDescription_RU.text;
 		}
-		if (_localizationManager.CurrentLanguage == LanguagesEnum.English)
+		if (_localizationManager.CurrentLanguage == Languages.English)
 		{
 			_textComponentCurrentInventoryItemDescription.text = itemData.KeyItemDescription_EN.text;
 		}

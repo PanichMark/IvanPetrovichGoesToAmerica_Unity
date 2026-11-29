@@ -14,36 +14,36 @@ public class PlayerPrefsSettingsController: MonoBehaviour
 	public event PlayerPrefsSettingsHandler OnApplySettingsSectionAudioPlayerPrefs;
 
 	//General
-	public string ScreenResolution { get; private set; } = PlayerPrefsSettingsSectionGeneralEnum.ScreenResolution.ToString();
-	public string WindowType { get; private set; } = PlayerPrefsSettingsSectionGeneralEnum.WindowType.ToString();
-	public string FPSlimit { get; private set; } = PlayerPrefsSettingsSectionGeneralEnum.FPSlimit.ToString();
-	public string HUDtype { get; private set; } = PlayerPrefsSettingsSectionGeneralEnum.HUDtype.ToString();
-	public string WeaponWheelType { get; private set; } = PlayerPrefsSettingsSectionGeneralEnum.WeaponWheelType.ToString();
-	public string CameraFOV { get; private set; } = PlayerPrefsSettingsSectionGeneralEnum.CameraFOV.ToString();
-	public string ScreenBrightness { get; private set; } = PlayerPrefsSettingsSectionGeneralEnum.ScreenBrightness.ToString();
+	public string ScreenResolution { get; private set; } = PlayerPrefsSettingsSectionGeneral.ScreenResolution.ToString();
+	public string WindowType { get; private set; } = PlayerPrefsSettingsSectionGeneral.WindowType.ToString();
+	public string FPSlimit { get; private set; } = PlayerPrefsSettingsSectionGeneral.FPSlimit.ToString();
+	public string HUDtype { get; private set; } = PlayerPrefsSettingsSectionGeneral.HUDtype.ToString();
+	public string WeaponWheelType { get; private set; } = PlayerPrefsSettingsSectionGeneral.WeaponWheelType.ToString();
+	public string CameraFOV { get; private set; } = PlayerPrefsSettingsSectionGeneral.CameraFOV.ToString();
+	public string ScreenBrightness { get; private set; } = PlayerPrefsSettingsSectionGeneral.ScreenBrightness.ToString();
 
 	//Not available in Demo
 	//public string GameDifficulty { get; private set; } = PlayerPrefsSettingsSectionGeneralEnum.GameDifficulty.ToString();
-	public string ShowIngameTutorials { get; private set; } = PlayerPrefsSettingsSectionGeneralEnum.ShowIngameTutorials.ToString();
-	public string ShowBlood { get; private set; } = PlayerPrefsSettingsSectionGeneralEnum.ShowBlood.ToString();
+	public string ShowIngameTutorials { get; private set; } = PlayerPrefsSettingsSectionGeneral.ShowIngameTutorials.ToString();
+	public string ShowBlood { get; private set; } = PlayerPrefsSettingsSectionGeneral.ShowBlood.ToString();
 
 	//Controls
-	public string KeyBindingPrefix { get; private set; } = PlayerPrefsSettingsSectionControlsEnum.KeyBinding_.ToString();
-	public string MouseSensitivityX { get; private set; } = PlayerPrefsSettingsSectionControlsEnum.MouseSensitivityX.ToString();
-	public string MouseSensitivityY { get; private set; } = PlayerPrefsSettingsSectionControlsEnum.MouseSensitivityY.ToString();
+	public string KeyBindingPrefix { get; private set; } = PlayerPrefsSettingsSectionControls.KeyBinding_.ToString();
+	public string MouseSensitivityX { get; private set; } = PlayerPrefsSettingsSectionControls.MouseSensitivityX.ToString();
+	public string MouseSensitivityY { get; private set; } = PlayerPrefsSettingsSectionControls.MouseSensitivityY.ToString();
 
 	//Graphics
-	public string TurnOnShadows { get; set; } = PlayerPrefsSettingsSectionGraphicsEnum.TurnOnShadows.ToString();
-	public string TurnOnSSAO { get; set; } = PlayerPrefsSettingsSectionGraphicsEnum.TurnOnSSAO.ToString();
+	public string TurnOnShadows { get; set; } = PlayerPrefsSettingsSectionGraphics.TurnOnShadows.ToString();
+	public string TurnOnSSAO { get; set; } = PlayerPrefsSettingsSectionGraphics.TurnOnSSAO.ToString();
 
 	//Audio
-	public string Language { get; private set; } = PlayerPrefsSettingsSectionAudioEnum.Language.ToString();
-	public string VolumeGeneral { get; private set; } = PlayerPrefsSettingsSectionAudioEnum.VolumeGeneral.ToString();
-	public string VolumeEnvironment { get; private set; } = PlayerPrefsSettingsSectionAudioEnum.VolumeEnvironment.ToString();
-	public string VolumeEffects { get; private set; } = PlayerPrefsSettingsSectionAudioEnum.VolumeEffects.ToString();
-	public string VolumeVoices { get; private set; } = PlayerPrefsSettingsSectionAudioEnum.VolumeVoices.ToString();
-	public string VolumeMusicAmbience { get; private set; } = PlayerPrefsSettingsSectionAudioEnum.VolumeMusicAmbience.ToString();
-	public string VolumeMusicIngame { get; private set; } = PlayerPrefsSettingsSectionAudioEnum.VolumeMusicIngame.ToString();
+	public string Language { get; private set; } = PlayerPrefsSettingsSectionAudio.Language.ToString();
+	public string VolumeGeneral { get; private set; } = PlayerPrefsSettingsSectionAudio.VolumeGeneral.ToString();
+	public string VolumeEnvironment { get; private set; } = PlayerPrefsSettingsSectionAudio.VolumeEnvironment.ToString();
+	public string VolumeEffects { get; private set; } = PlayerPrefsSettingsSectionAudio.VolumeEffects.ToString();
+	public string VolumeVoices { get; private set; } = PlayerPrefsSettingsSectionAudio.VolumeVoices.ToString();
+	public string VolumeMusicAmbience { get; private set; } = PlayerPrefsSettingsSectionAudio.VolumeMusicAmbience.ToString();
+	public string VolumeMusicIngame { get; private set; } = PlayerPrefsSettingsSectionAudio.VolumeMusicIngame.ToString();
 
 	public void Initialize(
 		Bootstrap bootstrap,
@@ -53,7 +53,7 @@ public class PlayerPrefsSettingsController: MonoBehaviour
 		_inputDevice = inputDevice;
 
 		var defaultBindings = _inputDevice.GetDefaultKeyBindings();
-		List<InputControlsEnum> actionNames = new List<InputControlsEnum>(defaultBindings.Keys);
+		List<InputControls> actionNames = new List<InputControls>(defaultBindings.Keys);
 
 		_bootstrap.OnLoadSettingsData += () => LoadSettings(actionNames);
 
@@ -117,7 +117,7 @@ public class PlayerPrefsSettingsController: MonoBehaviour
 		Debug.Log("Saved Settings Audio");
 	}
 
-	public void LoadSettings(List<InputControlsEnum> actionNamesToLoad)
+	public void LoadSettings(List<InputControls> actionNamesToLoad)
 	{
 		var data = new PlayerPrefsData();
 
@@ -137,7 +137,7 @@ public class PlayerPrefsSettingsController: MonoBehaviour
 		{
 			int loadedBindingsCount = 0;
 
-			foreach (InputControlsEnum actionName in actionNamesToLoad)
+			foreach (InputControls actionName in actionNamesToLoad)
 			{
 				string key = KeyBindingPrefix + actionName;
 				if (PlayerPrefs.HasKey(key))

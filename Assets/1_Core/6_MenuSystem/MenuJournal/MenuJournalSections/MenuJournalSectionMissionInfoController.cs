@@ -177,11 +177,11 @@ public class MenuJournalSectionMissionInfoController : MonoBehaviour
 		{
 			if (SceneManager.GetSceneAt(1).name != GameScenesSystemEnum.Scene_System_Test.ToString())
 			{
-				if (_localizationManager.CurrentLanguage == LanguagesEnum.Russian)
+				if (_localizationManager.CurrentLanguage == Languages.Russian)
 				{
 					_textComponentMissionDescription.text = _currentMission.MissionDescription_RU.text;
 				}
-				if (_localizationManager.CurrentLanguage == LanguagesEnum.English)
+				if (_localizationManager.CurrentLanguage == Languages.English)
 				{
 					_textComponentMissionDescription.text = _currentMission.MissionDescription_EN.text;
 				}
@@ -192,11 +192,11 @@ public class MenuJournalSectionMissionInfoController : MonoBehaviour
 			}
 			else
 			{
-				if (_localizationManager.CurrentLanguage == LanguagesEnum.Russian)
+				if (_localizationManager.CurrentLanguage == Languages.Russian)
 				{
 					_textComponentMissionDescription.text = _bootstrap.GameData.GameMissionsList.MissionTest.MissionDescription_RU.text;
 				}
-				if (_localizationManager.CurrentLanguage == LanguagesEnum.English)
+				if (_localizationManager.CurrentLanguage == Languages.English)
 				{
 					_textComponentMissionDescription.text = _bootstrap.GameData.GameMissionsList.MissionTest.MissionDescription_EN.text;
 				}
@@ -218,11 +218,11 @@ public class MenuJournalSectionMissionInfoController : MonoBehaviour
 			{
 				_textComponentMissionStep.text = _localizationManager.GetLocalizedString("UI_Menu_PauseMenu_MissionGoal_Current") + " " + _textGoal;
 
-				if (_localizationManager.CurrentLanguage == LanguagesEnum.Russian)
+				if (_localizationManager.CurrentLanguage == Languages.Russian)
 				{
 					_textComponentMissionDescription.text = _currentMission.MissionDescription_RU.text;
 				}
-				if (_localizationManager.CurrentLanguage == LanguagesEnum.English)
+				if (_localizationManager.CurrentLanguage == Languages.English)
 				{
 					_textComponentMissionDescription.text = _currentMission.MissionDescription_EN.text;
 				}
@@ -235,11 +235,11 @@ public class MenuJournalSectionMissionInfoController : MonoBehaviour
 
 				_textComponentMissionName.text = _localizationManager.GetLocalizedString("Mission_Test");
 
-				if (_localizationManager.CurrentLanguage == LanguagesEnum.Russian)
+				if (_localizationManager.CurrentLanguage == Languages.Russian)
 				{
 					_textComponentMissionDescription.text = _bootstrap.GameData.GameMissionsList.MissionTest.MissionDescription_RU.text;
 				}
-				if (_localizationManager.CurrentLanguage == LanguagesEnum.English)
+				if (_localizationManager.CurrentLanguage == Languages.English)
 				{
 					_textComponentMissionDescription.text = _bootstrap.GameData.GameMissionsList.MissionTest.MissionDescription_EN.text;
 				}

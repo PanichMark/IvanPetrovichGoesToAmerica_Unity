@@ -153,7 +153,7 @@ public abstract class InteractionObjectLootAbstract : GameplayObjectJsonSaveLoad
 		_localizationManager.OnLanguageChanged -= ChangeLanguage;
 	}
 
-	public override IEnumerator SaveJsonData(JsonGameData data)
+	public override IEnumerator SaveJsonData(JsonSavefileData data)
 	{
 		if (!_isItVendingMachineGood)
 		{
@@ -191,7 +191,7 @@ public abstract class InteractionObjectLootAbstract : GameplayObjectJsonSaveLoad
 		yield return null;
 	}
 
-	public override IEnumerator LoadJsonData(JsonGameData data)
+	public override IEnumerator LoadJsonData(JsonSavefileData data)
 	{
 		if (!_isItVendingMachineGood)
 		{

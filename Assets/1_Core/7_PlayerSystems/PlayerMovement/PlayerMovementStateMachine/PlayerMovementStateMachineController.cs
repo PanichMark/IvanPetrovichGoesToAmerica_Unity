@@ -120,13 +120,13 @@ public class PlayerMovementStateMachineController : MonoBehaviour, IJsonSaveLoad
 		}
 	}
 
-	public IEnumerator SaveJsonData(JsonGameData data)
+	public IEnumerator SaveJsonData(JsonSavefileData data)
 	{
 		data.PlayerMovement.PlayerMovementStateType = CurrentPlayerMovementStateType.ToString();
 		yield return null;
 	}
 
-	public IEnumerator LoadJsonData(JsonGameData data)
+	public IEnumerator LoadJsonData(JsonSavefileData data)
 	{
 		CurrentPlayerMovementStateType = (PlayerMovementStateTypes)Enum.Parse(typeof(PlayerMovementStateTypes), data.PlayerMovement.PlayerMovementStateType);
 

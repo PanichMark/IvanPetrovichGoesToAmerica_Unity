@@ -86,7 +86,7 @@ public class JsonFileDataHandler
 		_dataFileName = dataFileName;
 	}
 
-	public JsonGameData Load()
+	public JsonSavefileData Load()
 	{
 		string fullPath = Path.Combine(_dataDirPath, _dataFileName);
 		if (!File.Exists(fullPath)) return null;
@@ -94,7 +94,7 @@ public class JsonFileDataHandler
 		try
 		{
 			string dataToLoad = File.ReadAllText(fullPath);
-			return JsonConvert.DeserializeObject<JsonGameData>(dataToLoad, _settings);
+			return JsonConvert.DeserializeObject<JsonSavefileData>(dataToLoad, _settings);
 		}
 		catch (Exception e)
 		{
@@ -103,7 +103,7 @@ public class JsonFileDataHandler
 		}
 	}
 
-	public void Save(JsonGameData data)
+	public void Save(JsonSavefileData data)
 	{
 		string fullPath = Path.Combine(_dataDirPath, _dataFileName);
 		try
@@ -120,7 +120,7 @@ public class JsonFileDataHandler
 		}
 	}
 
-	public JsonGameData LoadFromFile(string fileName)
+	public JsonSavefileData LoadFromFile(string fileName)
 	{
 		string fullPath = Path.Combine(_dataDirPath, fileName);
 		if (!File.Exists(fullPath)) return null;
@@ -128,7 +128,7 @@ public class JsonFileDataHandler
 		try
 		{
 			string dataToLoad = File.ReadAllText(fullPath);
-			return JsonConvert.DeserializeObject<JsonGameData>(dataToLoad, _settings);
+			return JsonConvert.DeserializeObject<JsonSavefileData>(dataToLoad, _settings);
 		}
 		catch (Exception e)
 		{

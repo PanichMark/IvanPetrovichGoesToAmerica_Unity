@@ -1,4 +1,4 @@
-﻿public enum PlayerPrefsSettingsSectionGeneralEnum
+﻿public enum PlayerPrefsSettingsSectionGeneral
 {
 	ScreenResolution,
 	WindowType,

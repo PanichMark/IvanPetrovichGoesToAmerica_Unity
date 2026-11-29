@@ -35,7 +35,7 @@ public class InteractionObjectVendingMachineAmmo : InteractionObjectVendingMachi
 		UpdateGoods();
 	}
 
-	public override IEnumerator LoadJsonData(JsonGameData data)
+	public override IEnumerator LoadJsonData(JsonSavefileData data)
 	{
 		if (!System.Enum.TryParse(SceneManager.GetSceneAt(1).name, out GameScenesGameplayEnum currentScene)) yield break;
 

@@ -305,7 +305,7 @@ public class InteractionObjectElevatorController : GameplayObjectJsonSaveLoad
 		door.transform.localPosition = new Vector3(targetX, door.transform.localPosition.y, door.transform.localPosition.z);
 	}
 
-	public override IEnumerator SaveJsonData(JsonGameData data)
+	public override IEnumerator SaveJsonData(JsonSavefileData data)
 	{
 		if (!System.Enum.TryParse(SceneManager.GetSceneAt(1).name, out GameScenesGameplayEnum currentScene)) yield break;
 
@@ -342,7 +342,7 @@ public class InteractionObjectElevatorController : GameplayObjectJsonSaveLoad
 		yield return null;
 	}
 
-	public override IEnumerator LoadJsonData(JsonGameData data)
+	public override IEnumerator LoadJsonData(JsonSavefileData data)
 	{
 		if (!System.Enum.TryParse(SceneManager.GetSceneAt(1).name, out GameScenesGameplayEnum currentScene)) yield break;
 

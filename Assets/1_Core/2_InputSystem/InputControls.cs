@@ -1,4 +1,4 @@
-﻿public enum InputControlsEnum
+﻿public enum InputControls
 {
 	MoveForward,
 	MoveBackward,

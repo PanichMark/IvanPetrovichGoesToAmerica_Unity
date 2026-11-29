@@ -613,7 +613,7 @@ public class PlayerWeaponController : MonoBehaviour, IJsonSaveLoad
 		return new List<GameObject>(UnlockedWeapons.Values);
 	}
 
-	public IEnumerator SaveJsonData(JsonGameData data)
+	public IEnumerator SaveJsonData(JsonSavefileData data)
 	{
 		data.PlayerWeapons.UnlockedPlayerWeapons = new List<string>(UnlockedWeapons.Keys);
 
@@ -646,7 +646,7 @@ public class PlayerWeaponController : MonoBehaviour, IJsonSaveLoad
 		yield return null;
 	}
 
-	public IEnumerator LoadJsonData(JsonGameData data)
+	public IEnumerator LoadJsonData(JsonSavefileData data)
 	{
 		//Debug.Log("LOAD WEAPONS");
 

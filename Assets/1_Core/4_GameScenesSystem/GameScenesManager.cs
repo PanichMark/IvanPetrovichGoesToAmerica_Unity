@@ -135,11 +135,11 @@ public class GameScenesManager : MonoBehaviour, IJsonSaveLoad
 
 		TextAsset descriptionTextAsset = null;
 
-		if (_localizationManager.CurrentLanguage == LanguagesEnum.Russian)
+		if (_localizationManager.CurrentLanguage == Languages.Russian)
 		{
 			descriptionTextAsset = _gameScenesList.GameScenes[currentSceneData].SceneDescription_RU;
 		}
-		if (_localizationManager.CurrentLanguage == LanguagesEnum.English)
+		if (_localizationManager.CurrentLanguage == Languages.English)
 		{
 			descriptionTextAsset = _gameScenesList.GameScenes[currentSceneData].SceneDescription_EN;
 		}
@@ -362,13 +362,13 @@ public class GameScenesManager : MonoBehaviour, IJsonSaveLoad
 		yield return null;
 	}
 
-	public IEnumerator SaveJsonData(JsonGameData data)
+	public IEnumerator SaveJsonData(JsonSavefileData data)
 	{
 		data.Scene = (GameScenesGameplayEnum)System.Enum.Parse(typeof(GameScenesGameplayEnum), SceneManager.GetSceneAt(1).name);
 		yield return null;
 	}
 
-	public IEnumerator LoadJsonData(JsonGameData data)
+	public IEnumerator LoadJsonData(JsonSavefileData data)
 	{
 		yield return null;
 	}

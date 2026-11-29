@@ -101,13 +101,13 @@ public class PlayerCameraStateMachineController : MonoBehaviour, IJsonSaveLoad
 	
 	}
 
-	public IEnumerator SaveJsonData(JsonGameData data)
+	public IEnumerator SaveJsonData(JsonSavefileData data)
 	{
 		data.PlayerCamera.PlayerCameraStateType = CurrentPlayerCameraStateType.ToString();
 		yield return null;
 	}
 
-	public IEnumerator LoadJsonData(JsonGameData data)
+	public IEnumerator LoadJsonData(JsonSavefileData data)
 	{
 		CurrentPlayerCameraStateType = (PlayerCameraStateTypes)Enum.Parse(typeof(PlayerCameraStateTypes), data.PlayerCamera.PlayerCameraStateType);
 

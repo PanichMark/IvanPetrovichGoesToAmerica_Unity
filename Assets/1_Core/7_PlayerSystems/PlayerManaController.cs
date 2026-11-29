@@ -167,14 +167,14 @@ public class PlayerManaController : MonoBehaviour, IJsonSaveLoad
 		_autoRefillRoutine = null;
 	}
 
-	public IEnumerator SaveJsonData(JsonGameData data)
+	public IEnumerator SaveJsonData(JsonSavefileData data)
 	{
 		data.PlayerResources.PlayerMana = CurrentPlayerMana;
 		data.PlayerResources.PlayerManaReplenishItemsNumber = CurrentManaReplenishItemsNumber;
 		yield return null;
 	}
 
-	public IEnumerator LoadJsonData(JsonGameData data)
+	public IEnumerator LoadJsonData(JsonSavefileData data)
 	{
 		CurrentPlayerMana = data.PlayerResources.PlayerMana;
 		CurrentManaReplenishItemsNumber = data.PlayerResources.PlayerManaReplenishItemsNumber;

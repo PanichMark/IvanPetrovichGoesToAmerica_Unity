@@ -28,14 +28,14 @@ public class NPCweaponAnimationController : MonoBehaviour
 		_NPCweaponController = NPCweaponController;
 		_NPCweaponAnimator = NPCweaponAnimator;
 
-		LayerAimUpDown = _NPCweaponAnimator.GetLayerIndex(AnimatorControllerHumanoidLayersEnum.LayerLookUpDown.ToString());
-		LayerWeaponRightEquip = _NPCweaponAnimator.GetLayerIndex(AnimatorControllerHumanoidLayersEnum.LayerWeaponRightEquip.ToString());
-		LayerWeaponRightPalm = _NPCweaponAnimator.GetLayerIndex(AnimatorControllerHumanoidLayersEnum.LayerWeaponRightPalm.ToString());
-		LayerWeaponRightArm = _NPCweaponAnimator.GetLayerIndex(AnimatorControllerHumanoidLayersEnum.LayerWeaponRightFullArm.ToString());
-		LayerWeaponLeftEquip = _NPCweaponAnimator.GetLayerIndex(AnimatorControllerHumanoidLayersEnum.LayerWeaponLeftEquip.ToString());
-		LayerWeaponLeftPalm = _NPCweaponAnimator.GetLayerIndex(AnimatorControllerHumanoidLayersEnum.LayerWeaponLeftPalm.ToString());
-		LayerWeaponLeftArm = _NPCweaponAnimator.GetLayerIndex(AnimatorControllerHumanoidLayersEnum.LayerWeaponLeftFullArm.ToString());
-		LayerWeaponReload = _NPCweaponAnimator.GetLayerIndex(AnimatorControllerHumanoidLayersEnum.LayerWeaponBothArms.ToString());
+		LayerAimUpDown = _NPCweaponAnimator.GetLayerIndex(AnimatorControllerHumanoidLayers.LayerLookUpDown.ToString());
+		LayerWeaponRightEquip = _NPCweaponAnimator.GetLayerIndex(AnimatorControllerHumanoidLayers.LayerWeaponRightEquip.ToString());
+		LayerWeaponRightPalm = _NPCweaponAnimator.GetLayerIndex(AnimatorControllerHumanoidLayers.LayerWeaponRightPalm.ToString());
+		LayerWeaponRightArm = _NPCweaponAnimator.GetLayerIndex(AnimatorControllerHumanoidLayers.LayerWeaponRightFullArm.ToString());
+		LayerWeaponLeftEquip = _NPCweaponAnimator.GetLayerIndex(AnimatorControllerHumanoidLayers.LayerWeaponLeftEquip.ToString());
+		LayerWeaponLeftPalm = _NPCweaponAnimator.GetLayerIndex(AnimatorControllerHumanoidLayers.LayerWeaponLeftPalm.ToString());
+		LayerWeaponLeftArm = _NPCweaponAnimator.GetLayerIndex(AnimatorControllerHumanoidLayers.LayerWeaponLeftFullArm.ToString());
+		LayerWeaponReload = _NPCweaponAnimator.GetLayerIndex(AnimatorControllerHumanoidLayers.LayerWeaponBothArms.ToString());
 
 		_aimUpDownParameter = _NPCweaponAnimator.GetFloat("UpDown");
 

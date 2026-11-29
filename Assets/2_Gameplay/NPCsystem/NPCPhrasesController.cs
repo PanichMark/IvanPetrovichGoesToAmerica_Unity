@@ -14,15 +14,15 @@ public class NPCphrasesController : MonoBehaviour
 	private NPCabstract _NPCabstract;
 	private bool _isPhrasePlaying = false;
 	private LocalizationManager _localizationManager;
-	private Dictionary<LanguagesEnum, List<string>> _localizedNPSphrases = new Dictionary<LanguagesEnum, List<string>>
+	private Dictionary<Languages, List<string>> _localizedNPSphrases = new Dictionary<Languages, List<string>>
 	{
-		{LanguagesEnum.Russian, new List<string>() },
-		{LanguagesEnum.English, new List<string>() }
+		{Languages.Russian, new List<string>() },
+		{Languages.English, new List<string>() }
 	};
-	private Dictionary<LanguagesEnum, List<AudioClip>> _localizedVoiceLines = new Dictionary<LanguagesEnum, List<AudioClip>>
+	private Dictionary<Languages, List<AudioClip>> _localizedVoiceLines = new Dictionary<Languages, List<AudioClip>>
 	{
-		{LanguagesEnum.Russian, new List<AudioClip>() },
-		{LanguagesEnum.English, new List<AudioClip>() }
+		{Languages.Russian, new List<AudioClip>() },
+		{Languages.English, new List<AudioClip>() }
 	};
 
 	private GameObject _NPCphrasesText;
@@ -130,7 +130,7 @@ public class NPCphrasesController : MonoBehaviour
 				{
 					if (clip != null)
 					{
-						_localizedVoiceLines[LanguagesEnum.Russian].Add(clip);
+						_localizedVoiceLines[Languages.Russian].Add(clip);
 					}
 				}
 			}
@@ -145,7 +145,7 @@ public class NPCphrasesController : MonoBehaviour
 				{
 					if (clip != null)
 					{
-						_localizedVoiceLines[LanguagesEnum.English].Add(clip);
+						_localizedVoiceLines[Languages.English].Add(clip);
 					}
 				}
 			}
@@ -171,7 +171,7 @@ public class NPCphrasesController : MonoBehaviour
 				{
 					if (!string.IsNullOrWhiteSpace(line))
 					{
-						_localizedNPSphrases[LanguagesEnum.Russian].Add(line.Trim());
+						_localizedNPSphrases[Languages.Russian].Add(line.Trim());
 					}
 				}
 			}
@@ -190,7 +190,7 @@ public class NPCphrasesController : MonoBehaviour
 				{
 					if (!string.IsNullOrWhiteSpace(line))
 					{
-						_localizedNPSphrases[LanguagesEnum.English].Add(line.Trim());
+						_localizedNPSphrases[Languages.English].Add(line.Trim());
 					}
 				}
 			}

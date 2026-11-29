@@ -10,12 +10,12 @@ public abstract class GameplayObjectJsonSaveLoad : MonoBehaviour, IJsonSaveLoad
 		GameplayObjectIndex = index;
 	}
 
-	public virtual IEnumerator LoadJsonData(JsonGameData data)
+	public virtual IEnumerator LoadJsonData(JsonSavefileData data)
 	{
 		yield return null;
 	}
 
-	public virtual IEnumerator SaveJsonData(JsonGameData data)
+	public virtual IEnumerator SaveJsonData(JsonSavefileData data)
 	{
 		yield return null;
 	}

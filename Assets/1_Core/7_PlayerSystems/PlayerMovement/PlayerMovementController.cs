@@ -462,7 +462,7 @@ public class PlayerMovementController : MonoBehaviour, IJsonSaveLoad
 		transform.localRotation = endRotation;
 	}
 
-	public IEnumerator SaveJsonData(JsonGameData data)
+	public IEnumerator SaveJsonData(JsonSavefileData data)
 	{
 		data.PlayerMovement.PlayerPosition = new Vector3(
 			Mathf.Round(PlayerTransform.position.x * 100f) / 100f,
@@ -478,7 +478,7 @@ public class PlayerMovementController : MonoBehaviour, IJsonSaveLoad
 		yield return null;
 	}
 
-	public IEnumerator LoadJsonData(JsonGameData data)
+	public IEnumerator LoadJsonData(JsonSavefileData data)
 	{
 		PlayerTransform.position = data.PlayerMovement.PlayerPosition;
 		PlayerTransform.rotation = data.PlayerMovement.PlayerRotation;

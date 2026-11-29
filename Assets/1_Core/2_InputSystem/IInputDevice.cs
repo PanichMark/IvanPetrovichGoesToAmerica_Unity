@@ -31,10 +31,10 @@ public interface IInputDevice
 	bool GetKeyLeftHandWeaponAttack();
 	bool GetKeyRightHandWeaponAttackReleased();
 	bool GetKeyLeftHandWeaponAttackReleased();
-	string GetNameOfKey(InputControlsEnum actionName);
+	string GetNameOfKey(InputControls actionName);
 
-	IEnumerable<(InputControlsEnum action, KeyCode key)> GetCurrentKeyBindings();
-	IReadOnlyDictionary<InputControlsEnum, KeyCode> CurrentKeyboardKeyBindings { get; }
-	IReadOnlyDictionary<InputControlsEnum, KeyCode> GetDefaultKeyBindings();
-	void RebindKey(InputControlsEnum actionName, KeyCode newKey);
+	IEnumerable<(InputControls action, KeyCode key)> GetCurrentKeyBindings();
+	IReadOnlyDictionary<InputControls, KeyCode> CurrentKeyboardKeyBindings { get; }
+	IReadOnlyDictionary<InputControls, KeyCode> GetDefaultKeyBindings();
+	void RebindKey(InputControls actionName, KeyCode newKey);
 }
