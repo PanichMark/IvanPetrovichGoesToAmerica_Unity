@@ -238,11 +238,11 @@ public class CutsceneController : MonoBehaviour
 		//Debug.Log(IsCutscenePlaying);
 		
 
-		ProcessCutsceneSkipping();
+		
 	
 		if (IsCutscenePlaying)
 		{
-			
+			ProcessCutsceneSkipping();
 
 			if (_isSkipRequested)
 			{
