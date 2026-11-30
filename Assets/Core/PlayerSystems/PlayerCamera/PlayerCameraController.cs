@@ -28,7 +28,7 @@ public class PlayerCameraController : MonoBehaviour, IJsonSaveLoad
 	private Quaternion _postDialogueCameraRotation;
 	private int _layersForCameraColliderToIgnore;
 	public bool IsAbleToZoomCameraOut { get; private set; } = true;
-
+	private GameScenesManager _gameScenesManager;
 	public float PlayerCameraDistanceX { get; private set; }
 	public float PlayerCameraDistanceY { get; private set; }
 	public float PlayerCameraDistanceZ { get; private set; }
@@ -47,6 +47,7 @@ public class PlayerCameraController : MonoBehaviour, IJsonSaveLoad
 		Bootstrap bootstrap,
 		GameController gameController,
 		IInputDevice inputDevice,
+		GameScenesManager gameScenesManager,
 		MenuManager menuManager,
 		MenuPauseSubmenuSettingsSectionGeneralController pauseSubMenuSettingsSectionGeneralController,
 		MenuPauseSubmenuSettingsSectionControlsController pauseSubMenuSettingsSectionControlsController,
@@ -55,6 +56,7 @@ public class PlayerCameraController : MonoBehaviour, IJsonSaveLoad
 		GameObject playerModel,
 		GameObject playerCamera)
 	{
+		_gameScenesManager = gameScenesManager;
 		_bootstrap = bootstrap;
 		_gameController = gameController;
 		_inputDevice = inputDevice;
@@ -192,6 +194,7 @@ public class PlayerCameraController : MonoBehaviour, IJsonSaveLoad
 
 	private void FixedUpdate()
 	{
+
 		if (_mouseRotation.y >= 360)
 		{
 			_mouseRotation.y = 0;
@@ -200,6 +203,7 @@ public class PlayerCameraController : MonoBehaviour, IJsonSaveLoad
 		{
 			_mouseRotation.y = 0;
 		}
+		
 		//Debug.Log(_mouseRotation.x);
 	}
 
@@ -254,7 +258,7 @@ public class PlayerCameraController : MonoBehaviour, IJsonSaveLoad
 
 	public void RotateCamera()
 	{
-		if (!_menuManager.IsAnyMenuOpened)
+		if (!_menuManager.IsAnyMenuOpened && _gameScenesManager.IsLoadingAnyScene == false)
 		{
 			_mouseRotation.y += _inputDevice.CameraAxisY() * _mouseSensitivityMultiplierY;
 

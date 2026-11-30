@@ -36,6 +36,7 @@ public class GameScenesManager : MonoBehaviour, IJsonSaveLoad
 	public event LoadSceneHandler OnBeginLoadingGameplayScene;
 
 	public event LoadSceneHandler OnEndLoadingGameplayScene;
+	public bool IsLoadingAnyScene { get; private set; }
 
 	public event LoadSceneHandler OnGameplaySceneReady;
 	
@@ -83,7 +84,7 @@ public class GameScenesManager : MonoBehaviour, IJsonSaveLoad
 
 	public IEnumerator LoadGameplayScene(GameScenesGameplayEnum scene)
 	{
-		
+		IsLoadingAnyScene = true;
 		_imageComponentLoadingScreen.color = Color.white;
 		_loadingScreenInfo.SetActive(true);
 		Debug.Log($"Loading scene {scene} Started Initial");
@@ -237,11 +238,13 @@ public class GameScenesManager : MonoBehaviour, IJsonSaveLoad
 		WasInitialSceneLoaded = true;
 		Debug.Log($"Loading scene {sceneName} Ended Initial");
 		OnGameplaySceneReady?.Invoke();
+		IsLoadingAnyScene = false;
 		yield return null;
 	}
 
 	public IEnumerator LoadMainMenuScene()
 	{
+		IsLoadingAnyScene = true;
 		_imageComponentLoadingScreen.color = Color.black;
 		_loadingScreenInfo.SetActive(false);
 		_gameController.MainMenuOrEndGameTitlesSceneLoadBegan();
@@ -300,11 +303,13 @@ public class GameScenesManager : MonoBehaviour, IJsonSaveLoad
 		_canvasLoadingScreen.SetActive(false);
 
 		WasInitialSceneLoaded = true;
+		IsLoadingAnyScene = false;
 		yield return null;
 	}
 
 	public IEnumerator LoadEndGameTitlesScene()
 	{
+		IsLoadingAnyScene = true;
 		_imageComponentLoadingScreen.color = Color.black;
 		_loadingScreenInfo.SetActive(false);
 		_gameController.MainMenuOrEndGameTitlesSceneLoadBegan();
@@ -360,6 +365,7 @@ public class GameScenesManager : MonoBehaviour, IJsonSaveLoad
 		_canvasLoadingScreen.SetActive(false);
 
 		WasInitialSceneLoaded = true;
+		IsLoadingAnyScene = false;
 		yield return null;
 	}
 

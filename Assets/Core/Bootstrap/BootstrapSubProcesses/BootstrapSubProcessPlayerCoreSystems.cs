@@ -140,6 +140,7 @@ public class BootstrapSubProcessPlayerSystems
 			_bootstrap,
 			_gameController,
 			_inputDevice,
+			_gameSceneManager,
 			_bootstrapSubProcessMenuSystem.MenuManager,
 			_bootstrapSubProcessMenuSystem.PauseSubMenuSettingsSectionGeneralController,
 			_bootstrapSubProcessMenuSystem.PauseSubMenuSettingsSectionControlsController,
