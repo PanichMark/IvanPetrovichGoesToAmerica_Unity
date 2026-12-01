@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 7968887224968274582}
   - component: {fileID: 3384868384285505917}
   m_Layer: 0
-  m_Name: Bootstrap
+  m_Name: BootStrap
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -57,7 +57,7 @@ MonoBehaviour:
   _playerMana: 100
   _playerManaReplenishItems: 9
   _playerMoney: 999999
-  _playerWeapons: {fileID: 11400000, guid: aa28a77eb73cd4b4ab26448ef7973740, type: 2}
+  _playerWeapons: {fileID: 11400000, guid: c9e310553e195574d976e4b9d55a52f6, type: 2}
   _playerAmmo: {fileID: 11400000, guid: ba889de390a4d7648af20ff7494b8832, type: 2}
   _applyConfigsMission: 1
   _mission: {fileID: 11400000, guid: 3e12f522c0bdf7d4ba4b70092e6c1080, type: 2}

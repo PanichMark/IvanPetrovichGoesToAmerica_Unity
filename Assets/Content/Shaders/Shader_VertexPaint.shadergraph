@@ -10,9 +10,6 @@
             "m_Id": "4d36c37b44df48a284d4a3f065d74a56"
         },
         {
-            "m_Id": "3d2a83b013bf487eb1f0647e9a9b51f2"
-        },
-        {
             "m_Id": "37c04dec06ff46d1af50e9515958789a"
         },
         {
@@ -86,9 +83,6 @@
         },
         {
             "m_Id": "98dfcf364b844744af2ece66fcf8a4a3"
-        },
-        {
-            "m_Id": "7bc094c174d84436b5ad08b54aae13ec"
         },
         {
             "m_Id": "8357da94003f48bbb929a038f1e5a441"
@@ -245,20 +239,6 @@
                     "m_Id": "3202ea3bf2c0408abca8f066528d9bb2"
                 },
                 "m_SlotId": 1
-            }
-        },
-        {
-            "m_OutputSlot": {
-                "m_Node": {
-                    "m_Id": "7bc094c174d84436b5ad08b54aae13ec"
-                },
-                "m_SlotId": 0
-            },
-            "m_InputSlot": {
-                "m_Node": {
-                    "m_Id": "a35d648e06334480ac82dcd3c150ce38"
-                },
-                "m_SlotId": 0
             }
         },
         {
@@ -834,13 +814,10 @@
             "m_Id": "4f614be12ea54097af0db69fe1bfc8f5"
         },
         {
-            "m_Id": "4d36c37b44df48a284d4a3f065d74a56"
-        },
-        {
-            "m_Id": "3d2a83b013bf487eb1f0647e9a9b51f2"
-        },
-        {
             "m_Id": "37c04dec06ff46d1af50e9515958789a"
+        },
+        {
+            "m_Id": "4d36c37b44df48a284d4a3f065d74a56"
         },
         {
             "m_Id": "360281842f1049cd90044679656faaf2"
@@ -1246,34 +1223,6 @@
 }
 
 {
-    "m_SGVersion": 1,
-    "m_Type": "UnityEditor.ShaderGraph.Internal.Vector1ShaderProperty",
-    "m_ObjectId": "3d2a83b013bf487eb1f0647e9a9b51f2",
-    "m_Guid": {
-        "m_GuidSerialized": "92b36b22-a626-4261-a4a2-860e894989b2"
-    },
-    "m_Name": "Smoothness",
-    "m_DefaultRefNameVersion": 1,
-    "m_RefNameGeneratedByDisplayName": "Smoothness",
-    "m_DefaultReferenceName": "_Smoothness",
-    "m_OverrideReferenceName": "",
-    "m_GeneratePropertyBlock": true,
-    "m_UseCustomSlotLabel": false,
-    "m_CustomSlotLabel": "",
-    "m_DismissedVersion": 0,
-    "m_Precision": 0,
-    "overrideHLSLDeclaration": false,
-    "hlslDeclarationOverride": 0,
-    "m_Hidden": false,
-    "m_Value": 0.0,
-    "m_FloatType": 0,
-    "m_RangeValues": {
-        "x": 0.0,
-        "y": 1.0
-    }
-}
-
-{
     "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.Vector1MaterialSlot",
     "m_ObjectId": "3d400d8d3080445bb90f291480060adf",
@@ -1471,21 +1420,6 @@
     "m_Hidden": false,
     "m_ShaderOutputName": "G",
     "m_StageCapability": 2,
-    "m_Value": 0.0,
-    "m_DefaultValue": 0.0,
-    "m_Labels": []
-}
-
-{
-    "m_SGVersion": 0,
-    "m_Type": "UnityEditor.ShaderGraph.Vector1MaterialSlot",
-    "m_ObjectId": "4cee165ef5df4a309461a33706331307",
-    "m_Id": 0,
-    "m_DisplayName": "Smoothness",
-    "m_SlotType": 1,
-    "m_Hidden": false,
-    "m_ShaderOutputName": "Out",
-    "m_StageCapability": 3,
     "m_Value": 0.0,
     "m_DefaultValue": 0.0,
     "m_Labels": []
@@ -2050,42 +1984,6 @@
 
 {
     "m_SGVersion": 0,
-    "m_Type": "UnityEditor.ShaderGraph.PropertyNode",
-    "m_ObjectId": "7bc094c174d84436b5ad08b54aae13ec",
-    "m_Group": {
-        "m_Id": ""
-    },
-    "m_Name": "Property",
-    "m_DrawState": {
-        "m_Expanded": true,
-        "m_Position": {
-            "serializedVersion": "2",
-            "x": 242.39999389648438,
-            "y": 491.1999816894531,
-            "width": 139.99993896484376,
-            "height": 33.600006103515628
-        }
-    },
-    "m_Slots": [
-        {
-            "m_Id": "4cee165ef5df4a309461a33706331307"
-        }
-    ],
-    "synonyms": [],
-    "m_Precision": 0,
-    "m_PreviewExpanded": true,
-    "m_DismissedVersion": 0,
-    "m_PreviewMode": 0,
-    "m_CustomColors": {
-        "m_SerializableColors": []
-    },
-    "m_Property": {
-        "m_Id": "3d2a83b013bf487eb1f0647e9a9b51f2"
-    }
-}
-
-{
-    "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.ColorRGBMaterialSlot",
     "m_ObjectId": "7da65d36cece48bf82060121910c2014",
     "m_Id": 0,
@@ -2495,7 +2393,7 @@
     "m_Hidden": false,
     "m_ShaderOutputName": "Smoothness",
     "m_StageCapability": 2,
-    "m_Value": 0.5,
+    "m_Value": 0.0,
     "m_DefaultValue": 0.5,
     "m_Labels": []
 }
