@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 99b892ccdf820a14290b1a9baf00dd4c, type: 3}
+  m_Name: NPCphrasesData_Peasant_Male_NonPeaceful
+  m_EditorClassIdentifier: 
+  PhrasesDefault: {fileID: 11400000, guid: 53e199568aa432b4aa60cee5e14715e6, type: 2}
+  PhrasesInterested: {fileID: 11400000, guid: b89f19aac6521ba408fb4dd39d514cda, type: 2}
+  PhrasesAlarmed: {fileID: 11400000, guid: 0e462385247165b4b9004105eee39b50, type: 2}
+  PhrasesChasing: {fileID: 11400000, guid: 3eeeb3a18046d9e4a8a7f712ff23a68a, type: 2}
+  PhrasesAttacking: {fileID: 11400000, guid: 363d3414870ef024fad9c5625f9199f7, type: 2}
+  PhrasesSeaching: {fileID: 11400000, guid: 4ebd5127b6c6b884caa9815fda1b3523, type: 2}

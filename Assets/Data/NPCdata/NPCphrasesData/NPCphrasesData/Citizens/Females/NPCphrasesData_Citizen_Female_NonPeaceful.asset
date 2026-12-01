@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 99b892ccdf820a14290b1a9baf00dd4c, type: 3}
+  m_Name: NPCphrasesData_Citizen_Female_NonPeaceful
+  m_EditorClassIdentifier: 
+  PhrasesDefault: {fileID: 11400000, guid: 20ac2cf701a8eca48aaba74c9d24f652, type: 2}
+  PhrasesInterested: {fileID: 11400000, guid: 62db0e3f6d661834aa7e46d491069830, type: 2}
+  PhrasesAlarmed: {fileID: 11400000, guid: 11e177a4afc52f342b13eba175c72266, type: 2}
+  PhrasesChasing: {fileID: 11400000, guid: be641fe410457fe4eb49b8830fb12c52, type: 2}
+  PhrasesAttacking: {fileID: 11400000, guid: 242cd679eb4791c4bbaa5564e7a1128c, type: 2}
+  PhrasesSeaching: {fileID: 11400000, guid: 68902972c1b646641aa36d9c56c9a8e6, type: 2}

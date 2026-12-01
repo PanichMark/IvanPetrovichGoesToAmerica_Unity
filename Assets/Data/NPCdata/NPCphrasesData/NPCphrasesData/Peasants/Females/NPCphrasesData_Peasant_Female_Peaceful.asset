@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d7ecfda9b0a774419b7e5cba008372b, type: 3}
+  m_Name: NPCphrasesData_Peasant_Female_Peaceful
+  m_EditorClassIdentifier: 
+  PhrasesDefault: {fileID: 11400000, guid: f8a4c05be6ab6164bb3ba4fe6cfdb438, type: 2}
+  PhrasesInterested: {fileID: 11400000, guid: 5178fd1a2c0af6640a076e30bff14453, type: 2}
+  PhrasesAlarmed: {fileID: 11400000, guid: f1b181b3b65409243b116f8175e91b57, type: 2}
+  PhrasesAfraid: {fileID: 11400000, guid: f540bdb84603d814fa3bed873f73dcad, type: 2}
