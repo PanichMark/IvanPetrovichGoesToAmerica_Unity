@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 99b892ccdf820a14290b1a9baf00dd4c, type: 3}
+  m_Name: NPCphrasesData_Bandit_Male_Common_Ranged
+  m_EditorClassIdentifier: 
+  PhrasesDefault: {fileID: 11400000, guid: ee077f51b96361945b9f1d0276230a1f, type: 2}
+  PhrasesInterested: {fileID: 11400000, guid: dc24f97a7c83be74c845624a5fabbc6c, type: 2}
+  PhrasesAlarmed: {fileID: 11400000, guid: 67166f4f59dbae6488f1cd04d1d68c60, type: 2}
+  PhrasesChasing: {fileID: 11400000, guid: 58b1b2ef87a16ae43b01ad812f79bd3d, type: 2}
+  PhrasesAttacking: {fileID: 11400000, guid: 841ce0ff5f86ed845b3a992be5ee5310, type: 2}
+  PhrasesSeaching: {fileID: 11400000, guid: 0b039e3d00ea94d4cae35385bf4ce6ac, type: 2}

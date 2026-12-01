@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 99b892ccdf820a14290b1a9baf00dd4c, type: 3}
+  m_Name: NPCphrasesData_Boss_Sweeper
+  m_EditorClassIdentifier: 
+  PhrasesDefault: {fileID: 11400000, guid: 0eb2bff57791a424890ff675907dedf3, type: 2}
+  PhrasesInterested: {fileID: 11400000, guid: d5b7bb0b56e441e49a2d7782b6911fbc, type: 2}
+  PhrasesAlarmed: {fileID: 11400000, guid: 9cefef37c5f4663438de27559627a5d5, type: 2}
+  PhrasesChasing: {fileID: 11400000, guid: 3b1cfa91629066b4a80f7fcbcc2e28e7, type: 2}
+  PhrasesAttacking: {fileID: 11400000, guid: 6a5136566665b60479a24c5f447c2cfd, type: 2}
+  PhrasesSeaching: {fileID: 11400000, guid: 285a29bac6829064ea8a48b77b3d6df0, type: 2}

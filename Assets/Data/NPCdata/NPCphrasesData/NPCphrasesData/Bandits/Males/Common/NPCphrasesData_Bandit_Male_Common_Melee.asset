@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 99b892ccdf820a14290b1a9baf00dd4c, type: 3}
+  m_Name: NPCphrasesData_Bandit_Male_Common_Melee
+  m_EditorClassIdentifier: 
+  PhrasesDefault: {fileID: 11400000, guid: 94c81fdcbd7196149ba63bf387cb7b9d, type: 2}
+  PhrasesInterested: {fileID: 11400000, guid: 22cf2d7b82c4ede4bad42879b43750d4, type: 2}
+  PhrasesAlarmed: {fileID: 11400000, guid: c9df7e767d48e5344a37961bb963d495, type: 2}
+  PhrasesChasing: {fileID: 11400000, guid: 49483d148718bc8418e656ee3acc4152, type: 2}
+  PhrasesAttacking: {fileID: 11400000, guid: b9a31e733380cfa4abf434c6daa39f2c, type: 2}
+  PhrasesSeaching: {fileID: 11400000, guid: d8798b47d00701842b097cb4247e1478, type: 2}
