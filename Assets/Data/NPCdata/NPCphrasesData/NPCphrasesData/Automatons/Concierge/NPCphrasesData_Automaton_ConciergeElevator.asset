@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 193fe5d19ef42484eaf6b8ebf7fb063c, type: 3}
+  m_Name: NPCphrasesData_Automaton_ConciergeElevator
+  m_EditorClassIdentifier: 
+  PhrasesDefault: {fileID: 11400000, guid: 27eb7fe59b91ef24aa12301fdaec1c96, type: 2}
+  PhrasesGreeting: {fileID: 11400000, guid: c975ea7cb2a0a4e4d955134a077b7442, type: 2}
+  PhrasesPurchase: {fileID: 11400000, guid: c484b3249911eb74bad8006f3745cefe, type: 2}
