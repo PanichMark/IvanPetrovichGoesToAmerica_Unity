@@ -22513,7 +22513,7 @@ MonoBehaviour:
   m_OverrideTileSize: 0
   m_TileSize: 256
   m_OverrideVoxelSize: 0
-  m_VoxelSize: 0.16666667
+  m_VoxelSize: 0.06666667
   m_MinRegionArea: 2
   m_NavMeshData: {fileID: 23800000, guid: 9acd3d25083df384a89823519dfc2789, type: 2}
   m_BuildHeightMesh: 0
@@ -36169,7 +36169,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _NPCdialogueData: {fileID: 0}
+  _showMissionGoalHint: 0
   _dialogueBranchStructsList: []
+  _InteractWithAfterDialogue: {fileID: 0}
   _dialogueDefaultAnimationStateName: {fileID: 0}
   _dialogueGesturesDataList: []
   _dialogueFacialExpressionsDataList: []
@@ -38321,6 +38323,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _NPCdialogueData: {fileID: 11400000, guid: d7b3aa2d526bca0489f1c5b9311ec8f2, type: 2}
+  _showMissionGoalHint: 0
   _dialogueBranchStructsList:
   - DialogueBranchLine: 2
     GoToNoOptionLine: 8
@@ -38338,6 +38341,7 @@ MonoBehaviour:
     ActionOnNoAnswer: {fileID: 0}
     NPCStateChangesOnYes: []
     NPCStateChangesOnNo: []
+  _InteractWithAfterDialogue: {fileID: 0}
   _dialogueDefaultAnimationStateName: {fileID: 3091315475550263998, guid: 3df9367abff42f945a89f114be95b4c6, type: 3}
   _dialogueGesturesDataList: []
   _dialogueFacialExpressionsDataList: []
