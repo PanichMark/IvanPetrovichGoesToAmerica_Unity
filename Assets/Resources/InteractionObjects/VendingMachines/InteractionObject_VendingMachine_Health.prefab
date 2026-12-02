@@ -98,7 +98,12 @@ GameObject:
   - component: {fileID: 2459235410953651364}
   - component: {fileID: 6939155651647902779}
   - component: {fileID: 6021600567552322477}
+  - component: {fileID: 8943903974780312734}
+  - component: {fileID: 3441965726702946911}
   - component: {fileID: 9084059696025016185}
+  - component: {fileID: 7881457305477967915}
+  - component: {fileID: 3956184984108139834}
+  - component: {fileID: 1351858216713276817}
   m_Layer: 0
   m_Name: InteractionObject_VendingMachine_Health
   m_TagString: Interactable
@@ -123,6 +128,7 @@ Transform:
   - {fileID: 7947639366996726735}
   - {fileID: 7397036706214415405}
   - {fileID: 4453132327276697116}
+  - {fileID: 4502361029918633500}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!65 &2459235410953651364
@@ -144,8 +150,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.0533432, y: 0.89785117, z: 0.9873878}
-  m_Center: {x: 0, y: 0.44892558, z: -0.0063058883}
+  m_Size: {x: 1.0533432, y: 0.66328114, z: 0.99954104}
+  m_Center: {x: 0, y: 0.33164057, z: -0.00022923946}
 --- !u!65 &6939155651647902779
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -188,6 +194,48 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.0533432, y: 0.44796085, z: 1.0165489}
   m_Center: {x: 0, y: 2.2334094, z: 0.008274689}
+--- !u!65 &8943903974780312734
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3698752554140006100}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.34358352, y: 0.89705646, z: 0.99954104}
+  m_Center: {x: -0.35487977, y: 0.44852823, z: -0.00022923946}
+--- !u!65 &3441965726702946911
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3698752554140006100}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.34358352, y: 0.89705646, z: 0.99954104}
+  m_Center: {x: 0.355, y: 0.44852823, z: -0.00022923946}
 --- !u!114 &9084059696025016185
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -201,9 +249,104 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _vendingMachineName: InteractionObject_VendingMachine_Health
+  _goodsSpawnPoint: {fileID: 4396937904130703185}
   _moneyType: 0
   _goodsForSale: {fileID: 2549510235587133749, guid: e442654cff28db84f80ba7d647b84e3b, type: 3}
   _goodsPrice: 25
+--- !u!65 &7881457305477967915
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3698752554140006100}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.0533432, y: 0.05635017, z: 0.99954104}
+  m_Center: {x: 0, y: 0.87142813, z: -0.00022923946}
+--- !u!65 &3956184984108139834
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3698752554140006100}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.0533432, y: 0.8985986, z: 0.86697936}
+  m_Center: {x: 0, y: 0.4492993, z: -0.066510096}
+--- !u!65 &1351858216713276817
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3698752554140006100}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.41, y: 0.0510931, z: 0.2088356}
+  m_Center: {x: 0, y: 0.6368762, z: 0.5}
+--- !u!1 &4396937904130703185
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4502361029918633500}
+  m_Layer: 0
+  m_Name: GoodsSpawnPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4502361029918633500
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4396937904130703185}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
+  m_LocalPosition: {x: 0.162, y: 0.749, z: 0.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2024045154725158267}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 90}
 --- !u!1 &6625684279113884281
 GameObject:
   m_ObjectHideFlags: 0

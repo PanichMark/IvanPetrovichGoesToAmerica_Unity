@@ -12,9 +12,8 @@ public class InteractionObjectVendingMachine : GameplayObjectJsonSaveLoad, IInte
 	private List<GameObject> _spawnedGoods = new List<GameObject>();
 	[Header("Object Info")]
 	[SerializeField] private string _vendingMachineName;
+	[SerializeField] private GameObject _goodsSpawnPoint;
 	[SerializeField] private PlayerMoneyTypes _moneyType;
-
-
 
 	[Header("Goods Info")]
 	[SerializeField] protected GameObject _goodsForSale;
@@ -126,9 +125,8 @@ public class InteractionObjectVendingMachine : GameplayObjectJsonSaveLoad, IInte
 	{
 		OnInteract?.Invoke();
 
-		Vector3 spawnPosition = transform.localPosition + transform.TransformDirection(new Vector3(0, 0.5f, 1));
-		float yRotation = transform.eulerAngles.y;
-		Quaternion spawnRotation = Quaternion.Euler(0, yRotation, 0);
+		Vector3 spawnPosition = _goodsSpawnPoint.transform.position;
+		Quaternion spawnRotation = _goodsSpawnPoint.transform.rotation;
 
 		GameObject instantiatedObject = Instantiate(_goodsForSale, spawnPosition, spawnRotation);
 
@@ -141,9 +139,21 @@ public class InteractionObjectVendingMachine : GameplayObjectJsonSaveLoad, IInte
 		rb.isKinematic = false;
 		rb.useGravity = true;
 
+		if (_spawnedGoods.Count >= 1)
+		{
+			GameObject firstGood = _spawnedGoods[0];
+			if (firstGood != null)
+			{
+				Rigidbody firstRb = firstGood.GetComponent<Rigidbody>();
+				if (firstRb != null)
+				{
+					Vector3 direction = (firstGood.transform.position - instantiatedObject.transform.position).normalized;
+					firstRb.AddForce(direction * 2f, ForceMode.Impulse);
+				}
+			}
+		}
 
 		_spawnedGoods.Add(instantiatedObject);
-		
 	}
 
 	public void InteractAfterDialogueOrCutscene()
