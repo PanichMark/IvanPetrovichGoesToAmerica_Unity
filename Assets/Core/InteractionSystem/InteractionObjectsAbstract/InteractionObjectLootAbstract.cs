@@ -49,7 +49,7 @@ public abstract class InteractionObjectLootAbstract : GameplayObjectJsonSaveLoad
 	public virtual Sprite LootObjectIcon { get; protected set; }
 
 	public virtual string InteractionHintMessageMain => $"{InteractionHintMessageAction} {InteractionObjectNameUI}?";
-	public virtual string InteractionHintMessageFail => $"{_localizationManager.GetLocalizedString("UI_HUD_Interaction_HintMessage_Fail_Max", gameObject.name)} {InteractionObjectNameUI}!";
+	public virtual string InteractionHintMessageFail => $"{_localizationManager.GetLocalizedString("UI_HUD_Interaction_HintMessage_Fail_CannotPickUpMore", gameObject.name)} {InteractionObjectNameUI}!";
 	public virtual bool IsInteractionHintMessageFailActive => false;
 
 	protected override void InitializeGameplayObjectJsonSaveLoad()
