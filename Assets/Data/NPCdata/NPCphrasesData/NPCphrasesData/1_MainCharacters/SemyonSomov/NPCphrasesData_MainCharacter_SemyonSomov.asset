@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 99b892ccdf820a14290b1a9baf00dd4c, type: 3}
+  m_Name: NPCphrasesData_MainCharacter_SemyonSomov
+  m_EditorClassIdentifier: 
+  PhrasesDefault: {fileID: 11400000, guid: 85f168c724b88fb46b9620ed375e5bf7, type: 2}
+  PhrasesInterested: {fileID: 11400000, guid: a63d38a8270cdc046b0d10afd0cd7cdc, type: 2}
+  PhrasesAlarmed: {fileID: 11400000, guid: 5355098e33a5d344fb3d43410e134111, type: 2}
+  PhrasesChasing: {fileID: 11400000, guid: 2123e42ada78b9a41997952513a879e3, type: 2}
+  PhrasesAttacking: {fileID: 11400000, guid: 7823e4e7e60d49649a991fb49663d90b, type: 2}
+  PhrasesSeaching: {fileID: 11400000, guid: 75a276c47fe2a16429c8b8297217d059, type: 2}

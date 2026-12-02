@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 99b892ccdf820a14290b1a9baf00dd4c, type: 3}
+  m_Name: NPCphrasesData_MainCharacter_GingerDevil
+  m_EditorClassIdentifier: 
+  PhrasesDefault: {fileID: 11400000, guid: 9a07b89bc1dda974397adeb13ed97efc, type: 2}
+  PhrasesInterested: {fileID: 11400000, guid: ee6b9a3f666c73b40bca980fa618d00f, type: 2}
+  PhrasesAlarmed: {fileID: 11400000, guid: d8633d4d4fdf67a48b3ae604c296bb6c, type: 2}
+  PhrasesChasing: {fileID: 11400000, guid: 06a720e17ae22ce47959d6532290663a, type: 2}
+  PhrasesAttacking: {fileID: 11400000, guid: fc30e4e573e12d245a9cc626d9f7c08f, type: 2}
+  PhrasesSeaching: {fileID: 11400000, guid: 1653dffae058bbf47b468fa05ce86ccf, type: 2}
