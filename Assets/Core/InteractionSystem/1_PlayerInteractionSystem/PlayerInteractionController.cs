@@ -242,7 +242,7 @@ public class PlayerInteractionController : MonoBehaviour, IJsonSaveLoad
 		{
 			OnPickUpThrowable?.Invoke(_currentIPickable.PickableType);
 
-			_mainInteractionText.text = $"{_HUDInteractionDropText} {_inputDevice.GetNameOfKey(InputControls.Interact)}\n{_HUDInteractionThrowText} {_inputDevice.GetNameOfKey(InputControls.WeaponAttackRightHand)}";
+			_mainInteractionText.text = $"{_HUDInteractionDropText} [{_inputDevice.GetNameOfKey(InputControls.Interact)}]\n{_HUDInteractionThrowText} {_inputDevice.GetNameOfKey(InputControls.WeaponAttackRightHand)}";
 			//ChangeLayerRecursively(CurrentPickableObject, LayerMask.NameToLayer("FirstPerson"));
 		}
 		else
@@ -252,11 +252,11 @@ public class PlayerInteractionController : MonoBehaviour, IJsonSaveLoad
 			var pickableRangedWeapon = CurrentPickableObject.GetComponent<InteractionObjectPickableWeaponAbstract>();
 			if (pickableRangedWeapon == null)
 			{
-				_mainInteractionText.text = $"{_HUDInteractionDropText} {_inputDevice.GetNameOfKey(InputControls.Interact)}";
+				_mainInteractionText.text = $"{_HUDInteractionDropText} [{_inputDevice.GetNameOfKey(InputControls.Interact)}]";
 			}
 			else
 			{
-				_mainInteractionText.text = $"{_HUDInteractionDropText} {_inputDevice.GetNameOfKey(InputControls.Interact)}\n{_localizationManager.GetLocalizedString(pickableRangedWeapon.WeaponRightMouseButtonAttackMessage)} {_inputDevice.GetNameOfKey(InputControls.WeaponAttackRightHand)}\n{_localizationManager.GetLocalizedString(pickableRangedWeapon.WeaponLeftMouseButtonAttackMessage)} {_inputDevice.GetNameOfKey(InputControls.WeaponAttackLeftHand)}";
+				_mainInteractionText.text = $"{_HUDInteractionDropText} [{_inputDevice.GetNameOfKey(InputControls.Interact)}]\n{_localizationManager.GetLocalizedString(pickableRangedWeapon.WeaponRightMouseButtonAttackMessage)} [{_inputDevice.GetNameOfKey(InputControls.WeaponAttackRightHand)}]\n{_localizationManager.GetLocalizedString(pickableRangedWeapon.WeaponLeftMouseButtonAttackMessage)} [{_inputDevice.GetNameOfKey(InputControls.WeaponAttackLeftHand)}]";
 			}
 
 			ChangeLayerRecursively(CurrentPickableObject, LayerMask.NameToLayer("Default"));
