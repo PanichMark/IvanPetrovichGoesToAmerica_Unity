@@ -46,31 +46,10 @@ public class NPCstateMachineController : MonoBehaviour
 		*/
 	}
 
-
-
-	
-
-
-
 	private void Update()
 	{
 		_NPCstate.Update();
 	}
-
-
-
-
-
-
-
-
-	/*
-	public void SetNPCState(NPCstateTypes stateType, float animDuration)
-	{
-		_animationDuration = animDuration;
-		SetNPCState(stateType);
-	}
-	*/
 
 	public void SetNPCState(NPCstateTypes NPCstateType)
 	{
@@ -187,18 +166,19 @@ public class NPCstateMachineController : MonoBehaviour
 		else if (NPCstateType == NPCstateTypes.Unconscious)
 		{
 			newState = new NPCstateUnconscious();
+			_NPClivingBeing.ConvertToPickableObject();
 		}
 		else if (NPCstateType == NPCstateTypes.Dying)
 		{
 			newState = new NPCstateDying();
+			_NPClivingBeing.SetNPCtpDead();
 		}
 		else if (NPCstateType == NPCstateTypes.Dead)
 		{
 			newState = new NPCstateDead(_NPCmovementController);
 
 			_NPClivingBeing.ConvertToPickableObject();
-
-			//CurrentNPCState = NPCstateTypes.Dead;
+			_NPClivingBeing.SetNPCtpDead();
 		}
 		else
 		{

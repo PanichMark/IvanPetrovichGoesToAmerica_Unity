@@ -61,4 +61,9 @@ public abstract class NPCabstract : GameplayObjectJsonSaveLoad, IInteractable
 	{
 
 	}
+
+	protected virtual void OnDestroy()
+	{
+		_localizationManager.OnLanguageChanged -= ChangeLangauge;
+	}
 }

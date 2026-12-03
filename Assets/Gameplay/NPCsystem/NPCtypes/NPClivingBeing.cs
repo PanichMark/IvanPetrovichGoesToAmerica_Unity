@@ -14,7 +14,7 @@ public abstract class NPClivingBeing : NPCabstract
 	private MissionsManager _missionsManager;
 	//[SerializeField] private NPCphrasesData _NPCPhrasesDefeated;
 	// ... (ваши существующие поля) ...
-
+	protected bool _isNPCdead;
 	private NPCmovementController _npcMovementController_cached;
 	protected NPCmovementController _NPCmovementController
 	{
@@ -214,6 +214,34 @@ public abstract class NPClivingBeing : NPCabstract
 		}
 
 		InitializeNPClivingBeing();
+
+	}
+
+	private void ProcessDroppingBody()
+	{
+		if (_isNPCdead)
+		{
+			_NPCstateMachineController.SetNPCState(NPCstateTypes.Dead);
+		}
+		else
+		{
+			_NPCstateMachineController.SetNPCState(NPCstateTypes.Unconscious);
+		}
+	}
+
+	public void SetNPCtpDead()
+	{
+		_isNPCdead = true;
+	}
+
+	protected override void OnDestroy()
+	{
+		base.OnDestroy();
+
+		if (_pickable != null)
+		{
+			_pickable.OnPickableObjectReleased -= ProcessDroppingBody;
+		}
 	}
 
 	protected virtual void InitializeNPClivingBeing()
@@ -245,7 +273,8 @@ public abstract class NPClivingBeing : NPCabstract
 		_pickable = InteractionObjectPickableNonThrowableUndestructable.CreateWithName(gameObject, _NPCName, _NPCPickableBodyType);
 
 		_interactionHintMessageAction = _pickable.InteractionHintMessageAction;
-		//Destroy(this);
+
+		_pickable.OnPickableObjectReleased += ProcessDroppingBody;
 	}
 
 	private void HandleNPClooteableState(PlayerMovementStateTypes playerStateType)
