@@ -26,6 +26,14 @@ public class NPCmovementAnimationController : MonoBehaviour
 		{
 			ChangeNPCmovementAnimationSlowly(AnimationsHumanoidStationaryActions.StationaryAction_Special_Carried.ToString());
 		}
+		if (newNPCstate == NPCstateTypes.Dizzy)
+		{
+			ChangeNPCmovementAnimationSlowly(AnimationsHumanoidStationaryActions.StationaryAction_Special_Dizzy.ToString());
+		}
+		if (newNPCstate == NPCstateTypes.Unconscious)
+		{
+			ChangeNPCmovementAnimationImmediately(AnimationsHumanoidStationaryActions.StationaryAction_Special_Unconscious.ToString());
+		}
 		if (newNPCstate == NPCstateTypes.Dying)
 		{
 			ChangeNPCmovementAnimationSlowly(AnimationsHumanoidStationaryActions.StationaryAction_Special_Dying.ToString());

@@ -14,7 +14,9 @@ public abstract class NPClivingBeing : NPCabstract
 	private MissionsManager _missionsManager;
 	//[SerializeField] private NPCphrasesData _NPCPhrasesDefeated;
 	// ... (ваши существующие поля) ...
-	protected bool _isNPCdead;
+	public bool IsNPCdead {  get; private set; }
+	public bool IsNPCunresponsive { get; private set; }
+
 	private NPCmovementController _npcMovementController_cached;
 	protected NPCmovementController _NPCmovementController
 	{
@@ -106,8 +108,14 @@ public abstract class NPClivingBeing : NPCabstract
 
 		_NPCarmatureTransform = transform.Find("NPC_3Dmodel/ArmatureHitbox/Armature_Humanoid");
 
-		_NPCvfxEffectMeshRenderers = _NPCarmatureTransform.GetComponentsInChildren<MeshRenderer>(true);
-		//Debug.Log($"НАШЛОСЬ {_NPCeffectMeshRenderers.Length} MeshRenderer компонентов.");
+		var all = _NPCarmatureTransform.GetComponentsInChildren<MeshRenderer>(true);
+		var filtered = new List<MeshRenderer>(all.Length);
+		foreach (var mr in all)
+		{
+			if (!mr.gameObject.CompareTag("NPCheadwear"))
+				filtered.Add(mr);
+		}
+		_NPCvfxEffectMeshRenderers = filtered.ToArray();
 
 		_canvasNPC = transform.Find("NPC_Canvas").gameObject;
 		_imageDetectionSign = _canvasNPC.transform.Find("DetectionSign").gameObject;
@@ -201,6 +209,7 @@ public abstract class NPClivingBeing : NPCabstract
 		}
 
 		_npcvfxController.Initialize(
+			this,
 			_NPCstateMachineController,
 			_NPCvfxEffectMeshRenderers);
 
@@ -219,7 +228,7 @@ public abstract class NPClivingBeing : NPCabstract
 
 	private void ProcessDroppingBody()
 	{
-		if (_isNPCdead)
+		if (IsNPCdead)
 		{
 			_NPCstateMachineController.SetNPCState(NPCstateTypes.Dead);
 		}
@@ -229,9 +238,14 @@ public abstract class NPClivingBeing : NPCabstract
 		}
 	}
 
-	public void SetNPCtpDead()
+	public void SetNPCtoDead()
 	{
-		_isNPCdead = true;
+		IsNPCdead = true;
+	}
+
+	public void SetNPCtoUnresponsive()
+	{
+		IsNPCunresponsive = true;
 	}
 
 	protected override void OnDestroy()

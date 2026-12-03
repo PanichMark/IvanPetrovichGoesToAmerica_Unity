@@ -16,7 +16,6 @@ public class NPCstateMachineController : MonoBehaviour
 	
 
 	private NPCstateAbstract _NPCstate;
-	private NPCstateTypes _NPCstateType;
 	private NPClivingBeing _NPClivingBeing;
 
 
@@ -35,15 +34,7 @@ public class NPCstateMachineController : MonoBehaviour
 		_NPClivingBeing = NPClivingBeing;
 		_NPCmovementController= NPCmovementController;
 
-		//Debug.Log(_initialState);
 		SetNPCState(_initialState);
-
-		/*
-		if (_initialState == NPCStateTypes.Dead)
-			TurnNavmeshOff();
-		else
-			TurnNavmeshOn();
-		*/
 	}
 
 	private void Update()
@@ -57,7 +48,7 @@ public class NPCstateMachineController : MonoBehaviour
 
 		PreviousNPCState = CurrentNPCState;		
 
-		CurrentNPCState = NPCstateType;
+
 
 		if (NPCstateType == NPCstateTypes.StationaryAction)
 		{
@@ -161,24 +152,46 @@ public class NPCstateMachineController : MonoBehaviour
 		}
 		else if (NPCstateType == NPCstateTypes.Dizzy)
 		{
-			newState = new NPCstateBlownAway();
+			newState = new NPCstateDizzy(_NPCmovementController);
+
+			if (_NPClivingBeing.IsNPCunresponsive)
+			{
+				return;
+			}
 		}
 		else if (NPCstateType == NPCstateTypes.Unconscious)
 		{
-			newState = new NPCstateUnconscious();
+			newState = new NPCstateUnconscious(_NPCmovementController);
+
+			if (_NPClivingBeing.IsNPCunresponsive)
+			{
+				return;
+			}
+
 			_NPClivingBeing.ConvertToPickableObject();
+			_NPClivingBeing.SetNPCtoUnresponsive();
 		}
 		else if (NPCstateType == NPCstateTypes.Dying)
 		{
-			newState = new NPCstateDying();
-			_NPClivingBeing.SetNPCtpDead();
+			newState = new NPCstateDying(_NPCmovementController);
+
+			if (_NPClivingBeing.IsNPCdead)
+			{
+				return;
+			}
 		}
 		else if (NPCstateType == NPCstateTypes.Dead)
 		{
 			newState = new NPCstateDead(_NPCmovementController);
 
+			if (_NPClivingBeing.IsNPCdead)
+			{
+				return;
+			}
+
 			_NPClivingBeing.ConvertToPickableObject();
-			_NPClivingBeing.SetNPCtpDead();
+			_NPClivingBeing.SetNPCtoUnresponsive();
+			_NPClivingBeing.SetNPCtoDead();			
 		}
 		else
 		{
@@ -187,6 +200,7 @@ public class NPCstateMachineController : MonoBehaviour
 		}
 
 		_NPCstate = newState;
+		CurrentNPCState = NPCstateType;
 		Debug.Log($"{gameObject.name} NewState: {_NPCstate.ToString()}");
 		OnNewNPCstate?.Invoke(NPCstateType);
 		//_NPCabstract.ShowNPCcurrentState(CurrentNPCState);

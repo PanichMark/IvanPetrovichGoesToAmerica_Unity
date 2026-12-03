@@ -19,7 +19,7 @@ public class WeaponMeleeBaton : WeaponMeleeSwinging
 	private float _strangleDuration = 3.292f;
 	private ViewModelHUDinteraction _viewModelHUDInteraction;
 	private GameController _gameController;
-
+	private bool _NPCstateIsAllowedToStrangle;
 	protected override void InitializeWeaponMelee()
 	{
 		base.InitializeWeaponMelee();
@@ -86,16 +86,35 @@ public class WeaponMeleeBaton : WeaponMeleeSwinging
 			{
 				newDetection = true;
 				_NPCstateMachineController = hit.GetComponent<NPCstateMachineController>();
+
+				if (_NPCstateMachineController != null)
+				{
+					if (_NPCstateMachineController.CurrentNPCState == NPCstateTypes.StationaryAction ||
+						_NPCstateMachineController.CurrentNPCState == NPCstateTypes.Patrolling ||
+						_NPCstateMachineController.CurrentNPCState == NPCstateTypes.ReturningToStationaryAction ||
+						_NPCstateMachineController.CurrentNPCState == NPCstateTypes.Interested ||
+						_NPCstateMachineController.CurrentNPCState == NPCstateTypes.Searching ||
+						_NPCstateMachineController.CurrentNPCState == NPCstateTypes.Huddled)
+					{
+						_NPCstateIsAllowedToStrangle = true;
+					}
+					else
+					{
+						_NPCstateIsAllowedToStrangle = false;
+					}
+				}
 				break;
 			}
 		}
+
+	
 
 		_npcDetected = newDetection;
 
 		bool isCrouching = (_playerMovementStateMachineController.CurrentPlayerMovementStateType == PlayerMovementStateTypes.PlayerIdleCrouhcing ||
 						   _playerMovementStateMachineController.CurrentPlayerMovementStateType == PlayerMovementStateTypes.PlayerWalkingCrouching);
 
-		_isAbleToStrangle = _npcDetected && isCrouching && !isPlayerWeaponAttacking;
+		_isAbleToStrangle = _npcDetected && isCrouching && !isPlayerWeaponAttacking && _NPCstateIsAllowedToStrangle;
 
 
 
