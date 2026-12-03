@@ -12,6 +12,8 @@ public class NPCmovementController : MonoBehaviour
 	public bool IsPatrollWaitingForAnotherState {  get; private set; }
 	private MissionsManager _missionsManager;
 	public Coroutine currentRotationCoroutine { get; private set; }
+	private Coroutine _currentDizzyRoutine;
+	private Coroutine _currentDyingRoutine;
 	private NPCstateMachineController _NPCstateMachineController;
 	private float _initialRotationY;
 	private GameObject _cachedPlayer;
@@ -55,6 +57,49 @@ public class NPCmovementController : MonoBehaviour
 			_isAnchorMoving = true;
 		}
 		//Debug.Log(CurrentGoalAnchorPointIndex);
+	}
+
+	public void WaitForDying()
+	{
+		if (_currentDyingRoutine == null)
+			_currentDyingRoutine = StartCoroutine(DyingCoroutine());
+	}
+
+	public void StopDyingRotutine()
+	{
+		if (_currentDyingRoutine != null)
+		{
+			StopCoroutine(_currentDyingRoutine);
+			_currentDyingRoutine = null;
+		}
+	}
+
+
+	private IEnumerator DyingCoroutine()
+	{
+		yield return new WaitForSeconds(2.6f);
+		_NPCstateMachineController.SetNPCState(NPCstateTypes.Dead);
+	}
+
+	public void WaitForDizziness()
+	{
+		if (_currentDizzyRoutine == null)
+			_currentDizzyRoutine = StartCoroutine(DizzinessCoroutine());
+	}
+
+	public void StopDizziness()
+	{
+		if (_currentDizzyRoutine != null)
+		{
+			StopCoroutine(_currentDizzyRoutine);
+			_currentDizzyRoutine = null;
+		}
+	}
+
+	private IEnumerator DizzinessCoroutine()
+	{
+		yield return new WaitForSeconds(2.6f);
+		_NPCstateMachineController.SetNPCState(NPCstateTypes.Unconscious);
 	}
 
 	public void SetLoadedCurrentAnchorPoint(int newPoint)

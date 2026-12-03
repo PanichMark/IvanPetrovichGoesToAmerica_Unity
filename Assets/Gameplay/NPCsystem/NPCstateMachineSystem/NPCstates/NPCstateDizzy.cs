@@ -7,5 +7,6 @@ public class NPCstateDizzy : NPCstateAbstract
 		_NPCmovementController = NPCmovementController;
 		_NPCmovementController.StopAnchorMove();
 		_NPCmovementController.TurnNavmeshOff();
+	
 	}
 }

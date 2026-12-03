@@ -12,6 +12,7 @@ public abstract class NPClivingBeing : NPCabstract
 	private Bootstrap _bootstrap;
 	[SerializeField] protected GameObject _NPCLootObject;
 	private MissionsManager _missionsManager;
+	private Rigidbody _rigidBody;
 	//[SerializeField] private NPCphrasesData _NPCPhrasesDefeated;
 	// ... (ваши существующие поля) ...
 	public bool IsNPCdead {  get; private set; }
@@ -95,6 +96,7 @@ public abstract class NPClivingBeing : NPCabstract
 	protected MenuManager _menuManager;
 	protected override void InitializeNPCabstract()
 	{
+		_rigidBody =GetComponent<Rigidbody>();
 		_missionsManager = ServiceLocator.Resolve<MissionsManager>();
 		_menuManager = ServiceLocator.Resolve<MenuManager>();
 		_bootstrap = ServiceLocator.Resolve<Bootstrap>();
@@ -224,6 +226,11 @@ public abstract class NPClivingBeing : NPCabstract
 
 		InitializeNPClivingBeing();
 
+	}
+
+	public void ChangeRigidBodyKinematic(bool set)
+	{
+		_rigidBody.isKinematic = set;
 	}
 
 	private void ProcessDroppingBody()

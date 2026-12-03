@@ -66,7 +66,7 @@ public class NPChealthController : MonoBehaviour, IDamageable
 		_currentHealth = 0;
 
 
-		_NPCstateMachineController.SetNPCState(NPCstateTypes.Dead);
+		_NPCstateMachineController.SetNPCState(NPCstateTypes.Dying);
 		
 	}
 }
