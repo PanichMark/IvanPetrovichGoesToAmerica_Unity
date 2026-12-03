@@ -114,7 +114,7 @@ public abstract class NPClivingBeing : NPCabstract
 		_textNPCcurrentState = _canvasNPC.transform.Find("DebugNPCcurrentState").gameObject;
 		_textNPCcurrentHealth = _canvasNPC.transform.Find("DebugNPCcurrentHealth").gameObject;
 
-		if (_bootstrap.DebugNPC)
+		if (_bootstrap.DebugNPC || SceneManager.GetSceneAt(1).name == GameScenesGameplayEnum.Scene_System_Test.ToString())
 		{
 			_textNPCcurrentState.SetActive(true);
 			_textNPCcurrentHealth.SetActive(true);
