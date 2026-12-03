@@ -55,30 +55,30 @@ public class PlayerMovementAnimationController : MonoBehaviour
 				{
 					if (_inputDevice.GetKeyUp())
 					{
-						ChangePlayerMovementAnimation(AnimationsHumanoidMovement.Movement_WalkingStandingForward.ToString());
+						ChangePlayerMovementAnimation(AnimationsHumanoidMovement.Movement_Walking_Forward.ToString());
 					}
 					else if (_inputDevice.GetKeyDown())
 					{
-						ChangePlayerMovementAnimation(AnimationsHumanoidMovement.Movement_WalkingStandingBackward.ToString());
+						ChangePlayerMovementAnimation(AnimationsHumanoidMovement.Movement_Walking_Backward.ToString());
 					}
 
 					if (_inputDevice.GetKeyRight())
 					{
-						ChangePlayerMovementAnimation(AnimationsHumanoidMovement.Movement_WalkingStandingRight.ToString());
+						ChangePlayerMovementAnimation(AnimationsHumanoidMovement.Movement_Walking_Right.ToString());
 					}
 					else if (_inputDevice.GetKeyLeft())
 					{
-						ChangePlayerMovementAnimation(AnimationsHumanoidMovement.Movement_WalkingStandingLeft.ToString());
+						ChangePlayerMovementAnimation(AnimationsHumanoidMovement.Movement_Walking_Left.ToString());
 					}
 				}
 				else
 				{
-					ChangePlayerMovementAnimation(AnimationsHumanoidMovement.Movement_WalkingStandingForward.ToString());
+					ChangePlayerMovementAnimation(AnimationsHumanoidMovement.Movement_Walking_Forward.ToString());
 				}
 			}
 			else if (newStateType == PlayerMovementStateTypes.PlayerRunning)
 			{
-				ChangePlayerMovementAnimation(AnimationsHumanoidMovement.Movement_RunningForward.ToString());
+				ChangePlayerMovementAnimation(AnimationsHumanoidMovement.Movement_Running_Forward.ToString());
 			}
 			else if (newStateType == PlayerMovementStateTypes.PlayerJumping)
 			{
@@ -94,7 +94,7 @@ public class PlayerMovementAnimationController : MonoBehaviour
 			}
 			else if (newStateType == PlayerMovementStateTypes.PlayerWalkingCrouching)
 			{
-				ChangePlayerMovementAnimation(AnimationsHumanoidMovement.Movement_WalkingCrouchingForward.ToString());
+				ChangePlayerMovementAnimation(AnimationsHumanoidMovement.Movement_Crouching_Forward.ToString());
 			}
 			else if (newStateType == PlayerMovementStateTypes.PlayerSliding)
 			{

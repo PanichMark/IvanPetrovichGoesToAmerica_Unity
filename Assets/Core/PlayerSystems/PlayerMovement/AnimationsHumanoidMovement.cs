@@ -1,19 +1,19 @@
 ﻿public enum AnimationsHumanoidMovement
 {
-	Movement_WalkingStandingForward,
-	Movement_WalkingStandingBackward,
-	Movement_WalkingStandingRight,
-	Movement_WalkingStandingLeft,
+	Movement_Walking_Forward,
+	Movement_Walking_Backward,
+	Movement_Walking_Right,
+	Movement_Walking_Left,
 
-	Movement_WalkingCrouchingForward,
-	Movement_WalkingCrouchingBackward,
-	Movement_WalkingCrouchingRight,
-	Movement_WalkingCrouchingLeft,
+	Movement_Crouching_Forward,
+	Movement_Crouching_Backward,
+	Movement_Crouching_Right,
+	Movement_Crouching_Left,
 
-	Movement_RunningForward,
-	Movement_RunningBackward,
-	Movement_RunningRight,
-	Movement_RunningLeft,
+	Movement_Running_Forward,
+	Movement_Running_Backward,
+	Movement_Running_Right,
+	Movement_Running_Left,
 
 	Movement_Jumping,
 	Movement_Falling,
