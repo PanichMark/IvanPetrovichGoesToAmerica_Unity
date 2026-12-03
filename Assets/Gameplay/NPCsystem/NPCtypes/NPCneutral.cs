@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 
 public class NPCneutral : NPClivingBeing
@@ -44,6 +44,7 @@ public class NPCneutral : NPClivingBeing
 		{
 			CallOnInteract();
 			_pickable.Interact();
+			_NPCstateMachineController.SetNPCState(NPCstateTypes.Carried);
 
 			if (!_wasNPCrobbed)
 			{

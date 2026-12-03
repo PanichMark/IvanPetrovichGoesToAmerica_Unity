@@ -127,6 +127,6 @@ public class PlayerMovementAnimationController : MonoBehaviour
 
 	public void PlayerDeathAnimation()
 	{
-		ChangePlayerMovementAnimation(AnimationsHumanoidStationaryActions.StationaryAction_Dying.ToString());
+		ChangePlayerMovementAnimation(AnimationsHumanoidStationaryActions.StationaryAction_Special_Dying.ToString());
 	}
 }

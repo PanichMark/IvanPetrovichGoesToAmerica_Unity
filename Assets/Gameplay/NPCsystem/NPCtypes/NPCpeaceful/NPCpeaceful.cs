@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 
 
@@ -33,6 +33,7 @@ public class NPCpeaceful : NPClivingBeing
 		{
 			CallOnInteract();
 			_pickable.Interact();
+			_NPCstateMachineController.SetNPCState(NPCstateTypes.Carried);
 
 			if (!_wasNPCrobbed)
 			{

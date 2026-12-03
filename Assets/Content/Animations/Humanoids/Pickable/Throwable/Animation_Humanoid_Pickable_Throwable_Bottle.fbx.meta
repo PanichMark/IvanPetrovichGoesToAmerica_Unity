@@ -31,11 +31,11 @@ ModelImporter:
     extraUserProperties: []
     clipAnimations:
     - serializedVersion: 16
-      name: Animation_Humanoid_Pickable_Bottle_Throw
-      takeName: Armature_Humanoid|Animation_Humanoid_Pickable_Bottle_Throw
+      name: Animation_Humanoid_Pickable_Throwable_Bottle_Hold
+      takeName: Armature_Humanoid|Animation_Humanoid_Pickable_Throwable_Bottle_Hold
       internalID: -6921806236467170345
       firstFrame: 0
-      lastFrame: 18
+      lastFrame: 1
       wrapMode: 0
       orientationOffsetY: 0
       level: 0
@@ -204,11 +204,11 @@ ModelImporter:
       maskSource: {fileID: 31900000, guid: e1ff3be0015553b4dba85ecf26ce1d3d, type: 2}
       additiveReferencePoseFrame: 0
     - serializedVersion: 16
-      name: Animation_Humanoid_Pickable_Bottle_Hold
-      takeName: Armature_Humanoid|Animation_Humanoid_Pickable_Bottle_Hold
+      name: Animation_Humanoid_Pickable_Throwable_Bottle_Throw
+      takeName: Armature_Humanoid|Animation_Humanoid_Pickable_Throwable_Bottle_Throw
       internalID: 1800393990599169941
       firstFrame: 0
-      lastFrame: 1
+      lastFrame: 18
       wrapMode: 0
       orientationOffsetY: 0
       level: 0

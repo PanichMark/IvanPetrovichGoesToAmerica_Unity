@@ -32,6 +32,7 @@ public class NPCaggressive : NPClivingBeing
 		{
 			CallOnInteract();
 			_pickable.Interact();
+			_NPCstateMachineController.SetNPCState(NPCstateTypes.Carried);
 
 			if (!_wasNPCrobbed)
 			{

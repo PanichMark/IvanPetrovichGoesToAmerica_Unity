@@ -1,8 +1,13 @@
 ﻿public enum InteractionObjectsPickableTypes
 {
 	Crate,
-	Body,
+	Barrel,
+	SafeRectangle,
+	SafeRectangleDoor,
+	SafeRound,
+	SafeRoundDoor,
 	Accordion,
+	BodyHumanoid,
 	Pig,
 	SniperFifle,
 	MaximGun,
@@ -11,6 +16,7 @@
 	Glass,
 	Egg,
 	Brick,
+	Bust,
 	GrenadeRdultovsky,
 	GrenadeImpact
 }

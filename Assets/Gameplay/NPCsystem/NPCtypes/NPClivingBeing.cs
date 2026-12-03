@@ -13,7 +13,6 @@ public abstract class NPClivingBeing : NPCabstract
 	[SerializeField] protected GameObject _NPCLootObject;
 	private MissionsManager _missionsManager;
 	//[SerializeField] private NPCphrasesData _NPCPhrasesDefeated;
-
 	// ... (ваши существующие поля) ...
 
 	private NPCmovementController _npcMovementController_cached;
@@ -147,7 +146,9 @@ public abstract class NPClivingBeing : NPCabstract
 			_navMeshAgent);
 
 		_NPCmovementAnimationController.Initialize(
-			_NPCmovementController);
+			_NPCmovementController,
+			_NPCstateMachineController,
+			_NPCanimator);
 
 		_NPCstateMachineController.Initialize(
 			this,

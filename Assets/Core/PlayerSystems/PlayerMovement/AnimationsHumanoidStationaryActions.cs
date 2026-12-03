@@ -2,6 +2,7 @@
 {
 	StationaryAction_IdleStanding,
 	StationaryAction_IdleCrouching,
-	StationaryAction_Dying,
-	StationaryAction_Dead
+	StationaryAction_Special_Dying,
+	StationaryAction_Special_Dead,
+	StationaryAction_Special_Carried
 }
