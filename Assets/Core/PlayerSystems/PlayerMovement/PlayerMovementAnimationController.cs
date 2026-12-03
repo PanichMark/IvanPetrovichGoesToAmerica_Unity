@@ -78,7 +78,30 @@ public class PlayerMovementAnimationController : MonoBehaviour
 			}
 			else if (newStateType == PlayerMovementStateTypes.PlayerRunning)
 			{
-				ChangePlayerMovementAnimation(AnimationsHumanoidMovement.Movement_Running_Forward.ToString());
+				if (_playerBehaviour.IsPlayerArmed || _playerCameraStateMachineController.CurrentPlayerCameraStateType == PlayerCameraStateTypes.FirstPerson)
+				{
+					if (_inputDevice.GetKeyUp())
+					{
+						ChangePlayerMovementAnimation(AnimationsHumanoidMovement.Movement_Running_Forward.ToString());
+					}
+					else if (_inputDevice.GetKeyDown())
+					{
+						ChangePlayerMovementAnimation(AnimationsHumanoidMovement.Movement_Running_Backward.ToString());
+					}
+
+					if (_inputDevice.GetKeyRight())
+					{
+						ChangePlayerMovementAnimation(AnimationsHumanoidMovement.Movement_Running_Right.ToString());
+					}
+					else if (_inputDevice.GetKeyLeft())
+					{
+						ChangePlayerMovementAnimation(AnimationsHumanoidMovement.Movement_Running_Left.ToString());
+					}
+				}
+				else
+				{
+					ChangePlayerMovementAnimation(AnimationsHumanoidMovement.Movement_Running_Forward.ToString());
+				}
 			}
 			else if (newStateType == PlayerMovementStateTypes.PlayerJumping)
 			{
