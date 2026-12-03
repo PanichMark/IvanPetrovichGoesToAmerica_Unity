@@ -29,8 +29,8 @@ public class InteractionObjectPickableNonThrowableUndestructable : InteractionOb
 		Collider = gameObject.AddComponent<BoxCollider>();
 
 		BoxCollider box = (BoxCollider)Collider;
-		box.center = new Vector3(0f, 0.5f, 0f);
-		box.size = new Vector3(0.7f, 1f, 0.7f);
+		box.center = new Vector3(0f, 0.2f, -0.3f);
+		box.size = new Vector3(0.6f, 0.4f, 1.7f);
 
 		var rigidbody = GetComponent<Rigidbody>();
 		rigidbody.constraints = RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;

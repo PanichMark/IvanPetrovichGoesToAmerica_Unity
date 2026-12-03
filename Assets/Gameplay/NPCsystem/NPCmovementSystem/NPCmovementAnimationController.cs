@@ -24,17 +24,29 @@ public class NPCmovementAnimationController : MonoBehaviour
 	{
 		if (newNPCstate == NPCstateTypes.Carried)
 		{
-			ChangeNPCmovementAnimation(AnimationsHumanoidStationaryActions.StationaryAction_Special_Carried.ToString());
+			ChangeNPCmovementAnimationSlowly(AnimationsHumanoidStationaryActions.StationaryAction_Special_Carried.ToString());
 		}
-
+		if (newNPCstate == NPCstateTypes.Dying)
+		{
+			ChangeNPCmovementAnimationSlowly(AnimationsHumanoidStationaryActions.StationaryAction_Special_Dying.ToString());
+		}
 		if (newNPCstate == NPCstateTypes.Dead)
 		{
-			ChangeNPCmovementAnimation(AnimationsHumanoidStationaryActions.StationaryAction_Special_Dying.ToString());
+			ChangeNPCmovementAnimationImmediately(AnimationsHumanoidStationaryActions.StationaryAction_Special_Dead.ToString());
 		}
 	}
 
 
-	private void ChangeNPCmovementAnimation(string animation, float crossfade = 0.2f)
+	private void ChangeNPCmovementAnimationSlowly(string animation, float crossfade = 0.2f)
+	{
+		if (_currentNPCmovementAnimation != animation)
+		{
+			_currentNPCmovementAnimation = animation;
+			_NPCanimator.CrossFade(animation, crossfade);
+		}
+	}
+
+	private void ChangeNPCmovementAnimationImmediately(string animation, float crossfade = 0)
 	{
 		if (_currentNPCmovementAnimation != animation)
 		{

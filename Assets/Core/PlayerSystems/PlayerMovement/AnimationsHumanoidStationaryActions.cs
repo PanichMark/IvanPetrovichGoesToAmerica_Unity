@@ -2,6 +2,8 @@
 {
 	StationaryAction_IdleStanding,
 	StationaryAction_IdleCrouching,
+	StationaryAction_Special_Dizzy,
+	StationaryAction_Special_Unconscious,
 	StationaryAction_Special_Dying,
 	StationaryAction_Special_Dead,
 	StationaryAction_Special_Carried
