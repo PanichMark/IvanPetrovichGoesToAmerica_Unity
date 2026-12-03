@@ -14,6 +14,8 @@ public abstract class WeaponAbstract : MonoBehaviour
 	public Sprite WeaponIconSmall => _weaponIconSmall;
 	[SerializeField] protected AudioClip _weaponSoundAttack;
 
+	protected Collider _weaponUserCollider;
+
 	protected int _layersToDamage;
 
 	protected int _layersOrganisms;
@@ -69,6 +71,8 @@ public abstract class WeaponAbstract : MonoBehaviour
 
 	public void InstantiateWeaponPlayer(PlayerWeaponController playerWeaponController, WeaponHandType handType)
 	{
+		_weaponUserCollider = ServiceLocator.Resolve(ServiceLocatorPlayerGameObjectsEnum.Player).GetComponent<Collider>();
+
 		_layersToDamage = LayerMask.GetMask("Default", "Outline", "HitboxBody_Organism", "HitboxBody_Robot", "HitboxHead_Organism", "HitboxHead_Robot");
 		_layersOrganisms = LayerMask.GetMask("HitboxBody_Organism", "HitboxHead_Organism");
 		_layersHeads = LayerMask.GetMask("HitboxHead_Organism", "HitboxHead_Robot");
@@ -154,6 +158,8 @@ public abstract class WeaponAbstract : MonoBehaviour
 
 	public void InstantiateWeaponNPC(Transform NPCweaponSlotTransform, Transform NPCweaponAttackPoint)
 	{
+		_weaponUserCollider = GetComponent<Collider>();
+
 		_layersToDamage = LayerMask.GetMask("Player", "Default", "Outline", "HitboxBody_Organism", "HitboxBody_Robot", "HitboxHead_Organism", "HitboxHead_Robot");
 		_layersOrganisms = LayerMask.GetMask("HitboxBody_Organism", "HitboxHead_Organism");
 		_layersHeads = LayerMask.GetMask("HitboxHead_Organism", "HitboxHead_Robot");

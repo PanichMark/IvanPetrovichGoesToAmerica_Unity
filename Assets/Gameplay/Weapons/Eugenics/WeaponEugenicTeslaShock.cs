@@ -97,24 +97,36 @@ public class WeaponEugenicTeslaShock : WeaponEugenicAbstract
 
 		foreach (Collider hit in hitColliders)
 		{
-			NPCstateMachineController NPCstateMachineController = hit.GetComponent<NPCstateMachineController>();
-			if (NPCstateMachineController != null)
+			if (hit != _weaponUserCollider)
 			{
-				NPCstateMachineController.SetNPCState(NPCstateTypes.ElectroShocked);
-			}
+				NPCstateMachineController NPCstateMachineController = hit.GetComponent<NPCstateMachineController>();
+				if (NPCstateMachineController != null)
+				{
+					if (NPCstateMachineController.CurrentNPCState != NPCstateTypes.Strangled &&
+						NPCstateMachineController.CurrentNPCState != NPCstateTypes.Hooked &&
+						NPCstateMachineController.CurrentNPCState != NPCstateTypes.BlownAway &&
+						NPCstateMachineController.CurrentNPCState != NPCstateTypes.Carried &&
+						NPCstateMachineController.CurrentNPCState != NPCstateTypes.Dizzy &&
+						NPCstateMachineController.CurrentNPCState != NPCstateTypes.Unconscious &&
+						NPCstateMachineController.CurrentNPCState != NPCstateTypes.Dying &&
+						NPCstateMachineController.CurrentNPCState != NPCstateTypes.Dead)
 
-			IDamageable damageable = hit.GetComponent<IDamageable>();
-			if (damageable != null)
-			{
-				damageable.TakeDamage(_weaponDamage);
-				Debug.Log($"[{WeaponName}] Нанесено {_weaponDamage} урона объекту: {hit.name}");
-			}
+					NPCstateMachineController.SetNPCState(NPCstateTypes.ElectroShocked);
+				}
 
-			IElectroShockable electroShokable = hit.GetComponent<IElectroShockable>();
-			if (electroShokable != null)
-			{
-				electroShokable.Electrify(_weaponDamage);
-				Debug.Log($"[{WeaponName}] Электроударил {hit.name}");
+				IDamageable damageable = hit.GetComponent<IDamageable>();
+				if (damageable != null)
+				{
+					damageable.TakeDamage(_weaponDamage);
+					Debug.Log($"[{WeaponName}] Нанесено {_weaponDamage} урона объекту: {hit.name}");
+				}
+
+				IElectroShockable electroShokable = hit.GetComponent<IElectroShockable>();
+				if (electroShokable != null)
+				{
+					electroShokable.Electrify(_weaponDamage);
+					Debug.Log($"[{WeaponName}] Электроударил {hit.name}");
+				}
 			}
 
 		

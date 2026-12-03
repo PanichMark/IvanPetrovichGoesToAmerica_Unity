@@ -89,29 +89,32 @@ public class WeaponEugenicGenieBreath : WeaponEugenicAbstract
 
 		foreach (Collider hit in hitColliders)
 		{
-			NPCstateMachineController NPCstateMachineController = hit.GetComponent<NPCstateMachineController>();
-			if (NPCstateMachineController != null)
+			if (hit != _weaponUserCollider)
 			{
-				NPCstateMachineController.SetNPCState(NPCstateTypes.BlownAway);
-			}
+				NPCstateMachineController NPCstateMachineController = hit.GetComponent<NPCstateMachineController>();
+				if (NPCstateMachineController != null)
+				{
+					NPCstateMachineController.SetNPCState(NPCstateTypes.BlownAway);
+				}
 
-			IDamageable damageable = hit.GetComponent<IDamageable>();
-			if (damageable != null)
-			{
-				damageable.TakeDamage(_weaponDamage);
-			}
+				IDamageable damageable = hit.GetComponent<IDamageable>();
+				if (damageable != null)
+				{
+					damageable.TakeDamage(_weaponDamage);
+				}
 
-			IBreakable breakable = hit.GetComponent<IBreakable>();
-			if (breakable != null)
-			{
-				breakable.TakeBreakDamage(_weaponDamage);
-			}
+				IBreakable breakable = hit.GetComponent<IBreakable>();
+				if (breakable != null)
+				{
+					breakable.TakeBreakDamage(_weaponDamage);
+				}
 
-			Rigidbody rb = hit.GetComponent<Rigidbody>();
-			if (rb != null && !rb.isKinematic)
-			{
-				Vector3 knockbackDirection = _eugenicSourcePoint.transform.forward.normalized;
-				rb.AddForce(knockbackDirection * _eugenicGenieBreathKnockbackForce, ForceMode.Impulse);
+				Rigidbody rb = hit.GetComponent<Rigidbody>();
+				if (rb != null && !rb.isKinematic)
+				{
+					Vector3 knockbackDirection = _eugenicSourcePoint.transform.forward.normalized;
+					rb.AddForce(knockbackDirection * _eugenicGenieBreathKnockbackForce, ForceMode.Impulse);
+				}
 			}
 		}
 

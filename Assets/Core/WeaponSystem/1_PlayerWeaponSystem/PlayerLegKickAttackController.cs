@@ -12,7 +12,7 @@ public class PlayerLegKickAttackController : MonoBehaviour
 	private GameObject _cachedPlayer;
 	private PlayerWeaponController _playerWeaponController;
 	public bool IsPlayerLegKicking { get; private set; }
-
+	private Collider _playerCollider;
 	public event OnLegKickStateChanged OnLegKickStateChanged;
 	private float _capsuleHeight;    
 	private float _capsuleRadius;  
@@ -28,9 +28,11 @@ public class PlayerLegKickAttackController : MonoBehaviour
 		GameObject cachedPlayer,
 		PlayerWeaponController playerWeaponController)
 	{
+
 		_bootstrap = bootstrap;
 		_inputDevice = inputDevice;
 		_cachedPlayer = cachedPlayer;
+		_playerCollider = _cachedPlayer.GetComponent<Collider>();
 		_playerMovementController = playerMovementController;
 		_playerMovementStateMachineController = playerMovementStateMachineController;
 		_playerWeaponController = playerWeaponController;
@@ -87,17 +89,17 @@ public class PlayerLegKickAttackController : MonoBehaviour
 
 		foreach (RaycastHit hit in hits)
 		{
-			if (hit.collider.gameObject.CompareTag("Player"))
-				continue;
-
-			if (hit.collider.TryGetComponent<IDamageable>(out var damageable))
+			if (hit.collider != _playerCollider)
 			{
-				StartCoroutine(DelayLegKickAttackDamage(damageable, 0.5f, WeaponDamage));
-			}
+				if (hit.collider.TryGetComponent<IDamageable>(out var damageable))
+				{
+					StartCoroutine(DelayLegKickAttackDamage(damageable, 0.5f, WeaponDamage));
+				}
 
-			if (hit.collider.TryGetComponent<IBreakable>(out var breakable))
-			{
-				StartCoroutine(DelayLegKickAttackDamage(breakable, 0.5f, WeaponDamage));
+				if (hit.collider.TryGetComponent<IBreakable>(out var breakable))
+				{
+					StartCoroutine(DelayLegKickAttackDamage(breakable, 0.5f, WeaponDamage));
+				}
 			}
 		}
 	}
