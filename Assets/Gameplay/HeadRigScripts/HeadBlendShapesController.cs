@@ -1,5 +1,5 @@
-﻿using UnityEngine;
-using System.Collections;
+﻿using System.Collections;
+using UnityEngine;
 
 public class HeadBlendShapesController : MonoBehaviour
 {
@@ -19,7 +19,7 @@ public class HeadBlendShapesController : MonoBehaviour
 		_skinnedMeshRenderer = GetComponent<SkinnedMeshRenderer>();
 
 		_blendShapeEyesClosed = _skinnedMeshRenderer.sharedMesh.GetBlendShapeIndex("BlendShape_EyesClosed");
-		Blink();
+		StartBlinking();
 
 		_blendShapesFacialExpressions = new string[] {
 			"BlendShape_FacialExpression_Happy",
@@ -50,6 +50,7 @@ public class HeadBlendShapesController : MonoBehaviour
 				_NPCDialogueController.OnChangeBlendShapeFacialExpression += ChangeBlendShapeFacialExpression;
 				_NPCDialogueController.OnResetAllBlendShapesFacialExpressions += ResetAllBlendShapesFacialExpressions;
 				_NPCDialogueController.OnResetAllBlendShapesPhonemes += ResetAllBlendShapesPhonemes;
+				_NPCStateMachineController.OnNewNPCstate += CheckForNPCstateBlendShapeAction;
 			}
 		}
 	}
@@ -67,11 +68,49 @@ public class HeadBlendShapesController : MonoBehaviour
 				_NPCDialogueController.OnChangeBlendShapeFacialExpression -= ChangeBlendShapeFacialExpression;
 				_NPCDialogueController.OnResetAllBlendShapesFacialExpressions -= ResetAllBlendShapesFacialExpressions;
 				_NPCDialogueController.OnResetAllBlendShapesPhonemes -= ResetAllBlendShapesPhonemes;
+				_NPCStateMachineController.OnNewNPCstate -= CheckForNPCstateBlendShapeAction;
 			}
 		}
 	}
 
-	private void Blink()
+	private void CheckForNPCstateBlendShapeAction(NPCstateTypes newNPCstateType)
+	{
+		if (newNPCstateType == NPCstateTypes.Dying || newNPCstateType == NPCstateTypes.Dead ||
+			newNPCstateType == NPCstateTypes.Dizzy || newNPCstateType == NPCstateTypes.Unconscious)
+		{
+			StopBlinking();
+			CloseEyes();
+			ResetAllBlendShapesFacialExpressions();
+			ResetAllBlendShapesPhonemes();
+		}
+
+		if (newNPCstateType == NPCstateTypes.Alarmed || newNPCstateType == NPCstateTypes.Attacking ||
+			newNPCstateType == NPCstateTypes.Chasing)
+		{
+			ResetAllBlendShapesFacialExpressions();
+			ChangeBlendShapeFacialExpression("BlendShape_FacialExpression_Angry", 100f);
+		}
+
+		if (newNPCstateType == NPCstateTypes.Interested || newNPCstateType == NPCstateTypes.Searching)
+		{
+			ResetAllBlendShapesFacialExpressions();
+			ChangeBlendShapeFacialExpression("BlendShape_FacialExpression_Suspicious", 100f);
+		}
+
+		if (newNPCstateType == NPCstateTypes.Huddled)
+		{
+			ResetAllBlendShapesFacialExpressions();
+			ChangeBlendShapeFacialExpression("BlendShape_FacialExpression_Sad", 100f);
+		}
+
+		if (newNPCstateType == NPCstateTypes.Hysteric || newNPCstateType == NPCstateTypes.Fleeing)
+		{
+			ResetAllBlendShapesFacialExpressions();
+			ChangeBlendShapeFacialExpression("BlendShape_FacialExpression_Surprised", 100f);
+		}
+	}
+
+	private void StartBlinking()
 	{
 		if (_blinkRoutine != null)
 		{
@@ -112,13 +151,13 @@ public class HeadBlendShapesController : MonoBehaviour
 		_skinnedMeshRenderer.SetBlendShapeWeight(_blendShapeEyesClosed, 100f);
 	}
 
-	private void ChangeBlendShapeFacialExpression(string newFacialExpression)
+	private void ChangeBlendShapeFacialExpression(string newFacialExpression, float weight)
 	{
 		ResetAllBlendShapesFacialExpressions();
 		int index = _skinnedMeshRenderer.sharedMesh.GetBlendShapeIndex(newFacialExpression);
 		if (index != -1)
 		{
-			_skinnedMeshRenderer.SetBlendShapeWeight(index, 100f);
+			_skinnedMeshRenderer.SetBlendShapeWeight(index, weight);
 		}
 	}
 

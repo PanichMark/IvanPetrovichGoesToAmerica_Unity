@@ -26,11 +26,15 @@ public class NPCweaponAnimationController : MonoBehaviour
 
 	private Coroutine _currentEquipUnequipRoutine;
 
+	private NPCstateMachineController _NPCstateMachineController;
+
 	public void Initialize(
+		NPCstateMachineController NPCstateMachineController,
 		NPCdetectionVisualController NPCdetectionVisualController,
 		NPCweaponController NPCweaponController,
 		Animator NPCweaponAnimator)
 	{
+		_NPCstateMachineController = NPCstateMachineController;
 		_NPCdetectionVisualController = NPCdetectionVisualController;
 		_NPCweaponController = NPCweaponController;
 		_NPCweaponAnimator = NPCweaponAnimator;
@@ -50,6 +54,23 @@ public class NPCweaponAnimationController : MonoBehaviour
 
 		_NPCweaponController.OnWeaponEquipBegin += EquipWeapon;
 		_NPCweaponController.OnWeaponUnequipBegin += UnequipWeapon;
+
+		_NPCstateMachineController.OnNewNPCstate += CheckForSpecielaNPCstate;
+	}
+
+	private void CheckForSpecielaNPCstate(NPCstateTypes newState)
+	{
+		if (newState == NPCstateTypes.Dying || newState == NPCstateTypes.Dead ||
+			newState == NPCstateTypes.Dizzy || newState == NPCstateTypes.Unconscious)
+		{
+			DeactivateAllWeaponLayers();
+
+			if (_currentEquipUnequipRoutine != null)
+			{
+				StopCoroutine(_currentEquipUnequipRoutine);
+				_currentEquipUnequipRoutine = null;
+			}
+		}
 	}
 
 	private void Update()
@@ -69,6 +90,8 @@ public class NPCweaponAnimationController : MonoBehaviour
 	{
 		_NPCweaponController.OnWeaponEquipBegin -= EquipWeapon;
 		_NPCweaponController.OnWeaponUnequipBegin -= UnequipWeapon;
+
+		_NPCstateMachineController.OnNewNPCstate -= CheckForSpecielaNPCstate;
 	}
 
 	private void EquipWeapon(NPCweaponSlotTypes slotType, WeaponHandType handType, WeaponAbstract weaponType)
@@ -214,5 +237,17 @@ public class NPCweaponAnimationController : MonoBehaviour
 	private void ReloadRangedWeaponAnimation(WeaponRangedAbstract rangedWeaponType)
 	{
 
+	}
+
+	private void DeactivateAllWeaponLayers()
+	{
+		_NPCweaponAnimator.SetLayerWeight(_layerAimUpDown, 0);
+		_NPCweaponAnimator.SetLayerWeight(_layerWeaponRightEquip, 0);
+		_NPCweaponAnimator.SetLayerWeight(_layerWeaponRightPalm, 0);
+		_NPCweaponAnimator.SetLayerWeight(_layerWeaponRightFullArm, 0);
+		_NPCweaponAnimator.SetLayerWeight(_layerWeaponLeftEquip, 0);
+		_NPCweaponAnimator.SetLayerWeight(_layerWeaponLeftPalm, 0);
+		_NPCweaponAnimator.SetLayerWeight(_layerWeaponLeftFullArm, 0);
+		_NPCweaponAnimator.SetLayerWeight(_layerWeaponReload, 0);
 	}
 }

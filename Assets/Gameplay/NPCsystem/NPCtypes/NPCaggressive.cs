@@ -21,6 +21,7 @@ public class NPCaggressive : NPClivingBeing
 			_transferArmatureBones);
 
 		_NPCweaponAnimationController.Initialize(
+			_NPCstateMachineController,
 			_NPCdetectionVisualController,
 			_NPCweaponController,
 			_NPCanimator);

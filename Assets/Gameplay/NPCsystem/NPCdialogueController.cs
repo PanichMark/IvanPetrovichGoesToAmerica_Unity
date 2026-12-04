@@ -13,7 +13,7 @@ public class NPCdialogueController : MonoBehaviour
 	private string _originalAnimationStateName;
 	private PlayerMovementController _playerMovementController;
 	private PlayerCameraController _playerCameraController;
-	public delegate void BlendShapesFacialExpressionsHandler(string newFacialExpression);
+	public delegate void BlendShapesFacialExpressionsHandler(string newFacialExpression, float weight);
 	public event BlendShapesFacialExpressionsHandler OnChangeBlendShapeFacialExpression;
 	private NPCmovementController _NPCMovementController;
 	public delegate void HeadIKHandler(GameObject objectToLookAt);
@@ -465,7 +465,7 @@ _NPCdialogueText = _viewModelMenuDialogue.TextDialogueLine.GetComponent<TextMesh
 			{
 				if ((_currentDialogueStepIndex) == _dialogueFacialExpressionsDataList[i].DialogueStep)
 				{
-					OnChangeBlendShapeFacialExpression?.Invoke(_dialogueFacialExpressionsDataList[i].FacialExpression.ToString());
+					OnChangeBlendShapeFacialExpression?.Invoke(_dialogueFacialExpressionsDataList[i].FacialExpression.ToString(), 100f);
 					expressionFound = true;
 				}
 			}
