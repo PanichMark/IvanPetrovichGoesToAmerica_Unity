@@ -32,7 +32,14 @@ public class WeaponEugenicTeslaShock : WeaponEugenicAbstract
 
 	protected override void InitializeWeaponEugenicNPC()
 	{
-		throw new System.NotImplementedException();
+		if (WeaponHandType == WeaponHandType.Right)
+		{
+			_VFXspawnPoint = _NPCuser.transform.Find("NPC_3Dmodel/ArmatureHitbox/Armature_Humanoid/Root/Spine/Arm.R/Forearm.R/Palm.R");
+		}
+		else
+		{
+			_VFXspawnPoint = _NPCuser.transform.Find("NPC_3Dmodel/ArmatureHitbox/Armature_Humanoid/Root/Spine/Arm.L/Forearm.L/Palm.L");
+		}
 	}
 
 
@@ -143,6 +150,73 @@ public class WeaponEugenicTeslaShock : WeaponEugenicAbstract
 		_currentWeaponPlayerEugenicAttackRoutine = null;
 	}
 
+	protected override IEnumerator SingleEugenicAttackNPC()
+	{
+
+
+
+		//Debug.Log("SINGLE BRUH!");
+
+		_currentWeaponPlayerEugenicAttackRoutine = StartCoroutine(_weaponAnimationOuter.NPCattackAnimation(this));
+
+		if (!_weaponAudioSource.isPlaying)
+		{
+			_weaponAudioSource.PlayOneShot(_weaponSoundAttack);
+		}
+
+		if (_vfxInstanceAttack == null)
+		{
+			StartCoroutine(ShowVFX());
+		}
+
+
+		Vector3 attackOrigin = _eugenicAttackDirection.transform.position + _eugenicAttackDirection.transform.forward * 1.5f;
+
+		Collider[] hitColliders = Physics.OverlapSphere(attackOrigin, AttackRange);
+
+		foreach (Collider hit in hitColliders)
+		{
+			if (hit != _weaponUserCollider)
+			{
+				NPCstateMachineController NPCstateMachineController = hit.GetComponent<NPCstateMachineController>();
+				if (NPCstateMachineController != null)
+				{
+					if (NPCstateMachineController.CurrentNPCState != NPCstateTypes.Strangled &&
+						NPCstateMachineController.CurrentNPCState != NPCstateTypes.Hooked &&
+						NPCstateMachineController.CurrentNPCState != NPCstateTypes.BlownAway &&
+						NPCstateMachineController.CurrentNPCState != NPCstateTypes.Carried &&
+						NPCstateMachineController.CurrentNPCState != NPCstateTypes.Dizzy &&
+						NPCstateMachineController.CurrentNPCState != NPCstateTypes.Unconscious &&
+						NPCstateMachineController.CurrentNPCState != NPCstateTypes.Dying &&
+						NPCstateMachineController.CurrentNPCState != NPCstateTypes.Dead)
+
+						NPCstateMachineController.SetNPCState(NPCstateTypes.ElectroShocked);
+				}
+
+				IDamageable damageable = hit.GetComponent<IDamageable>();
+				if (damageable != null)
+				{
+					damageable.TakeDamage(_weaponDamage);
+					Debug.Log($"[{WeaponName}] Нанесено {_weaponDamage} урона объекту: {hit.name}");
+				}
+
+				IElectroShockable electroShokable = hit.GetComponent<IElectroShockable>();
+				if (electroShokable != null)
+				{
+					electroShokable.Electrify(_weaponDamage);
+					Debug.Log($"[{WeaponName}] Электроударил {hit.name}");
+				}
+			}
+
+
+		}
+
+		yield return _currentWeaponPlayerEugenicAttackRoutine;
+
+
+		_currentWeaponPlayerEugenicAttackRoutine = null;
+	}
+
 	private void OnDestroy()
 	{
 		if (_playerCameraStateMachineController != null)
@@ -164,9 +238,12 @@ public class WeaponEugenicTeslaShock : WeaponEugenicAbstract
 			_VFXspawnPoint.rotation * Quaternion.Euler(12, 45, 0),
 			_VFXspawnPoint.transform);
 
-		if (_playerCameraStateMachineController.CurrentPlayerCameraStateType == PlayerCameraStateTypes.FirstPerson)
+		if (_isWeaponPlayer)
 		{
-			_vfxInstanceAttack.layer = LayerMask.NameToLayer("FirstPerson");
+			if (_playerCameraStateMachineController.CurrentPlayerCameraStateType == PlayerCameraStateTypes.FirstPerson)
+			{
+				_vfxInstanceAttack.layer = LayerMask.NameToLayer("FirstPerson");
+			}
 		}
 
 		_vfxInstanceAttack.transform.localScale = Vector3.one;
@@ -177,7 +254,15 @@ public class WeaponEugenicTeslaShock : WeaponEugenicAbstract
 
 			yield return new WaitUntil(() => Time.time >= endTime);
 
-			if (!IsWeaponPlayerAutoAttacking)
+			if (_isWeaponPlayer)
+			{
+				if (!IsWeaponPlayerAutoAttacking)
+				{
+					TurnEugenicVFXOff();
+					yield break;
+				}
+			}
+			else
 			{
 				TurnEugenicVFXOff();
 				yield break;
