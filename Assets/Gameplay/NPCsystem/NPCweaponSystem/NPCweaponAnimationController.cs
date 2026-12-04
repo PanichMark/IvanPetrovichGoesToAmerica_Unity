@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System.Collections;
+using UnityEngine;
 
 public class NPCweaponAnimationController : MonoBehaviour
 {
@@ -6,18 +7,24 @@ public class NPCweaponAnimationController : MonoBehaviour
 	private Animator _NPCweaponAnimator;
 	private NPCdetectionVisualController _NPCdetectionVisualController;
 
-	private int LayerAimUpDown;
-	private int LayerWeaponRightEquip;
-	private int LayerWeaponLeftEquip;
-	private int LayerWeaponRightPalm;
-	private int LayerWeaponLeftPalm;
-	private int LayerWeaponRightArm;
-	private int LayerWeaponLeftArm;
-	private int LayerWeaponReload;
+	private int _layerAimUpDown;
+
+	private int _layerWeaponRightEquip;
+	private int _layerWeaponRightFullArm;
+	private int _layerWeaponRightPalm;
+
+	private int _layerWeaponLeftEquip;
+	private int _layerWeaponLeftFullArm;
+	private int _layerWeaponLeftPalm;
+	
+	private int _layerWeaponReload;
 
 	private bool _isInitialized;
 
 	private float _aimUpDownParameter;
+	private bool _shouldAimUpDown;
+
+	private Coroutine _currentEquipUnequipRoutine;
 
 	public void Initialize(
 		NPCdetectionVisualController NPCdetectionVisualController,
@@ -28,25 +35,96 @@ public class NPCweaponAnimationController : MonoBehaviour
 		_NPCweaponController = NPCweaponController;
 		_NPCweaponAnimator = NPCweaponAnimator;
 
-		LayerAimUpDown = _NPCweaponAnimator.GetLayerIndex(AnimatorControllerHumanoidLayers.LayerLookUpDown.ToString());
-		LayerWeaponRightEquip = _NPCweaponAnimator.GetLayerIndex(AnimatorControllerHumanoidLayers.LayerWeaponRightEquip.ToString());
-		LayerWeaponRightPalm = _NPCweaponAnimator.GetLayerIndex(AnimatorControllerHumanoidLayers.LayerWeaponRightPalm.ToString());
-		LayerWeaponRightArm = _NPCweaponAnimator.GetLayerIndex(AnimatorControllerHumanoidLayers.LayerWeaponRightFullArm.ToString());
-		LayerWeaponLeftEquip = _NPCweaponAnimator.GetLayerIndex(AnimatorControllerHumanoidLayers.LayerWeaponLeftEquip.ToString());
-		LayerWeaponLeftPalm = _NPCweaponAnimator.GetLayerIndex(AnimatorControllerHumanoidLayers.LayerWeaponLeftPalm.ToString());
-		LayerWeaponLeftArm = _NPCweaponAnimator.GetLayerIndex(AnimatorControllerHumanoidLayers.LayerWeaponLeftFullArm.ToString());
-		LayerWeaponReload = _NPCweaponAnimator.GetLayerIndex(AnimatorControllerHumanoidLayers.LayerWeaponBothArms.ToString());
+		_layerAimUpDown = _NPCweaponAnimator.GetLayerIndex(AnimatorControllerHumanoidLayers.LayerLookUpDown.ToString());
+		_layerWeaponRightEquip = _NPCweaponAnimator.GetLayerIndex(AnimatorControllerHumanoidLayers.LayerWeaponRightEquip.ToString());
+		_layerWeaponRightPalm = _NPCweaponAnimator.GetLayerIndex(AnimatorControllerHumanoidLayers.LayerWeaponRightPalm.ToString());
+		_layerWeaponRightFullArm = _NPCweaponAnimator.GetLayerIndex(AnimatorControllerHumanoidLayers.LayerWeaponRightFullArm.ToString());
+		_layerWeaponLeftEquip = _NPCweaponAnimator.GetLayerIndex(AnimatorControllerHumanoidLayers.LayerWeaponLeftEquip.ToString());
+		_layerWeaponLeftPalm = _NPCweaponAnimator.GetLayerIndex(AnimatorControllerHumanoidLayers.LayerWeaponLeftPalm.ToString());
+		_layerWeaponLeftFullArm = _NPCweaponAnimator.GetLayerIndex(AnimatorControllerHumanoidLayers.LayerWeaponLeftFullArm.ToString());
+		_layerWeaponReload = _NPCweaponAnimator.GetLayerIndex(AnimatorControllerHumanoidLayers.LayerWeaponBothArms.ToString());
 
 		_aimUpDownParameter = _NPCweaponAnimator.GetFloat("UpDown");
 
 		_isInitialized = true;
+
+		_NPCweaponController.OnWeaponEquipBegin += EquipWeapon;
+		_NPCweaponController.OnWeaponUnequipBegin += UnequipWeapon;
 	}
 
 	private void Update()
 	{
-		if (!_isInitialized) return;
+		if (!_isInitialized)
+		{
+			return;
+		}
 
-		ProcessAimUpDown();
+		if (_shouldAimUpDown)
+		{
+			ProcessAimUpDown();
+		}
+	}
+
+	private void OnDestroy()
+	{
+		_NPCweaponController.OnWeaponEquipBegin -= EquipWeapon;
+		_NPCweaponController.OnWeaponUnequipBegin -= UnequipWeapon;
+	}
+
+	private void EquipWeapon(NPCweaponSlotTypes slotType, WeaponHandType handType, WeaponAbstract weaponType)
+	{
+		_shouldAimUpDown = true;
+
+		if (slotType == NPCweaponSlotTypes.Belt)
+		{
+			_currentEquipUnequipRoutine = StartCoroutine(EquipBelt(handType, weaponType));
+		}
+		if (slotType == NPCweaponSlotTypes.Chest)
+		{
+			_currentEquipUnequipRoutine = StartCoroutine(EquipChest(weaponType));
+		}
+	}
+
+	private IEnumerator EquipBelt(WeaponHandType handType, WeaponAbstract weapon)
+	{
+		if (handType == WeaponHandType.Right)
+		{
+			_NPCweaponAnimator.SetLayerWeight(_layerWeaponRightEquip, 1);
+			_NPCweaponAnimator.Play($"Weapon_Equip_Belt_{weapon.WeaponHandType}", _layerWeaponRightEquip);
+		}
+
+		if (handType == WeaponHandType.Left)
+		{
+			_NPCweaponAnimator.SetLayerWeight(_layerWeaponLeftEquip, 1);
+			_NPCweaponAnimator.Play($"Weapon_Equip_Belt_{weapon.WeaponHandType}", _layerWeaponLeftEquip);
+		}
+
+
+		yield return null;
+	}
+
+	private IEnumerator EquipChest(WeaponAbstract weapon)
+	{
+		_NPCweaponAnimator.SetLayerWeight(_layerWeaponRightEquip, 1);
+		_NPCweaponAnimator.Play($"Weapon_Equip_Chest", _layerWeaponRightEquip);
+
+		yield return null;
+	}
+
+	private void UnequipWeapon(NPCweaponSlotTypes slotType, WeaponHandType handType, WeaponAbstract weaponType)
+	{
+		
+	}
+
+	private IEnumerator UnequipBelt(WeaponHandType handType)
+	{
+		yield return null;
+	}
+
+
+	private IEnumerator UnequipChest()
+	{
+		yield return null;
 	}
 
 	private void ProcessAimUpDown()

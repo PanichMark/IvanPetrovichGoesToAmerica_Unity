@@ -18,6 +18,10 @@ public class NPCweaponController : MonoBehaviour
 	private bool _isWeaponEquipped;
 	private bool _wasWeaponDropped;
 
+	public delegate void WeaponEquipHandler(NPCweaponSlotTypes slotType, WeaponHandType handType, WeaponAbstract weaponType);
+	public event WeaponEquipHandler OnWeaponEquipBegin;
+	public event WeaponEquipHandler OnWeaponUnequipBegin;
+
 	public void Initialize(
 		NPCstateMachineController NPCstateMachineController,
 		NPCdetectionManager NPCdetectionManager,
@@ -114,9 +118,11 @@ public class NPCweaponController : MonoBehaviour
 	{
 		_isWeaponEquipped = true;
 
-		_NPCweaponInstance.transform.SetParent(_weaponHandSlot.transform, false);
+		OnWeaponEquipBegin(_weaponRestingSlotType, _weaponHandType, _NPCweaponComponent);
 
-		_NPCweaponInstance.transform.localRotation = Quaternion.identity;
+		//_NPCweaponInstance.transform.SetParent(_weaponHandSlot.transform, false);
+
+		//_NPCweaponInstance.transform.localRotation = Quaternion.identity;
 
 	}
 

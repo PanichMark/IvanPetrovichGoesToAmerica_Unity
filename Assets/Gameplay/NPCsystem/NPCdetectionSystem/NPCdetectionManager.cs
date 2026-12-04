@@ -54,7 +54,7 @@ public class NPCdetectionManager : MonoBehaviour
 		{
 			//_NPCstateMachineController.SetNPCState(NPCstateTypes.Interested);
 		}
-		if (NPCdetectionMeter == 100)
+		if (NPCdetectionMeter == 10)
 		{
 			_NPCstateMachineController.SetNPCState(NPCstateTypes.Alarmed);
 		}
