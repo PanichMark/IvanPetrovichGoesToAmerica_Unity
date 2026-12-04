@@ -45,7 +45,7 @@ public class WeaponMeleeBaton : WeaponMeleeSwinging
 	public override void WeaponPlayerAttack()
 	{
 
-		if (isPlayerWeaponAttacking)
+		if (IsWeaponAttacking)
 		{
 			Debug.Log("Already attacking melee");
 			return;
@@ -114,7 +114,7 @@ public class WeaponMeleeBaton : WeaponMeleeSwinging
 		bool isCrouching = (_playerMovementStateMachineController.CurrentPlayerMovementStateType == PlayerMovementStateTypes.PlayerIdleCrouhcing ||
 						   _playerMovementStateMachineController.CurrentPlayerMovementStateType == PlayerMovementStateTypes.PlayerWalkingCrouching);
 
-		_isAbleToStrangle = _npcDetected && isCrouching && !isPlayerWeaponAttacking && _NPCstateIsAllowedToStrangle;
+		_isAbleToStrangle = _npcDetected && isCrouching && !IsWeaponAttacking && _NPCstateIsAllowedToStrangle;
 
 
 
@@ -135,7 +135,7 @@ public class WeaponMeleeBaton : WeaponMeleeSwinging
 	{
 		_gameController.MakePlayerStartStranglingNPC();
 		_playerMovementStateMachineController.SetPlayerMovementState(PlayerMovementStateTypes.PlayerStranglingNPC);
-		isPlayerWeaponAttacking = true;
+		IsWeaponAttacking = true;
 		StartCoroutine(_playerWeaponAnimationController.AnimationBatonStrangle(this));
 		_playerWeaponFirstPersonRenderer.Set1stPersonStranglingObjectsToLayer("Default", WeaponHandType);
 
@@ -169,7 +169,7 @@ public class WeaponMeleeBaton : WeaponMeleeSwinging
 	{
 		_gameController.MakePlayerStopStranglingNPC();
 		_currentStranglingCoroutine = null;
-		isPlayerWeaponAttacking = false;
+		IsWeaponAttacking = false;
 		_playerWeaponFirstPersonRenderer.Set1stPersonStranglingObjectsToLayer("FirstPerson", WeaponHandType);
 		_playerMovementStateMachineController.SetPlayerMovementState(PlayerMovementStateTypes.PlayerIdleStanding);
 	}

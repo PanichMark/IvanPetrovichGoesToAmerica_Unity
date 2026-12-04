@@ -14,6 +14,7 @@ public class WeaponRangedTranquilizer : WeaponRangedAbstract
 	public override float WeaponRange => 100;
 	public override bool LeavesBulletHole => false;
 	protected override float _waitForAmmoRefill => 1.875f;
+	public override int NPCmagazineAmmoMax => 5;
 
 	public override float TimeBetweenAbilityToAttack => throw new System.NotImplementedException();
 
@@ -25,7 +26,7 @@ public class WeaponRangedTranquilizer : WeaponRangedAbstract
 	private GameObject _dart1stPerson;
 	private GameObject _dart3rdPerson;
 
-	protected override void InitializeWeaponRanged()
+	protected override void InitializeWeaponRangedPlayer()
 	{
 		_loadingGate1stPerson = FirstPersonWeaponModelInstance.transform.Find("LoadingGate").gameObject;
 		_loadingGate3rdPerson = ThirdPersonWeaponModelInstance.transform.Find("LoadingGate").gameObject;
@@ -34,6 +35,11 @@ public class WeaponRangedTranquilizer : WeaponRangedAbstract
 
 		_dart1stPerson = _loadingGate1stPerson.transform.Find("Dart").gameObject;
 		_dart3rdPerson = _loadingGate3rdPerson.transform.Find("Dart").gameObject;
+	}
+
+	protected override void InitializeWeaponRangedNPC()
+	{
+
 	}
 
 	public override IEnumerator ReloadWeaponPlayer(bool isSecondAnimation)

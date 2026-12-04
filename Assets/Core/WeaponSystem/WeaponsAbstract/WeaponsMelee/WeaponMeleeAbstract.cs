@@ -25,7 +25,7 @@ public abstract class WeaponMeleeAbstract : WeaponAbstract
 
 	public override void WeaponPlayerAttack()
 	{
-		if (isPlayerWeaponAttacking)
+		if (IsWeaponAttacking)
 		{
 			Debug.Log("Already attacking melee");
 			return;
@@ -33,12 +33,12 @@ public abstract class WeaponMeleeAbstract : WeaponAbstract
 
 		if (IsWeaponAuto)
 		{
-			isPlayerWeaponAttacking = true;
+			IsWeaponAttacking = true;
 			StartAutoAttackingWeaponPlayer();
 		}
 		else
 		{
-			isPlayerWeaponAttacking = true;
+			IsWeaponAttacking = true;
 			StartCoroutine(SingleMeleeWeaponAttack());
 		}
 	}
@@ -66,7 +66,7 @@ public abstract class WeaponMeleeAbstract : WeaponAbstract
 
 			if (IsWeaponAuto == true)
 			{
-				isPlayerWeaponAttacking = false;
+				IsWeaponAttacking = false;
 			}
 
 			StopCoroutine(_currentWeaponPlayerAutoAttackCourutine);
@@ -113,7 +113,7 @@ public abstract class WeaponMeleeAbstract : WeaponAbstract
 
 		if (IsWeaponAuto == false)
 		{
-			isPlayerWeaponAttacking = false;
+			IsWeaponAttacking = false;
 		}
 
 		_currentWeaponPlayerMeleeAttackRoutine = null;

@@ -13,7 +13,7 @@ public class WeaponRangedRevolver : WeaponRangedAbstract
 
 	[SerializeField] protected AudioClip _weaponSoundCartridgeEject;
 	[SerializeField] protected AudioClip _weaponSoundCartridgeInsert;
-
+	public override int NPCmagazineAmmoMax => 5;
 	protected override float _waitForAmmoRefill => _waitForAmmoRefillRevolver;
 
 	public override bool IsReloadingAnimationSingle => false;
@@ -38,7 +38,7 @@ public class WeaponRangedRevolver : WeaponRangedAbstract
 
 	public override float TimeBetweenAbilityToAttack => throw new System.NotImplementedException();
 
-	protected override void InitializeWeaponRanged()
+	protected override void InitializeWeaponRangedPlayer()
 	{
 		_revolver1stPersonGunMesh = FirstPersonWeaponModelInstance.transform.Find("Gun").GetComponent<SkinnedMeshRenderer>();
 		_revolver3rdPersonGunMesh = ThirdPersonWeaponModelInstance.transform.Find("Gun").GetComponent<SkinnedMeshRenderer>();
@@ -50,11 +50,25 @@ public class WeaponRangedRevolver : WeaponRangedAbstract
 
 		for (int i = 0; i < PlayerMagazineAmmoMax; i++)
 		{
-			_bullets3rdPerson[i] = _cartridge3rdPerson.transform.Find($"Bullet{i + 1}").gameObject;
 			_bullets1stPerson[i] = _cartridge1stPerson.transform.Find($"Bullet{i + 1}").gameObject;
+			_bullets3rdPerson[i] = _cartridge3rdPerson.transform.Find($"Bullet{i + 1}").gameObject;
+
 		}
 
-		ReapplyCartridgePosition();
+		ReapplyCartridgePositionPlayer();
+	}
+
+	protected override void InitializeWeaponRangedNPC()
+	{
+		_revolver3rdPersonGunMesh = gameObject.transform.Find("Gun").GetComponent<SkinnedMeshRenderer>();
+		_cartridge3rdPerson = gameObject.transform.Find("Cartridge").gameObject;
+		_cartridgeOriginalPosition = _cartridge3rdPerson.transform.localPosition;
+
+		for (int i = 0; i < NPCmagazineAmmoMax; i++)
+		{
+			_bullets3rdPerson[i] = _cartridge3rdPerson.transform.Find($"Bullet{i + 1}").gameObject;
+		}
+
 	}
 
 	public override void OnHideWeaponPlayer()
@@ -71,11 +85,13 @@ public class WeaponRangedRevolver : WeaponRangedAbstract
 		_playerCameraController.ApplyWeaponRecoilSingle(2, 0.02f, 0.08f);
 	}
 
-	private void ReapplyCartridgePosition()
+	private void ReapplyCartridgePositionPlayer()
 	{
 		if (PlayerMagazineAmmoCurrent == 0)
 		{
+
 			_cartridge1stPerson.SetActive(false);
+			
 			_cartridge3rdPerson.SetActive(false);
 			return;
 		}
@@ -84,7 +100,9 @@ public class WeaponRangedRevolver : WeaponRangedAbstract
 
 		if (CartgridgeSlidingStep > 0)
 		{
+			
 			_cartridge1stPerson.transform.localPosition += new Vector3(0.025f * (CartgridgeSlidingStep), 0, 0);
+			
 			_cartridge3rdPerson.transform.localPosition += new Vector3(0.025f * (CartgridgeSlidingStep), 0, 0);
 
 			for (int i = 0; i <= CartgridgeSlidingStep; i++)
@@ -97,29 +115,54 @@ public class WeaponRangedRevolver : WeaponRangedAbstract
 
 	private void HideUsedHarmonicaBullet()
 	{
+		if (_isWeaponPlayer)
+		{
+			_bullets1stPerson[CartgridgeSlidingStep].SetActive(false);
+		}
 		_bullets3rdPerson[CartgridgeSlidingStep].SetActive(false);
-		_bullets1stPerson[CartgridgeSlidingStep].SetActive(false);
 
-		_cartridge1stPerson.transform.localPosition += new Vector3(0.025f, 0, 0);
+		if (_isWeaponPlayer)
+		{
+			_cartridge1stPerson.transform.localPosition += new Vector3(0.025f, 0, 0);
+		}
 		_cartridge3rdPerson.transform.localPosition += new Vector3(0.025f, 0, 0);
 
 		CartgridgeSlidingStep++;
 
-		if (PlayerMagazineAmmoCurrent == 0)
+		if (_isWeaponPlayer)
 		{
-			EjectCartridge();
+			if (PlayerMagazineAmmoCurrent == 0)
+			{
+				EjectCartridge();
+			}
+		}
+
+		if (_isWeaponPlayer == false)
+		{
+			if (NPCmagazineAmmoCurrent == 0)
+			{
+				EjectCartridge();
+			}
 		}
 	}
 
 	private void EjectCartridge()
 	{
-		if (_playerCameraStateMachineController.CurrentPlayerCameraStateType == PlayerCameraStateTypes.FirstPerson)
+		if (_isWeaponPlayer)
 		{
-			_ejectedCartridge = Instantiate(_cartridge1stPerson, FirstPersonWeaponModelInstance.transform);
+			if (_playerCameraStateMachineController.CurrentPlayerCameraStateType == PlayerCameraStateTypes.FirstPerson)
+			{
+				_ejectedCartridge = Instantiate(_cartridge1stPerson, FirstPersonWeaponModelInstance.transform);
+			}
+			else
+			{
+				_ejectedCartridge = Instantiate(_cartridge3rdPerson, ThirdPersonWeaponModelInstance.transform);
+			}
 		}
-		else
+		
+		if (_isWeaponPlayer == false)
 		{
-			_ejectedCartridge = Instantiate(_cartridge3rdPerson, ThirdPersonWeaponModelInstance.transform);
+			_ejectedCartridge = Instantiate(_cartridge3rdPerson, gameObject.transform);
 		}
 
 		_ejectedCartridge.layer = LayerMask.NameToLayer("Default");
@@ -131,16 +174,31 @@ public class WeaponRangedRevolver : WeaponRangedAbstract
 
 		_ejectedCartridge.transform.localPosition = _cartridgeOriginalPosition;
 		_ejectedCartridge.transform.localPosition += new Vector3(0.025f * 5, 0, 0);
-		_ejectedCartridge.transform.rotation = _cartridge1stPerson.transform.rotation;
+
+		if (_isWeaponPlayer)
+		{
+			_ejectedCartridge.transform.rotation = _cartridge1stPerson.transform.rotation;
+		}
+
+		if (_isWeaponPlayer == false)
+		{
+			_ejectedCartridge.transform.rotation = _cartridge3rdPerson.transform.rotation;
+		}
 
 		_ejectedCartridge.transform.SetParent(null);
 
-		SceneManager.MoveGameObjectToScene(_ejectedCartridge, SceneManager.GetSceneAt(1));
+		if (_isWeaponPlayer)
+		{
+			SceneManager.MoveGameObjectToScene(_ejectedCartridge, SceneManager.GetSceneAt(1));
+		}
 
 		_ejectedCartridge.AddComponent<BoxCollider>();
 		_ejectedCartridge.AddComponent<Rigidbody>();
 
-		_cartridge1stPerson.SetActive(false);
+		if (_isWeaponPlayer)
+		{
+			_cartridge1stPerson.SetActive(false);
+		}
 		_cartridge3rdPerson.SetActive(false);
 
 		_weaponAudioSource.PlayOneShot(_weaponSoundCartridgeEject);
@@ -150,20 +208,30 @@ public class WeaponRangedRevolver : WeaponRangedAbstract
 	{
 		int count = Mathf.Min(ammoToAdd, PlayerMagazineAmmoMax);
 
-		_cartridge1stPerson.SetActive(true);
+		if (_isWeaponPlayer)
+		{
+			_cartridge1stPerson.SetActive(true);
+		}
 		_cartridge3rdPerson.SetActive(true);
 
 		for (int i = 0; i < PlayerMagazineAmmoMax; i++)
 		{
+			if (_isWeaponPlayer)
+			{
+				_bullets1stPerson[i].SetActive(false);
+			}
 			_bullets3rdPerson[i].SetActive(false);
-			_bullets1stPerson[i].SetActive(false);
+			
 		}
 
 		if (count == 5)
 		{
 			for (int i = 0; i < PlayerMagazineAmmoMax; i++)
 			{
-				_bullets3rdPerson[i].SetActive(true);
+				if (_isWeaponPlayer)
+				{
+					_bullets3rdPerson[i].SetActive(true);
+				}
 				_bullets1stPerson[i].SetActive(true);
 			}
 		}
@@ -171,12 +239,18 @@ public class WeaponRangedRevolver : WeaponRangedAbstract
 		{
 			for (int i = 0; i < PlayerMagazineAmmoCurrent; i++)
 			{
-				_bullets3rdPerson[i].SetActive(true);
+				if (_isWeaponPlayer)
+				{
+					_bullets3rdPerson[i].SetActive(true);
+				}
 				_bullets1stPerson[i].SetActive(true);
 			}
 		}
 
-		_cartridge1stPerson.transform.localPosition -= new Vector3(0.025f * CartgridgeSlidingStep, 0, 0);
+		if (_isWeaponPlayer)
+		{
+			_cartridge1stPerson.transform.localPosition -= new Vector3(0.025f * CartgridgeSlidingStep, 0, 0);
+		}
 		_cartridge3rdPerson.transform.localPosition -= new Vector3(0.025f * CartgridgeSlidingStep, 0, 0);
 
 		CartgridgeSlidingStep = 0;
@@ -254,7 +328,10 @@ public class WeaponRangedRevolver : WeaponRangedAbstract
 				float openT = Mathf.Clamp01(cycleT / 0.5f);
 				float weight = Mathf.Lerp(0f, 100f, openT);
 
-				_revolver1stPersonGunMesh.SetBlendShapeWeight(shapeIndex, weight);
+				if (_isWeaponPlayer)
+				{
+					_revolver1stPersonGunMesh.SetBlendShapeWeight(shapeIndex, weight);
+				}
 				_revolver3rdPersonGunMesh.SetBlendShapeWeight(shapeIndex, weight);
 			}
 			else // Если во второй половине (от 0.5 до 1) — закрываем
@@ -263,7 +340,10 @@ public class WeaponRangedRevolver : WeaponRangedAbstract
 				float closeT = Mathf.Clamp01((cycleT - 0.5f) / 0.5f);
 				float weight = Mathf.Lerp(100f, 0f, closeT);
 
-				_revolver1stPersonGunMesh.SetBlendShapeWeight(shapeIndex, weight);
+				if (_isWeaponPlayer)
+				{
+					_revolver1stPersonGunMesh.SetBlendShapeWeight(shapeIndex, weight);
+				}
 				_revolver3rdPersonGunMesh.SetBlendShapeWeight(shapeIndex, weight);
 			}
 
@@ -273,7 +353,10 @@ public class WeaponRangedRevolver : WeaponRangedAbstract
 
 		// Гарантированное обнуление веса после завершения корутины,
 		// чтобы избежать расхождений из-за точности чисел с плавающей запятой.
-		_revolver1stPersonGunMesh.SetBlendShapeWeight(shapeIndex, 0f);
+		if (_isWeaponPlayer)
+		{
+			_revolver1stPersonGunMesh.SetBlendShapeWeight(shapeIndex, 0f);
+		}
 		_revolver3rdPersonGunMesh.SetBlendShapeWeight(shapeIndex, 0f);
 	}
 

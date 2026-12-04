@@ -40,7 +40,7 @@ public class WeaponEugenicTeslaShock : WeaponEugenicAbstract
 			if (!IsWeaponPlayerAutoAttacking)
 			{
 				
-				isPlayerWeaponAttacking = false;
+				IsWeaponAttacking = false;
 				
 
 				//Debug.Log("STOP!!!");
@@ -54,7 +54,7 @@ public class WeaponEugenicTeslaShock : WeaponEugenicAbstract
 				IsWeaponPlayerAutoAttacking = false;
 
 
-				isPlayerWeaponAttacking = false;
+				IsWeaponAttacking = false;
 				
 
 				//Debug.Log("STOP AMAN!!!!!!");

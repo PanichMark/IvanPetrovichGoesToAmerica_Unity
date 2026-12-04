@@ -14,7 +14,7 @@ public class WeaponRangedRepeatingHandgun : WeaponRangedAbstract
 	public override PlayerWeaponNames WeaponName => throw new System.NotImplementedException();
 
 	public override WeaponTypes WeaponType => throw new System.NotImplementedException();
-
+	public override int NPCmagazineAmmoMax => 3;
 
 	public override bool IsWeaponAuto => throw new System.NotImplementedException();
 
@@ -28,8 +28,12 @@ public class WeaponRangedRepeatingHandgun : WeaponRangedAbstract
 	{
 		throw new System.NotImplementedException();
 	}
+	protected override void InitializeWeaponRangedNPC()
+	{
 
-	protected override void InitializeWeaponRanged()
+	}
+
+	protected override void InitializeWeaponRangedPlayer()
 	{
 		throw new System.NotImplementedException();
 	}

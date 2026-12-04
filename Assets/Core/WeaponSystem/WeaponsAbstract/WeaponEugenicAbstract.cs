@@ -42,7 +42,7 @@ public abstract class WeaponEugenicAbstract : WeaponAbstract
 	{
 		if (_playerResourcesManaManager.CurrentPlayerMana >= ManaCost)
 		{
-			if (isPlayerWeaponAttacking)
+			if (IsWeaponAttacking)
 			{
 				Debug.Log("Already attacking eugenic");
 				return;
@@ -50,12 +50,12 @@ public abstract class WeaponEugenicAbstract : WeaponAbstract
 
 			if (IsWeaponAuto)
 			{
-				isPlayerWeaponAttacking = true;
+				IsWeaponAttacking = true;
 				StartAutoAttackingWeaponPlayer();
 			}
 			else
 			{
-				isPlayerWeaponAttacking = true;
+				IsWeaponAttacking = true;
 				StartCoroutine(SingleEugenicAttack());
 			}
 		}
@@ -84,7 +84,7 @@ public abstract class WeaponEugenicAbstract : WeaponAbstract
 		{
 			StartCoroutine(StopEugenucAudioWithDelay());
 			//TurnEugenicVFXOff();
-			isPlayerWeaponAttacking = false;
+			IsWeaponAttacking = false;
 			StopCoroutine(_currentWeaponPlayerAutoAttackCourutine);
 			_currentWeaponPlayerAutoAttackCourutine = null;
 		}

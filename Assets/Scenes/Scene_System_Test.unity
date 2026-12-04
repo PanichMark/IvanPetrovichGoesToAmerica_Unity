@@ -2266,6 +2266,10 @@ PrefabInstance:
       propertyPath: _NPCweaponGive
       value: 
       objectReference: {fileID: 7671444612388554007, guid: 48f3f5cecef2a2f4cb18554aff09ef4e, type: 3}
+    - target: {fileID: 7261340884942941246, guid: 801157ed5966a994aa173cb627b5930c, type: 3}
+      propertyPath: _attackCooldown
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 7624668447508454059, guid: 801157ed5966a994aa173cb627b5930c, type: 3}
       propertyPath: m_Name
       value: NPC_Aggresive_Bandit
@@ -3506,6 +3510,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 976929875376653909, guid: e7a68d6fcdbdfaf4ab6b4bbe49102c5f, type: 3}
     - target: {fileID: 7261340884942941246, guid: 801157ed5966a994aa173cb627b5930c, type: 3}
+      propertyPath: _attackCooldown
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 7261340884942941246, guid: 801157ed5966a994aa173cb627b5930c, type: 3}
       propertyPath: _weaponHandType
       value: 1
       objectReference: {fileID: 0}
@@ -3817,6 +3825,10 @@ PrefabInstance:
       propertyPath: _NPCweaponGive
       value: 
       objectReference: {fileID: 304398113074433935, guid: c3a2a78163644af4bacef565e117dcf0, type: 3}
+    - target: {fileID: 7261340884942941246, guid: 12a052e76e1e93a4dba854ff72171377, type: 3}
+      propertyPath: _attackCooldown
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 7261340884942941246, guid: 12a052e76e1e93a4dba854ff72171377, type: 3}
       propertyPath: _weaponHandType
       value: 0
@@ -21536,6 +21548,10 @@ PrefabInstance:
       propertyPath: _NPCweaponGive
       value: 
       objectReference: {fileID: 686567200996072747, guid: 070f664d06b7d7842972ae245d5f6d8b, type: 3}
+    - target: {fileID: 7261340884942941246, guid: de34cea39613db648861f82b9fb4a137, type: 3}
+      propertyPath: _attackCooldown
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 7261340884942941246, guid: de34cea39613db648861f82b9fb4a137, type: 3}
       propertyPath: _weaponRestingSlotType
       value: 1

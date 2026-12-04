@@ -264,7 +264,7 @@ public class WeaponSpecialCrossbow : WeaponAbstract
 
 	private IEnumerator PerformCrossbowShoot(Vector3 point, RaycastHit hit)
 	{
-		isPlayerWeaponAttacking = true;
+		IsWeaponAttacking = true;
 
 		_weaponAudioSource.PlayOneShot(_weaponSoundReelRope);
 
@@ -510,7 +510,7 @@ public class WeaponSpecialCrossbow : WeaponAbstract
 	{
 		if (_isCrossbowAttacking)
 		{
-			isPlayerWeaponAttacking = false;
+			IsWeaponAttacking = false;
 			Debug.Log("STOP ATTACKING");
 			// Возвращаем физические объекты к их родителям
 			_projectile1stPerson.transform.SetParent(_projectileParent1stPerson);

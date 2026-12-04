@@ -207,8 +207,6 @@ ServiceLocator.Register<PlayerMoneyController>(PlayerResourcesMoneyManager);
 
 		ServiceLocator.Register(ServiceLocatorAudioSourcesEnum.PlayerAudioVoice, PlayerAudioVoice);
 ServiceLocator.Register(ServiceLocatorAudioSourcesEnum.PlayerAudioMovement, PlayerAudioMovement);
-ServiceLocator.Register(ServiceLocatorAudioSourcesEnum.PlayerAudioWeaponRight, PlayerAudioWeaponRight);
-ServiceLocator.Register(ServiceLocatorAudioSourcesEnum.PlayerAudioWeaponLeft, PlayerAudioWeaponLeft);
 
 	ServiceLocator.Register(ServiceLocatorPlayerGameObjectsEnum.Player, _gameObjectPlayer);
 	ServiceLocator.Register(ServiceLocatorPlayerGameObjectsEnum.PlayerEyes, _gameobjectPlayerEyesLookAt);

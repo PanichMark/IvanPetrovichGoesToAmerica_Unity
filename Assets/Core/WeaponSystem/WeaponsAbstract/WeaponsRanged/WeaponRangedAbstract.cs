@@ -1,6 +1,5 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -10,7 +9,7 @@ public abstract class WeaponRangedAbstract : WeaponAbstract
 
 	public Transform WeaponRangedShootPoint {  get; protected set; }
 	protected PlayerCameraStateMachineController _playerCameraStateMachineController;
-	protected Coroutine _currentWeaponPlayerShootRoutine;
+	protected Coroutine _currentWeaponShootRoutine;
 
 	public abstract float WeaponRange { get; }
 	protected HUDweaponsController _HUDweaponsController;
@@ -31,7 +30,7 @@ public abstract class WeaponRangedAbstract : WeaponAbstract
 	public int PlayerAmmoMax => _playerResourcesAmmoManager.AmmoDictionary[PlayerWeaponAmmoType].AmmoMax;
 
 	public int NPCmagazineAmmoCurrent { get; protected set; }
-	public int NPCmagazineAmmoMax { get; protected set; }
+	public abstract int NPCmagazineAmmoMax { get; }
 
 	protected ObjectPoolWeaponController _bulletHoleManager;
 	protected PlayerCameraController _playerCameraController;
@@ -50,16 +49,19 @@ public abstract class WeaponRangedAbstract : WeaponAbstract
 		
 		_bulletHoleManager = ServiceLocator.Resolve<ObjectPoolWeaponController>();
 
-		InitializeWeaponRanged();
+		InitializeWeaponRangedPlayer();
 	}
 
 	public override void InitializeWeaponNPC(Transform NPCweaponRangedShootPoint)
 	{
+		NPCmagazineAmmoCurrent = NPCmagazineAmmoMax;
 		//Debug.Log("INITIALIZE!!!");
 		WeaponRangedShootPoint = NPCweaponRangedShootPoint;
 		_bulletHoleManager = ServiceLocator.Resolve<ObjectPoolWeaponController>();
 		//Debug.Log(_bulletHoleManager);
 		_VFXmuzzleFlashEffect3rdPerson = gameObject.transform.Find("VFX")?.gameObject;
+
+		InitializeWeaponRangedNPC();
 	}
 
 	public override void WeaponPlayerAttack()
@@ -77,12 +79,12 @@ public abstract class WeaponRangedAbstract : WeaponAbstract
 
 		if (IsWeaponAuto)
 		{
-			isPlayerWeaponAttacking = true;
+			IsWeaponAttacking = true;
 			StartAutoAttackingWeaponPlayer();
 		}
 		else
 		{
-			isPlayerWeaponAttacking = true;
+			IsWeaponAttacking = true;
 			StartCoroutine(ShootRangedWeaponPlayer(_weaponDamage));
 		}
 	}
@@ -139,7 +141,7 @@ public abstract class WeaponRangedAbstract : WeaponAbstract
 
 		if (IsWeaponAuto == true)
 		{
-			isPlayerWeaponAttacking = false;
+			IsWeaponAttacking = false;
 		}
 
 		_currentWeaponPlayerAutoAttackCourutine = null;
@@ -152,23 +154,41 @@ public abstract class WeaponRangedAbstract : WeaponAbstract
 
 	public override void WeaponNPCattack()
 	{
-		if (NPCmagazineAmmoCurrent <= 0)
+		//Debug.Log(NPCmagazineAmmoCurrent);
+		if (NPCmagazineAmmoCurrent > 0)
 		{
-			ShootRangedWeaponNPC(_weaponDamage);
+			IsWeaponAttacking = true;
+			StartCoroutine(ShootRangedWeaponNPC(_weaponDamage));
+			//Debug.Log("TRY COURUTINE");
 		}
 		else
 		{
 			ReloadWeaponNPC();
+		
 		}
 	}
 
-	protected void ShootRangedWeaponNPC(float weaponDamage)
+	protected IEnumerator ShootRangedWeaponNPC(float weaponDamage)
 	{
-		//_weaponAudioSource.PlayOneShot(_weaponSoundAttack);
+		Debug.Log("SHOOT NPC" + WeaponNameSystem + NPCmagazineAmmoCurrent);
+
+		_weaponAudioSource.PlayOneShot(_weaponSoundAttack);
 
 		ShootRaycasts(weaponDamage, false);
 
+		_weaponAudioSource.PlayOneShot(_weaponSoundAttack);
+
+		StartCoroutine(ShowMuzzleVFX());
+
 		NPCmagazineAmmoCurrent--;
+
+		StartCoroutine(OnSpecificShootMechanics());
+
+		//_currentWeaponShootRoutine = StartCoroutine(_playerWeaponAnimationController.WeaponPalmAttackAnimation(this));
+		yield return _currentWeaponShootRoutine;
+		_currentWeaponShootRoutine = null;
+
+		IsWeaponAttacking = false;
 	}
 
 	protected IEnumerator ShootRangedWeaponPlayer(float weaponDamage)
@@ -191,13 +211,13 @@ public abstract class WeaponRangedAbstract : WeaponAbstract
 		ApplyWeaponRecoil();
 		_playerResourcesAmmoManager.NotifyMagazineAmmoChanged(WeaponName, PlayerWeaponAmmoType, PlayerMagazineAmmoCurrent);
 
-		_currentWeaponPlayerShootRoutine = StartCoroutine(_playerWeaponAnimationController.WeaponPalmAttackAnimation(this));
-		yield return _currentWeaponPlayerShootRoutine;
-		_currentWeaponPlayerShootRoutine = null;
+		_currentWeaponShootRoutine = StartCoroutine(_playerWeaponAnimationController.WeaponPalmAttackAnimation(this));
+		yield return _currentWeaponShootRoutine;
+		_currentWeaponShootRoutine = null;
 
 		if (IsWeaponAuto == false)
 		{
-			isPlayerWeaponAttacking = false;
+			IsWeaponAttacking = false;
 		}
 	}
 
@@ -411,14 +431,14 @@ public abstract class WeaponRangedAbstract : WeaponAbstract
 
 	public void Reload()
 	{
-		if (_currentWeaponPlayerShootRoutine != null)
+		if (_currentWeaponShootRoutine != null)
 		{
 			Debug.Log("Can't reload during shooting");
 			return;
 		}
 		if (WeaponHandType == WeaponHandType.Right && _playerWeaponController.LeftHandWeapon != null)
 		{
-			if (_playerWeaponController.LeftHandWeaponComponent.isPlayerWeaponAttacking)
+			if (_playerWeaponController.LeftHandWeaponComponent.IsWeaponAttacking)
 			{
 				Debug.Log("Can't reload during another weapon attacking");
 				return;
@@ -426,7 +446,7 @@ public abstract class WeaponRangedAbstract : WeaponAbstract
 		}
 		if (WeaponHandType == WeaponHandType.Left && _playerWeaponController.RightHandWeapon != null)
 		{
-			if (_playerWeaponController.RightHandWeaponComponent.isPlayerWeaponAttacking)
+			if (_playerWeaponController.RightHandWeaponComponent.IsWeaponAttacking)
 			{
 				Debug.Log("Can't reload during another weapon attacking");
 				return;
@@ -457,7 +477,8 @@ public abstract class WeaponRangedAbstract : WeaponAbstract
 		_isNPCreloading = true;
 	}
 
-	protected abstract void InitializeWeaponRanged();
+	protected abstract void InitializeWeaponRangedPlayer();
+	protected abstract void InitializeWeaponRangedNPC();
 
 	protected virtual void ApplyWeaponRecoil()
 	{

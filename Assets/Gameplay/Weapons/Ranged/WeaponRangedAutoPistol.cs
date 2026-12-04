@@ -10,11 +10,13 @@ public class WeaponRangedAutoPistol : WeaponRangedAbstract
 	protected override float _waitForAmmoRefill => 3.25f;
 	public override float WeaponAttackSpeedRate => 0.133f;
 	public override bool IsWeaponAuto => true;
+
 	public override float WeaponRange => 30f;
 	public override bool LeavesBulletHole => true;
 	public override bool IsReloadingAnimationSingle => true;
 
 	public override float TimeBetweenAbilityToAttack => throw new System.NotImplementedException();
+	public override int NPCmagazineAmmoMax => 20;
 
 	private SkinnedMeshRenderer _bergmann1stPersonGunMesh;
 	private SkinnedMeshRenderer _bergmann3rdPersonGunMesh;
@@ -31,7 +33,7 @@ public class WeaponRangedAutoPistol : WeaponRangedAbstract
 	private GameObject _magazine1stPersonNew;
 	private GameObject _magazine3rdPersonNew;
 
-	protected override void InitializeWeaponRanged()
+	protected override void InitializeWeaponRangedPlayer()
 	{
 		_bergmann1stPersonGunMesh = FirstPersonWeaponModelInstance.transform.Find("Weapon_Ranged_BergmannBayard_Gun").GetComponent<SkinnedMeshRenderer>();
 		_bergmann3rdPersonGunMesh = ThirdPersonWeaponModelInstance.transform.Find("Weapon_Ranged_BergmannBayard_Gun").GetComponent<SkinnedMeshRenderer>();
@@ -46,6 +48,11 @@ public class WeaponRangedAutoPistol : WeaponRangedAbstract
 
 		_playerCameraStateMachineController.OnFirstPersonCameraState += ShowMagazine1stPersonNewVisibility;
 		_playerCameraStateMachineController.OnThirdPersonCameraState += HideMagazine1stPersonNewVisibility;
+	}
+
+	protected override void InitializeWeaponRangedNPC()
+	{
+
 	}
 
 	private void ShowMagazine1stPersonNewVisibility()
@@ -279,4 +286,6 @@ public class WeaponRangedAutoPistol : WeaponRangedAbstract
 	{
 		throw new System.NotImplementedException();
 	}
+
+
 }

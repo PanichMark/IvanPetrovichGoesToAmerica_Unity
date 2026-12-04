@@ -43,7 +43,7 @@ public class WeaponSpecialMonocular : WeaponAbstract
 
 	public override void WeaponPlayerAttack()
 	{
-		if (isPlayerWeaponAttacking)
+		if (IsWeaponAttacking)
 		{
 			return;
 		}
@@ -56,7 +56,7 @@ public class WeaponSpecialMonocular : WeaponAbstract
 	{
 		_canvasHUDmonocular.SetActive(true);
 
-		isPlayerWeaponAttacking = true;
+		IsWeaponAttacking = true;
 
 		if (_seethroughSceneObjectsRegistrator != null && _seethroughSceneObjectsRegistrator.SeethroughSceneObject.Count > 0)
 		{
@@ -102,7 +102,7 @@ public class WeaponSpecialMonocular : WeaponAbstract
 		}
 
 		_canvasHUDmonocular.SetActive(false);
-		isPlayerWeaponAttacking = false;
+		IsWeaponAttacking = false;
 
 		//_currentWeaponPlayerMeleeAttackRoutine = null;
 	}
@@ -143,7 +143,7 @@ public class WeaponSpecialMonocular : WeaponAbstract
 			StopCoroutine(_monocularAttackScopeCoroutine);
 		}
 
-		isPlayerWeaponAttacking = false;
+		IsWeaponAttacking = false;
 		_playerWeaponAnimationController.OnHideMonocular(WeaponHandType);
 		_canvasHUDmonocular.SetActive(false);
 	}

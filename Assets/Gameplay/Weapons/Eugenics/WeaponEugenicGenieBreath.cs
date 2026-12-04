@@ -78,7 +78,7 @@ public class WeaponEugenicGenieBreath : WeaponEugenicAbstract
 
 			if (IsWeaponAuto == false)
 			{
-				isPlayerWeaponAttacking = false;
+				IsWeaponAttacking = false;
 			}
 
 			StartCoroutine(AnimateAndDestroyVFX());
@@ -120,7 +120,7 @@ public class WeaponEugenicGenieBreath : WeaponEugenicAbstract
 
 		yield return _currentWeaponPlayerEugenicAttackRoutine;
 
-		isPlayerWeaponAttacking = false;
+		IsWeaponAttacking = false;
 	}
 
 	private IEnumerator AnimateAndDestroyVFX()

@@ -18,6 +18,7 @@ public class WeaponRangedShotgun : WeaponRangedAbstract
 	private GameObject _shotgunBarrel1stPerson;
 	private GameObject _shotgunBarrel3rdPerson;
 	public override float WeaponRange => 15f;
+	public override int NPCmagazineAmmoMax => 2;
 
 	public override bool LeavesBulletHole => true;
 
@@ -32,7 +33,7 @@ public class WeaponRangedShotgun : WeaponRangedAbstract
 	private float _spreadAngle = 7f;
 
 
-	protected override void InitializeWeaponRanged()
+	protected override void InitializeWeaponRangedPlayer()
 	{
 		_shotgunBarrel1stPerson = FirstPersonWeaponModelInstance.transform.Find("Barrel").gameObject;
 		_shotgunBarrel3rdPerson = ThirdPersonWeaponModelInstance.transform.Find("Barrel").gameObject;
@@ -41,6 +42,11 @@ public class WeaponRangedShotgun : WeaponRangedAbstract
 		_shellLeft1stPerson = _shotgunBarrel1stPerson.transform.Find("ShellLeft").gameObject;
 		_shellRight3rdPerson = _shotgunBarrel3rdPerson.transform.Find("ShellRight").gameObject;
 		_shellLeft3rdPerson = _shotgunBarrel3rdPerson.transform.Find("ShellLeft").gameObject;
+	}
+
+	protected override void InitializeWeaponRangedNPC()
+	{
+
 	}
 
 	public override void OnHideWeaponPlayer()

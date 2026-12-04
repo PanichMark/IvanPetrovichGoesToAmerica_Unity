@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System.Collections;
+using UnityEngine;
 
 public class NPCweaponController : MonoBehaviour
 {
@@ -17,6 +18,9 @@ public class NPCweaponController : MonoBehaviour
 	private Transform _NPCweaponAttackPoint;
 	private bool _isWeaponEquipped;
 	private bool _wasWeaponDropped;
+	private bool _isAttacking;
+	private bool _isReloading;
+	private Coroutine _currentWeaponAttackLoopRoutuine;
 
 	public delegate void WeaponEquipHandler(NPCweaponSlotTypes slotType, WeaponHandType handType, WeaponAbstract weaponType);
 	public event WeaponEquipHandler OnWeaponEquipBegin;
@@ -112,6 +116,14 @@ public class NPCweaponController : MonoBehaviour
 				}
 			}
 		}
+
+		if (newNPCstateType == NPCstateTypes.Attacking)
+		{
+			if (_isAttacking == false)
+			{
+				StartAttackWeapon();
+			}
+		}
 	}
 
 	private void EqiupWeaponBegin()
@@ -119,9 +131,6 @@ public class NPCweaponController : MonoBehaviour
 		_isWeaponEquipped = true;
 
 		OnWeaponEquipBegin(_weaponRestingSlotType, _weaponHandType, _NPCweaponComponent);
-
-		
-
 	}
 
 	public void EquipWeaponEnded()
@@ -137,26 +146,41 @@ public class NPCweaponController : MonoBehaviour
 	}
 
 
-	private void UnequipWeapon()
+	private void StartAttackWeapon()
 	{
-		_isWeaponEquipped = false;
-	}
+		//Debug.Log("START!!!");
 
-	private void AttackWeapon()
-	{
-		_NPCweaponComponent.WeaponNPCattack();
-	}
-
-	private float _timer;
-
-	private void Update()
-	{
-		_timer += Time.deltaTime;
-
-		if (_timer >= 1f)
+		if (_currentWeaponAttackLoopRoutuine == null)
 		{
-			_timer = 0f;
-			_NPCweaponComponent.WeaponNPCattack();
+			_currentWeaponAttackLoopRoutuine = StartCoroutine(WeaponLoopAttackRoutuine());
+		}
+	}
+
+	private void StopAttackWeapon()
+	{
+		if (_currentWeaponAttackLoopRoutuine != null)
+		{
+			
+			StopCoroutine(_currentWeaponAttackLoopRoutuine);
+			_currentWeaponAttackLoopRoutuine = null;
+		}
+	}
+
+	private IEnumerator WeaponLoopAttackRoutuine()
+	{
+		while (true)
+		{
+			//
+			//Debug.Log("START CORUTUINE!!!!");
+
+			if (_NPCweaponComponent.IsWeaponAttacking == false)
+			{
+				_NPCweaponComponent.WeaponNPCattack();
+			}
+
+			yield return new WaitForSeconds(_attackCooldown);
+
+			yield return null;
 		}
 	}
 

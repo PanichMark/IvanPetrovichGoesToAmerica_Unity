@@ -32,7 +32,7 @@ public abstract class WeaponAbstract : MonoBehaviour
 	protected PlayerWeaponController _playerWeaponController;
 	protected PlayerWeaponAnimationController _playerWeaponAnimationController;
 	protected AudioSource _weaponAudioSource;
-	public bool isPlayerWeaponAttacking { get; protected set; }
+	public bool IsWeaponAttacking { get; protected set; }
 
 	public WeaponHandType WeaponHandType { get; private set; }
 
@@ -51,6 +51,7 @@ public abstract class WeaponAbstract : MonoBehaviour
 	protected GameObject _thirdPersonRightHandWeaponSlotGameObject;
 	protected Transform _thirdPersonRightHandWeaponSlotTransform;
 
+	protected bool _isWeaponPlayer;
 	public abstract void WeaponPlayerAttack();
 	public abstract void StartAutoAttackingWeaponPlayer();
 	public abstract void StopAutoAttackingWeaponPlayer();
@@ -71,6 +72,8 @@ public abstract class WeaponAbstract : MonoBehaviour
 
 	public void InstantiateWeaponPlayer(PlayerWeaponController playerWeaponController, WeaponHandType handType)
 	{
+		_isWeaponPlayer = true;
+
 		_weaponUserCollider = ServiceLocator.Resolve(ServiceLocatorPlayerGameObjectsEnum.Player).GetComponent<Collider>();
 
 		_layersToDamage = LayerMask.GetMask("Default", "Outline", "HitboxBody_Organism", "HitboxBody_Robot", "HitboxHead_Organism", "HitboxHead_Robot");
@@ -116,14 +119,7 @@ public abstract class WeaponAbstract : MonoBehaviour
 		ThirdPersonWeaponModelInstance.transform.localPosition = Vector3.zero;
 		ThirdPersonWeaponModelInstance.transform.localRotation = Quaternion.identity;
 
-		if (WeaponHandType == WeaponHandType.Right)
-		{
-			_weaponAudioSource = ServiceLocator.Resolve(ServiceLocatorAudioSourcesEnum.PlayerAudioWeaponRight);
-		}
-		else
-		{
-			_weaponAudioSource = ServiceLocator.Resolve(ServiceLocatorAudioSourcesEnum.PlayerAudioWeaponLeft);
-		}
+		_weaponAudioSource = ThirdPersonWeaponModelInstance.GetComponent<AudioSource>();
 
 		_playerWeaponAnimationController = ServiceLocator.Resolve<PlayerWeaponAnimationController>();
 
@@ -159,6 +155,8 @@ public abstract class WeaponAbstract : MonoBehaviour
 	public void InstantiateWeaponNPC(Transform NPCweaponSlotTransform, Transform NPCweaponAttackPoint, WeaponHandType weaponHandType)
 	{
 		WeaponHandType = weaponHandType;
+
+		_weaponAudioSource = GetComponent<AudioSource>();
 
 		_weaponUserCollider = GetComponent<Collider>();
 
@@ -233,9 +231,5 @@ public abstract class WeaponAbstract : MonoBehaviour
 		}
 
 		//Destroy(gameObject);
-	}
-
-	public virtual void DetroyInspectedWeapon()
-	{
 	}
 }

@@ -26,7 +26,7 @@ public class WeaponMeleeSwinging : WeaponMeleeAbstract
 	public override void WeaponPlayerAttack()
 	{
 		
-		if (isPlayerWeaponAttacking)
+		if (IsWeaponAttacking)
 		{
 			Debug.Log("Already attacking melee");
 			return;
@@ -38,7 +38,7 @@ public class WeaponMeleeSwinging : WeaponMeleeAbstract
 
 	protected override IEnumerator SingleMeleeWeaponAttack()
 	{
-		isPlayerWeaponAttacking = true;
+		IsWeaponAttacking = true;
 
 		StartCoroutine(DelayAttackSound());
 
@@ -67,7 +67,7 @@ public class WeaponMeleeSwinging : WeaponMeleeAbstract
 
 		yield return _currentWeaponPlayerMeleeAttackRoutine;
 
-		isPlayerWeaponAttacking = false;
+		IsWeaponAttacking = false;
 
 		_currentWeaponPlayerMeleeAttackRoutine = null;
 	}
