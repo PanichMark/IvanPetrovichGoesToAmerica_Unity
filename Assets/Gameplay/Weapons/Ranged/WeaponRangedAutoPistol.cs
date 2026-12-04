@@ -7,7 +7,7 @@ public class WeaponRangedAutoPistol : WeaponRangedAbstract
 	public override PlayerWeaponNames WeaponName => PlayerWeaponNames.AutoPistol;
 	public override WeaponTypes WeaponType => WeaponTypes.Ranged;
 	public override AmmoTypes PlayerWeaponAmmoType => AmmoTypes.Ammo9mm;
-	protected override float _waitForAmmoRefill => 3.25f;
+	protected override float _waitForAmmoRefillPlayer => 3.25f;
 	public override float WeaponAttackSpeedRate => 0.133f;
 	public override bool IsWeaponAuto => true;
 
@@ -17,6 +17,8 @@ public class WeaponRangedAutoPistol : WeaponRangedAbstract
 
 	public override float TimeBetweenAbilityToAttack => throw new System.NotImplementedException();
 	public override int NPCmagazineAmmoMax => 30;
+
+	protected override float _waitForAmmoRefillNPC => 3.25f;
 
 	private SkinnedMeshRenderer _bergmann1stPersonGunMesh;
 	private SkinnedMeshRenderer _bergmann3rdPersonGunMesh;
@@ -221,7 +223,7 @@ public class WeaponRangedAutoPistol : WeaponRangedAbstract
 
 		StartCoroutine(ReloadMagazineVisibility());
 
-		yield return new WaitForSeconds(_waitForAmmoRefill);
+		yield return new WaitForSeconds(_waitForAmmoRefillPlayer);
 
 		data.AmmoReserve -= ammoToAdd;
 		_playerResourcesAmmoManager.AmmoDictionary[PlayerWeaponAmmoType] = data;

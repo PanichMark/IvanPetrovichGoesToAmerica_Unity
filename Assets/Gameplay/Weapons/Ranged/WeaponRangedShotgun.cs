@@ -9,7 +9,8 @@ public class WeaponRangedShotgun : WeaponRangedAbstract
 	public override PlayerWeaponNames WeaponName => PlayerWeaponNames.Shotgun;
 	public override WeaponTypes WeaponType => WeaponTypes.Ranged;
 	public override AmmoTypes PlayerWeaponAmmoType => AmmoTypes.Ammo12gauge;
-	protected override float _waitForAmmoRefill => 3.125f;
+	protected override float _waitForAmmoRefillPlayer => 3.125f;
+	protected override float _waitForAmmoRefillNPC => 3.125f;
 	public override bool IsWeaponAuto => false;
 	public override bool IsReloadingAnimationSingle => true;
 	public override float WeaponAttackSpeedRate => 0.15f;
@@ -46,7 +47,9 @@ public class WeaponRangedShotgun : WeaponRangedAbstract
 
 	protected override void InitializeWeaponRangedNPC()
 	{
-
+		_shotgunBarrel3rdPerson = gameObject.transform.Find("Barrel").gameObject;
+		_shellRight3rdPerson = _shotgunBarrel3rdPerson.transform.Find("ShellRight").gameObject;
+		_shellLeft3rdPerson = _shotgunBarrel3rdPerson.transform.Find("ShellLeft").gameObject;
 	}
 
 	public override void OnHideWeaponPlayer()
@@ -103,6 +106,33 @@ public class WeaponRangedShotgun : WeaponRangedAbstract
 		_playerCameraController.ApplyWeaponRecoilSingle(15, 0.05f, 0.5f);
 	}
 
+	public override IEnumerator ReloadWeaponNPC()
+	{
+		//Coroutine animRoutine = StartCoroutine(_playerWeaponAnimationController.PrepareForReloadingWeapon(this, IsReloadingAnimationSingle, isSecondAnimation));
+
+		StartCoroutine(ShotgunReloadBreakActionOpen());
+
+		yield return new WaitForSeconds(_waitForAmmoRefillPlayer);
+
+		PlayerMagazineAmmoCurrent += NPCmagazineAmmoMax;
+
+		_weaponAudioSource.PlayOneShot(_weaponSoundInsertShell);
+
+		yield return new WaitForSeconds(0.1f);
+
+		_weaponAudioSource.PlayOneShot(_weaponSoundInsertShell);
+
+		_shellRight3rdPerson.SetActive(true);
+		_shellLeft3rdPerson.SetActive(true);
+
+		StartCoroutine(ShotgunReloadBreakActionClose());
+
+		//yield return animRoutine;
+
+		Debug.Log("Reloaded");
+		yield return null;
+	}
+
 	public override IEnumerator ReloadWeaponPlayer(bool isSecondAnimation)
 	{
 		int ammoToAdd = Mathf.Min(PlayerAmmoReserve, PlayerMagazineAmmoMax - PlayerMagazineAmmoCurrent);
@@ -112,7 +142,7 @@ public class WeaponRangedShotgun : WeaponRangedAbstract
 
 		StartCoroutine(ShotgunReloadBreakActionOpen());
 
-		yield return new WaitForSeconds(_waitForAmmoRefill);
+		yield return new WaitForSeconds(_waitForAmmoRefillPlayer);
 
 		data.AmmoReserve -= ammoToAdd;
 		_playerResourcesAmmoManager.AmmoDictionary[PlayerWeaponAmmoType] = data;
@@ -155,12 +185,23 @@ public class WeaponRangedShotgun : WeaponRangedAbstract
 		float duration = 0.167f;
 		float targetAngle = 75f; // Угол поворота по локальной оси X
 
-		Transform barrel1stTrans = _shotgunBarrel1stPerson.transform;
+		Transform barrel1stTrans = null;
+
+		if (_isWeaponPlayer)
+		{
+			barrel1stTrans = _shotgunBarrel1stPerson.transform;
+		}
 		Transform barrel3rdTrans = _shotgunBarrel3rdPerson.transform;
 
+		
+
 		// Сохраняем начальные повороты
-		Quaternion startRot1st = barrel1stTrans.localRotation;
+		Quaternion startRot1st = Quaternion.identity;
 		Quaternion startRot3rd = barrel3rdTrans.localRotation;
+		if (_isWeaponPlayer)
+		{
+			startRot1st = barrel1stTrans.localRotation;
+		}
 
 		// Вычисляем целевой поворот
 		Quaternion endRot1st = startRot1st * Quaternion.Euler(targetAngle, 0f, 0f);
@@ -173,7 +214,11 @@ public class WeaponRangedShotgun : WeaponRangedAbstract
 			float t = Mathf.Clamp01(timer / duration);
 
 			// Обращаемся к .transform.localRotation
-			barrel1stTrans.localRotation = Quaternion.Lerp(startRot1st, endRot1st, t);
+			if (_isWeaponPlayer)
+			{ 
+				barrel1stTrans.localRotation = Quaternion.Lerp(startRot1st, endRot1st, t);
+			}
+
 			barrel3rdTrans.localRotation = Quaternion.Lerp(startRot3rd, endRot3rd, t);
 
 			if (timer > duration/2)
@@ -185,7 +230,10 @@ public class WeaponRangedShotgun : WeaponRangedAbstract
 			yield return null;
 		}
 
-		barrel1stTrans.localRotation = endRot1st;
+		if (_isWeaponPlayer)
+		{
+			barrel1stTrans.localRotation = endRot1st;
+		}
 		barrel3rdTrans.localRotation = endRot3rd;
 	}
 
@@ -245,7 +293,7 @@ public class WeaponRangedShotgun : WeaponRangedAbstract
 
 			_shellRight1stPerson.SetActive(false);
 
-			StartCoroutine(AddColliderDelayed(ejectedShellRight));
+			StartCoroutine(AddEjectedShellColliderDelayed(ejectedShellRight));
 
 			if (PlayerMagazineAmmoCurrent == 0)
 			{
@@ -265,7 +313,7 @@ public class WeaponRangedShotgun : WeaponRangedAbstract
 
 				_shellLeft1stPerson.SetActive(false);
 
-				StartCoroutine(AddColliderDelayed(ejectedShellLeft));
+				StartCoroutine(AddEjectedShellColliderDelayed(ejectedShellLeft));
 			}
 		}
 		else
@@ -284,7 +332,7 @@ public class WeaponRangedShotgun : WeaponRangedAbstract
 
 			_shellRight3rdPerson.SetActive(false);
 
-			StartCoroutine(AddColliderDelayed(ejectedShellRight));
+			StartCoroutine(AddEjectedShellColliderDelayed(ejectedShellRight));
 
 			if (PlayerMagazineAmmoCurrent == 0)
 			{
@@ -302,12 +350,12 @@ public class WeaponRangedShotgun : WeaponRangedAbstract
 
 				_shellLeft3rdPerson.SetActive(false);
 
-				StartCoroutine(AddColliderDelayed(ejectedShellLeft));
+				StartCoroutine(AddEjectedShellColliderDelayed(ejectedShellLeft));
 			}
 		}
 	}
 
-	private IEnumerator AddColliderDelayed(GameObject obj)
+	private IEnumerator AddEjectedShellColliderDelayed(GameObject obj)
 	{
 		yield return new WaitForSeconds(0.1f);
 		obj.AddComponent<BoxCollider>();

@@ -9,11 +9,12 @@ public class WeaponRangedTranquilizer : WeaponRangedAbstract
 	public override AmmoTypes PlayerWeaponAmmoType => AmmoTypes.AmmoTranquilizerDart;
 	public override bool IsWeaponAuto => false;
 	public override float WeaponAttackSpeedRate => 0.3f;
+	protected override float _waitForAmmoRefillNPC => 1.875f;
 
 	public override bool IsReloadingAnimationSingle => true;
 	public override float WeaponRange => 100;
 	public override bool LeavesBulletHole => false;
-	protected override float _waitForAmmoRefill => 1.875f;
+	protected override float _waitForAmmoRefillPlayer => 1.875f;
 	public override int NPCmagazineAmmoMax => 5;
 
 	public override float TimeBetweenAbilityToAttack => throw new System.NotImplementedException();
@@ -52,7 +53,7 @@ public class WeaponRangedTranquilizer : WeaponRangedAbstract
 		StartCoroutine(LoadingGateAnimation());
 		StartCoroutine(LoadTranquilizerDart());
 
-		yield return new WaitForSeconds(_waitForAmmoRefill);
+		yield return new WaitForSeconds(_waitForAmmoRefillPlayer);
 
 		data.AmmoReserve -= ammoToAdd;
 		_playerResourcesAmmoManager.AmmoDictionary[PlayerWeaponAmmoType] = data;

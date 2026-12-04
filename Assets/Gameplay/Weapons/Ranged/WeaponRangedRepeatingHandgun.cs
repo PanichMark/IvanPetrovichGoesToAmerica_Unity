@@ -15,14 +15,14 @@ public class WeaponRangedRepeatingHandgun : WeaponRangedAbstract
 
 	public override WeaponTypes WeaponType => throw new System.NotImplementedException();
 	public override int NPCmagazineAmmoMax => 3;
-
+	protected override float _waitForAmmoRefillNPC => 0;
 	public override bool IsWeaponAuto => throw new System.NotImplementedException();
 
 	public override float WeaponAttackSpeedRate => throw new System.NotImplementedException();
 
 	public override float TimeBetweenAbilityToAttack => throw new System.NotImplementedException();
 
-	protected override float _waitForAmmoRefill => throw new System.NotImplementedException();
+	protected override float _waitForAmmoRefillPlayer => throw new System.NotImplementedException();
 
 	public override IEnumerator InspectWeaponAnimation()
 	{

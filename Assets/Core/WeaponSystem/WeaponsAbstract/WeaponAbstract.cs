@@ -15,7 +15,7 @@ public abstract class WeaponAbstract : MonoBehaviour
 	[SerializeField] protected AudioClip _weaponSoundAttack;
 
 	protected Collider _weaponUserCollider;
-
+	protected GameObject _NPCuser;
 	protected int _layersToDamage;
 
 	protected int _layersOrganisms;
@@ -152,10 +152,10 @@ public abstract class WeaponAbstract : MonoBehaviour
 
 	}
 
-	public void InstantiateWeaponNPC(Transform NPCweaponSlotTransform, Transform NPCweaponAttackPoint, WeaponHandType weaponHandType)
+	public void InstantiateWeaponNPC(Transform NPCweaponSlotTransform, Transform NPCweaponAttackPoint, WeaponHandType weaponHandType, GameObject NPC)
 	{
 		WeaponHandType = weaponHandType;
-
+		_NPCuser = NPC;
 		_weaponAudioSource = GetComponent<AudioSource>();
 
 		_weaponUserCollider = GetComponent<Collider>();

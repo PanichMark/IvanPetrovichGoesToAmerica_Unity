@@ -10,11 +10,12 @@ public class WeaponRangedRevolver : WeaponRangedAbstract
 	public override bool IsWeaponAuto => false;
 	public override float WeaponAttackSpeedRate => 0.167f;
 	public override bool LeavesBulletHole => true;
+	protected override float _waitForAmmoRefillNPC => 1.2f;
 
 	[SerializeField] protected AudioClip _weaponSoundCartridgeEject;
 	[SerializeField] protected AudioClip _weaponSoundCartridgeInsert;
 	public override int NPCmagazineAmmoMax => 5;
-	protected override float _waitForAmmoRefill => _waitForAmmoRefillRevolver;
+	protected override float _waitForAmmoRefillPlayer => _waitForAmmoRefillRevolver;
 
 	public override bool IsReloadingAnimationSingle => false;
 
@@ -206,7 +207,12 @@ public class WeaponRangedRevolver : WeaponRangedAbstract
 
 	private void RefillHarmonicaCartridge(int ammoToAdd)
 	{
-		int count = Mathf.Min(ammoToAdd, PlayerMagazineAmmoMax);
+		int count = 0;
+
+		if (_isWeaponPlayer)
+		{
+			count = Mathf.Min(ammoToAdd, PlayerMagazineAmmoMax);
+		}
 
 		if (_isWeaponPlayer)
 		{
@@ -214,43 +220,49 @@ public class WeaponRangedRevolver : WeaponRangedAbstract
 		}
 		_cartridge3rdPerson.SetActive(true);
 
-		for (int i = 0; i < PlayerMagazineAmmoMax; i++)
-		{
-			if (_isWeaponPlayer)
-			{
-				_bullets1stPerson[i].SetActive(false);
-			}
-			_bullets3rdPerson[i].SetActive(false);
-			
-		}
-
-		if (count == 5)
+		if (_isWeaponPlayer)
 		{
 			for (int i = 0; i < PlayerMagazineAmmoMax; i++)
 			{
-				if (_isWeaponPlayer)
-				{
-					_bullets3rdPerson[i].SetActive(true);
-				}
-				_bullets1stPerson[i].SetActive(true);
+				_bullets1stPerson[i].SetActive(false);
+			
+				_bullets3rdPerson[i].SetActive(false);
 			}
-		}
-		else
-		{
-			for (int i = 0; i < PlayerMagazineAmmoCurrent; i++)
+
+			if (count == 5)
 			{
-				if (_isWeaponPlayer)
+				for (int i = 0; i < PlayerMagazineAmmoMax; i++)
 				{
-					_bullets3rdPerson[i].SetActive(true);
+					if (_isWeaponPlayer)
+					{
+						_bullets3rdPerson[i].SetActive(true);
+					}
+					_bullets1stPerson[i].SetActive(true);
 				}
-				_bullets1stPerson[i].SetActive(true);
+			}
+			else
+			{
+				for (int i = 0; i < PlayerMagazineAmmoCurrent; i++)
+				{
+					if (_isWeaponPlayer)
+					{
+						_bullets3rdPerson[i].SetActive(true);
+					}
+					_bullets1stPerson[i].SetActive(true);
+				}
+			}
+
+			_cartridge1stPerson.transform.localPosition -= new Vector3(0.025f * CartgridgeSlidingStep, 0, 0);
+		}
+
+		if (_isWeaponPlayer == false)
+		{
+			for (int i = 0; i < NPCmagazineAmmoMax; i++)
+			{
+				_bullets3rdPerson[i].SetActive(false);
 			}
 		}
 
-		if (_isWeaponPlayer)
-		{
-			_cartridge1stPerson.transform.localPosition -= new Vector3(0.025f * CartgridgeSlidingStep, 0, 0);
-		}
 		_cartridge3rdPerson.transform.localPosition -= new Vector3(0.025f * CartgridgeSlidingStep, 0, 0);
 
 		CartgridgeSlidingStep = 0;
@@ -262,6 +274,25 @@ public class WeaponRangedRevolver : WeaponRangedAbstract
 
 		HideUsedHarmonicaBullet();
 
+		yield return null;
+	}
+
+	public override IEnumerator ReloadWeaponNPC()
+	{
+		//Coroutine animRoutine = StartCoroutine(_playerWeaponAnimationController.PrepareForReloadingWeapon(this, IsReloadingAnimationSingle, isSecondAnimation));
+
+		_waitForAmmoRefillRevolver = 1.2f;
+		
+		yield return new WaitForSeconds(_waitForAmmoRefillPlayer);
+
+		NPCmagazineAmmoCurrent += NPCmagazineAmmoMax;
+		RefillHarmonicaCartridge(NPCmagazineAmmoMax);
+
+		_weaponAudioSource.PlayOneShot(_weaponSoundCartridgeInsert);
+
+		//yield return animRoutine;
+
+		Debug.Log("Reloaded");
 		yield return null;
 	}
 
@@ -283,7 +314,7 @@ public class WeaponRangedRevolver : WeaponRangedAbstract
 			StartCoroutine(EjectCartridgeDuringLongReload());
 		}
 
-		yield return new WaitForSeconds(_waitForAmmoRefill);
+		yield return new WaitForSeconds(_waitForAmmoRefillPlayer);
 
 		data.AmmoReserve -= ammoToAdd;
 		_playerResourcesAmmoManager.AmmoDictionary[PlayerWeaponAmmoType] = data;

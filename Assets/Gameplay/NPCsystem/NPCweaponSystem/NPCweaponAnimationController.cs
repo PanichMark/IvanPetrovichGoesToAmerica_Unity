@@ -231,24 +231,9 @@ public class NPCweaponAnimationController : MonoBehaviour
 		_NPCweaponAnimator.SetFloat("UpDown", _aimUpDownParameter);
 	}
 
-	private void EquipWeaponAnimation(NPCweaponSlotTypes slotType, WeaponAbstract weaponType)
+	public IEnumerator WeaponRangedReload()
 	{
-
-	}
-
-	private void UnequipWeaponAnimation(NPCweaponSlotTypes slotType, WeaponAbstract weaponType)
-	{
-
-	}
-
-	private void AttackWeaponAnimation(WeaponAbstract weaponType)
-	{
-
-	}
-
-	private void ReloadRangedWeaponAnimation(WeaponRangedAbstract rangedWeaponType)
-	{
-
+		yield return null;
 	}
 
 	private void DeactivateAllWeaponLayers()

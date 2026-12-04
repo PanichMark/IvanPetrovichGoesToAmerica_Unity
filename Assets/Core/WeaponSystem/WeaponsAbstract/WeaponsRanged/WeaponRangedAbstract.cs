@@ -13,15 +13,15 @@ public abstract class WeaponRangedAbstract : WeaponAbstract
 
 	public abstract float WeaponRange { get; }
 	protected HUDweaponsController _HUDweaponsController;
-	protected abstract float _waitForAmmoRefill { get; }
+	protected abstract float _waitForAmmoRefillPlayer { get; }
+	protected abstract float _waitForAmmoRefillNPC { get; }
 	public abstract AmmoTypes PlayerWeaponAmmoType { get; }
-
+	
 	public abstract bool LeavesBulletHole {  get; }
 	protected bool _isWeaponPlayerShooting;
 	public abstract bool IsReloadingAnimationSingle { get; }
 	protected GameObject _VFXmuzzleFlashEffect1stPerson;
 	protected GameObject _VFXmuzzleFlashEffect3rdPerson;
-	protected bool _isNPCreloading;
 	public int PlayerMagazineAmmoCurrent { get; set; }
 
 	public int PlayerMagazineAmmoMax { get; protected set; }
@@ -293,8 +293,15 @@ public abstract class WeaponRangedAbstract : WeaponAbstract
 								finalDamage *= headshotMultiplier;
 							}
 
-							//Debug.Log($"{WeaponName} Damaged {damageable} by {finalDamage}");
-							damageable.TakeDamage(finalDamage);
+							if (_isWeaponPlayer == false && damageable != _NPCuser.GetComponent<IDamageable>())
+							{
+								damageable.TakeDamage(finalDamage);
+							}
+
+							if (_isWeaponPlayer)
+							{
+								damageable.TakeDamage(finalDamage);
+							}
 						}
 						//Debug.Log("DAMAGE");
 
@@ -404,7 +411,7 @@ public abstract class WeaponRangedAbstract : WeaponAbstract
 		var data = _playerResourcesAmmoManager.AmmoDictionary[PlayerWeaponAmmoType];
 
 		Coroutine animRoutine = StartCoroutine(_playerWeaponAnimationController.PrepareForReloadingWeapon(this, IsReloadingAnimationSingle, isSecondAnimation));
-		yield return new WaitForSeconds(_waitForAmmoRefill);
+		yield return new WaitForSeconds(_waitForAmmoRefillPlayer);
 
 		data.AmmoReserve -= ammoToAdd;
 		_playerResourcesAmmoManager.AmmoDictionary[PlayerWeaponAmmoType] = data;
@@ -471,9 +478,19 @@ public abstract class WeaponRangedAbstract : WeaponAbstract
 	}
 
 
-	public void ReloadWeaponNPC()
+	public virtual IEnumerator ReloadWeaponNPC()
 	{
-		_isNPCreloading = true;
+		//Coroutine animRoutine = StartCoroutine(_playerWeaponAnimationController.PrepareForReloadingWeapon(this, IsReloadingAnimationSingle, isSecondAnimation));
+		yield return new WaitForSeconds(_waitForAmmoRefillNPC);
+
+
+		NPCmagazineAmmoCurrent += NPCmagazineAmmoMax;
+
+
+		//yield return animRoutine;
+
+		Debug.Log("Reloaded");
+		yield return null;
 	}
 
 	protected abstract void InitializeWeaponRangedPlayer();

@@ -77,7 +77,7 @@ public class NPCweaponController : MonoBehaviour
 		_NPCweaponAttackPoint = transform.Find("NPC_3Dmodel/ArmatureHitbox/Armature_Humanoid/Root/Spine");
 		_NPCweaponAttackPoint.rotation = Quaternion.Euler(0f, 90f, 0f);
 
-		_NPCweaponComponent.InstantiateWeaponNPC(_weaponRestingSlot.transform, _NPCweaponAttackPoint, _weaponHandType);
+		_NPCweaponComponent.InstantiateWeaponNPC(_weaponRestingSlot.transform, _NPCweaponAttackPoint, _weaponHandType, gameObject);
 
 		if (_NPCweaponComponent is WeaponRangedAbstract && _weaponRestingSlotType == NPCweaponSlotTypes.Belt)
 		{
