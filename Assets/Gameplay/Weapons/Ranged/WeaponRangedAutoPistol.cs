@@ -16,7 +16,7 @@ public class WeaponRangedAutoPistol : WeaponRangedAbstract
 	public override bool IsReloadingAnimationSingle => true;
 
 	public override float TimeBetweenAbilityToAttack => throw new System.NotImplementedException();
-	public override int NPCmagazineAmmoMax => 30;
+	public override int NPCmagazineAmmoMax => 5;
 
 	protected override float _waitForAmmoRefillNPC => 3.25f;
 
@@ -180,7 +180,11 @@ public class WeaponRangedAutoPistol : WeaponRangedAbstract
 
 		ejectedBullet.transform.SetParent(null);
 		ejectedBullet.layer = LayerMask.NameToLayer("Default");
-		SceneManager.MoveGameObjectToScene(ejectedBullet, SceneManager.GetSceneAt(1));
+
+		if (_isWeaponPlayer)
+		{
+			SceneManager.MoveGameObjectToScene(ejectedBullet, SceneManager.GetSceneAt(1));
+		}
 
 		Renderer renderer = ejectedBullet.GetComponent<Renderer>();
 		renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.On;
@@ -214,6 +218,24 @@ public class WeaponRangedAutoPistol : WeaponRangedAbstract
 		obj.AddComponent<BoxCollider>();
 	}
 
+	public override IEnumerator ReloadWeaponNPC()
+	{
+		Coroutine animRoutine = StartCoroutine(_weaponAnimationOuter.ReloadNPC(this));
+
+		StartCoroutine(ReloadMagazineVisibility());
+
+		yield return new WaitForSeconds(_waitForAmmoRefillPlayer);
+
+		NPCmagazineAmmoCurrent = NPCmagazineAmmoMax;
+
+		_weaponAudioSource.PlayOneShot(_weaponSoundMagazineInsert);
+
+		yield return animRoutine;
+
+		//Debug.Log("Reloaded");
+		yield return null;
+	}
+
 	public override IEnumerator ReloadWeaponPlayer(bool isSecondAnimation)
 	{
 		int ammoToAdd = Mathf.Min(PlayerAmmoReserve, PlayerMagazineAmmoMax - PlayerMagazineAmmoCurrent);
@@ -245,32 +267,60 @@ public class WeaponRangedAutoPistol : WeaponRangedAbstract
 
 	private IEnumerator ReloadMagazineVisibility()
 	{
-		if (WeaponHandType == WeaponHandType.Right)
+		if (_isWeaponPlayer)
 		{
-			_magazine1stPersonNew = Instantiate(_magazine3rdPersonOld, _firstPersonLeftHandWeaponSlotTransform);
-			_magazine3rdPersonNew = Instantiate(_magazine3rdPersonOld, _thirdPersonLeftHandWeaponSlotTransform);
+			if (WeaponHandType == WeaponHandType.Right)
+			{
+				_magazine1stPersonNew = Instantiate(_magazine3rdPersonOld, _firstPersonLeftHandWeaponSlotTransform);
+				_magazine3rdPersonNew = Instantiate(_magazine3rdPersonOld, _thirdPersonLeftHandWeaponSlotTransform);
+			}
+			else
+			{
+				_magazine1stPersonNew = Instantiate(_magazine3rdPersonOld, _firstPersonRightHandWeaponSlotTransform);
+				_magazine3rdPersonNew = Instantiate(_magazine3rdPersonOld, _thirdPersonRightHandWeaponSlotTransform);
+
+				_magazine1stPersonNew.transform.localScale = new Vector3(-1, 1, 1);
+				_magazine3rdPersonNew.transform.localScale = new Vector3(-1, 1, 1);
+			}
 		}
-		else
+
+		if (_isWeaponPlayer == false)
 		{
-			_magazine1stPersonNew = Instantiate(_magazine3rdPersonOld, _firstPersonRightHandWeaponSlotTransform);
-			_magazine3rdPersonNew = Instantiate(_magazine3rdPersonOld, _thirdPersonRightHandWeaponSlotTransform);
-
-			_magazine1stPersonNew.transform.localScale = new Vector3(-1, 1, 1);
-			_magazine3rdPersonNew.transform.localScale = new Vector3(-1, 1, 1);
+			if (WeaponHandType == WeaponHandType.Right)
+			{
+				_magazine3rdPersonNew = Instantiate(_magazine3rdPersonOld, _thirdPersonLeftHandWeaponSlotTransform);
+			}
+			else
+			{
+				_magazine3rdPersonNew = Instantiate(_magazine3rdPersonOld, _thirdPersonRightHandWeaponSlotTransform);
+				_magazine3rdPersonNew.transform.localScale = new Vector3(-1, 1, 1);
+			}
 		}
 
-		_magazine1stPersonNew.transform.localPosition = Vector3.zero;
-		_magazine1stPersonNew.transform.localRotation = Quaternion.identity;
+
+		if (_isWeaponPlayer)
+		{
+			_magazine1stPersonNew.transform.localPosition = Vector3.zero;
+			_magazine1stPersonNew.transform.localRotation = Quaternion.identity;
+		}
 		_magazine3rdPersonNew.transform.localPosition = Vector3.zero;
 		_magazine3rdPersonNew.transform.localRotation = Quaternion.identity;
 
-		MeshRenderer meshRenderer1st = _magazine1stPersonNew.GetComponent<MeshRenderer>();
+		MeshRenderer meshRenderer1st = null;
+
+		if (_isWeaponPlayer)
+		{
+			meshRenderer1st = _magazine1stPersonNew.GetComponent<MeshRenderer>();
+		}
 		MeshRenderer meshRenderer3rd = _magazine3rdPersonNew.GetComponent<MeshRenderer>();
 
-		_magazine1stPersonNew.gameObject.layer = LayerMask.NameToLayer("FirstPerson");
+		if (_isWeaponPlayer)
+		{
+			_magazine1stPersonNew.gameObject.layer = LayerMask.NameToLayer("FirstPerson");
 
-		_magazine1stPersonNew.SetActive(false);
-		meshRenderer1st.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+			_magazine1stPersonNew.SetActive(false);
+			meshRenderer1st.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+		}
 
 		_magazine3rdPersonNew.SetActive(false);
 
@@ -278,16 +328,22 @@ public class WeaponRangedAutoPistol : WeaponRangedAbstract
 
 		_weaponAudioSource.PlayOneShot(_weaponSoundMagazineRemove);
 
-		_magazine1stPersonOld.SetActive(false);
+		if (_isWeaponPlayer)
+		{
+			_magazine1stPersonOld.SetActive(false);
+		}
 		_magazine3rdPersonOld.SetActive(false);
 
-		if (_playerCameraStateMachineController.CurrentPlayerCameraStateType == PlayerCameraStateTypes.FirstPerson)
+		if (_isWeaponPlayer)
 		{
-			_magazine1stPersonNew.SetActive(true);
-		}
-		if (_playerCameraStateMachineController.CurrentPlayerCameraStateType == PlayerCameraStateTypes.ThirdPerson)
-		{
-			_magazine3rdPersonNew.SetActive(true);
+			if (_playerCameraStateMachineController.CurrentPlayerCameraStateType == PlayerCameraStateTypes.FirstPerson)
+			{
+				_magazine1stPersonNew.SetActive(true);
+			}
+			if (_playerCameraStateMachineController.CurrentPlayerCameraStateType == PlayerCameraStateTypes.ThirdPerson)
+			{
+				_magazine3rdPersonNew.SetActive(true);
+			}
 		}
 
 		yield return new WaitForSeconds(0.7f);
@@ -295,7 +351,13 @@ public class WeaponRangedAutoPistol : WeaponRangedAbstract
 		GameObject magazineTrownAway = Instantiate(_magazine3rdPersonNew, _magazine3rdPersonNew.transform.position, _magazine3rdPersonNew.transform.rotation);
 		magazineTrownAway.transform.SetParent(null);
 		magazineTrownAway.layer = LayerMask.NameToLayer("Default");
-		SceneManager.MoveGameObjectToScene(magazineTrownAway, SceneManager.GetSceneAt(1));
+
+		if (_isWeaponPlayer)
+		{
+			SceneManager.MoveGameObjectToScene(magazineTrownAway, SceneManager.GetSceneAt(1));
+
+			// is it needed?
+		}
 
 		Renderer renderer = magazineTrownAway.GetComponent<Renderer>();
 		renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.On;
@@ -307,10 +369,16 @@ public class WeaponRangedAutoPistol : WeaponRangedAbstract
 
 		yield return new WaitForSeconds(1.46f);
 
-		_magazine1stPersonOld.SetActive(true);
+		if (_isWeaponPlayer)
+		{
+			_magazine1stPersonOld.SetActive(true);
+		}
 		_magazine3rdPersonOld.SetActive(true);
 
-		Destroy(_magazine1stPersonNew);
+		if (_isWeaponPlayer)
+		{
+			Destroy(_magazine1stPersonNew);
+		}
 		Destroy(_magazine3rdPersonNew);
 
 		yield return null;

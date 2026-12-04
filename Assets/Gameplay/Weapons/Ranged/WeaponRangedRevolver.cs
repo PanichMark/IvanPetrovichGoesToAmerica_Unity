@@ -259,7 +259,7 @@ public class WeaponRangedRevolver : WeaponRangedAbstract
 		{
 			for (int i = 0; i < NPCmagazineAmmoMax; i++)
 			{
-				_bullets3rdPerson[i].SetActive(false);
+				_bullets3rdPerson[i].SetActive(true);
 			}
 		}
 
@@ -284,7 +284,7 @@ public class WeaponRangedRevolver : WeaponRangedAbstract
 		_waitForAmmoRefillRevolver = 1.2f;
 		yield return new WaitForSeconds(_waitForAmmoRefillNPC);
 
-		NPCmagazineAmmoCurrent += NPCmagazineAmmoMax;
+		NPCmagazineAmmoCurrent = NPCmagazineAmmoMax;
 		RefillHarmonicaCartridge(NPCmagazineAmmoMax);
 
 		_weaponAudioSource.PlayOneShot(_weaponSoundCartridgeInsert);
