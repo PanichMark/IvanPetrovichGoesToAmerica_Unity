@@ -71,6 +71,15 @@ public class NPCweaponController : MonoBehaviour
 
 		_NPCweaponComponent.InstantiateWeaponNPC(_weaponRestingSlot.transform, _NPCweaponAttackPoint);
 
+		if (_NPCweaponComponent is WeaponRangedAbstract && _weaponRestingSlotType == NPCweaponSlotTypes.Belt)
+		{
+			_NPCweaponInstance.transform.localRotation = Quaternion.Euler(-90f, 0f, 0f);
+		}
+		else
+		{
+			_NPCweaponInstance.transform.localRotation = Quaternion.identity;
+		}
+
 		_NPCstateMachineController.OnNewNPCstate += ChangeWeaponState;
 	}
 
@@ -84,9 +93,10 @@ public class NPCweaponController : MonoBehaviour
 			}
 		}
 
-		if (newNPCstateType == NPCstateTypes.Dead || newNPCstateType == NPCstateTypes.Unconscious)
+		if (newNPCstateType == NPCstateTypes.Dying || newNPCstateType == NPCstateTypes.Dead ||
+			newNPCstateType == NPCstateTypes.Dizzy || newNPCstateType == NPCstateTypes.Unconscious)
 		{
-			if (_isWeaponEquipped && !_wasWeaponDropped)
+			if (/*_isWeaponEquipped && */!_wasWeaponDropped)
 			{
 				if (_NPCweaponComponent is not WeaponEugenicAbstract)
 				{
@@ -144,6 +154,8 @@ public class NPCweaponController : MonoBehaviour
 
 		_NPCweaponInstance.transform.SetParent(null);
 		_NPCweaponInstance.AddComponent<Rigidbody>();
+		var droppedWeaponCollider = _NPCweaponInstance.AddComponent<MeshCollider>();
+		droppedWeaponCollider.convex = true;
 	}
 
 	private void TransferWeaponEugenicBones(WeaponHandType weaponHand)

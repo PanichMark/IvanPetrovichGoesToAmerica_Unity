@@ -170,14 +170,7 @@ public abstract class WeaponAbstract : MonoBehaviour
 
 		//ThirdPersonWeaponModelInstance.transform.localPosition = Vector3.zero;
 
-		if (this is WeaponRangedAbstract)
-		{
-			gameObject.transform.localRotation = Quaternion.Euler(-90f, 0f, 0f);
-		}
-		else
-		{
-			gameObject.transform.localRotation = Quaternion.identity;
-		}
+	
 
 		InitializeWeaponNPC(NPCweaponAttackPoint);
 	}

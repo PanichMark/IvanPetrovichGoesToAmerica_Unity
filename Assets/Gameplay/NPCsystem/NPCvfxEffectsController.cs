@@ -45,7 +45,7 @@ public class NPCvfxEffectsController : MonoBehaviour
 			_currentVFXeffectCoroutine = StartCoroutine(ElectrifyRoutine());
 		}
 
-		Debug.Log(newNPCstate);
+		//Debug.Log(newNPCstate);
 	}
 
 	private void OnDestroy()

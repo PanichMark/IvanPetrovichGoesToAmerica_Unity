@@ -50,6 +50,10 @@ public class NPCdetectionManager : MonoBehaviour
 
 	private void ProcessDetectionMeter()
 	{
+		if (NPCdetectionMeter >= 50)
+		{
+			//_NPCstateMachineController.SetNPCState(NPCstateTypes.Interested);
+		}
 		if (NPCdetectionMeter == 100)
 		{
 			_NPCstateMachineController.SetNPCState(NPCstateTypes.Alarmed);
