@@ -56,7 +56,11 @@ public class NPCdetectionManager : MonoBehaviour
 		}
 		if (NPCdetectionMeter == 10)
 		{
-			_NPCstateMachineController.SetNPCState(NPCstateTypes.Alarmed);
+			if (_NPCstateMachineController.CurrentNPCState != NPCstateTypes.Alarmed &&
+				_NPCstateMachineController.CurrentNPCState != NPCstateTypes.Attacking)
+			{
+				_NPCstateMachineController.SetNPCState(NPCstateTypes.Alarmed);
+			}
 		}
 	}
 

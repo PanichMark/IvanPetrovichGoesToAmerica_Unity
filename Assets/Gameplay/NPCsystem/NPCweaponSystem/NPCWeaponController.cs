@@ -124,6 +124,11 @@ public class NPCweaponController : MonoBehaviour
 
 	}
 
+	public void EquipWeaponEnded()
+	{
+		_NPCstateMachineController.SetNPCState(NPCstateTypes.Attacking);
+	}
+
 	public void PlaceWeaponInHand()
 	{
 		_NPCweaponInstance.transform.SetParent(_weaponHandSlot.transform, false);

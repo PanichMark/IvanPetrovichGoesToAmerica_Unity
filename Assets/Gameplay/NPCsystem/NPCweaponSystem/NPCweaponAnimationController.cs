@@ -129,6 +129,10 @@ public class NPCweaponAnimationController : MonoBehaviour
 			{
 				_NPCweaponAnimator.Play($"{weapon.WeaponType}_{meleeWeapon.WeaponMeleeType}_{AnimationsHumanoidWeapons.Hold}_{weapon.WeaponHandType}", _layerWeaponRightPalm);
 			}
+
+			yield return new WaitForSeconds(0.625f);
+
+			_NPCweaponController.EquipWeaponEnded();
 		}
 
 		if (handType == WeaponHandType.Left)
@@ -151,6 +155,10 @@ public class NPCweaponAnimationController : MonoBehaviour
 			{
 				_NPCweaponAnimator.Play($"{weapon.WeaponType}_{meleeWeapon.WeaponMeleeType}_{AnimationsHumanoidWeapons.Hold}_{weapon.WeaponHandType}", _layerWeaponLeftPalm);
 			}
+
+			yield return new WaitForSeconds(1);
+
+			_NPCweaponController.EquipWeaponEnded();
 		}
 
 
@@ -168,6 +176,10 @@ public class NPCweaponAnimationController : MonoBehaviour
 
 		_NPCweaponAnimator.SetLayerWeight(_layerWeaponRightPalm, 1);
 		_NPCweaponAnimator.Play($"{weapon.WeaponType}_{weapon.WeaponName}_{AnimationsHumanoidWeapons.Hold}_{weapon.WeaponHandType}", _layerWeaponRightPalm);
+
+		yield return new WaitForSeconds(1.212f);
+
+		_NPCweaponController.EquipWeaponEnded();
 
 		yield return null;
 	}
