@@ -14596,6 +14596,10 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7261340884942941246, guid: 12a052e76e1e93a4dba854ff72171377, type: 3}
+      propertyPath: _weaponHandType
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7261340884942941246, guid: 12a052e76e1e93a4dba854ff72171377, type: 3}
       propertyPath: _weaponRestingSlotType
       value: 2
       objectReference: {fileID: 0}

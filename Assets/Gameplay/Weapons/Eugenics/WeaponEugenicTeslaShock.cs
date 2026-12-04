@@ -247,11 +247,44 @@ public class WeaponEugenicTeslaShock : WeaponEugenicAbstract
 	
 	private IEnumerator ShowVFX()
 	{
-		_vfxInstanceAttack = Instantiate(
-			_VFXeffect,
-			_VFXspawnPoint.position,
-			_VFXspawnPoint.rotation * Quaternion.Euler(12, 45, 0),
-			_VFXspawnPoint.transform);
+		if (WeaponHandType == WeaponHandType.Right)
+		{
+			if (_isWeaponPlayer)
+			{
+				_vfxInstanceAttack = Instantiate(
+				_VFXeffect,
+				_VFXspawnPoint.position,
+				_VFXspawnPoint.rotation * Quaternion.Euler(24, -45, 0),
+				_VFXspawnPoint.transform);
+			}
+			else
+			{
+				_vfxInstanceAttack = Instantiate(
+				_VFXeffect,
+				_VFXspawnPoint.position,
+				_VFXspawnPoint.rotation * Quaternion.Euler(-132, 0, 77),
+				_VFXspawnPoint.transform);
+			}
+		}
+		else
+		{
+			if (_isWeaponPlayer)
+			{
+				_vfxInstanceAttack = Instantiate(
+				_VFXeffect,
+				_VFXspawnPoint.position,
+				_VFXspawnPoint.rotation * Quaternion.Euler(12, 45, 0),
+				_VFXspawnPoint.transform);
+			}
+			else
+			{
+				_vfxInstanceAttack = Instantiate(
+				_VFXeffect,
+				_VFXspawnPoint.position,
+				_VFXspawnPoint.rotation * Quaternion.Euler(-132, 0, 77),
+				_VFXspawnPoint.transform);
+			}
+		}
 
 		if (_isWeaponPlayer)
 		{

@@ -16,7 +16,10 @@ public class WeaponEugenicGenieBreath : WeaponEugenicAbstract
 	private GameObject _playerGameObject;
 	private GameObject _playerCameraGameObject;
 	private PlayerCameraStateMachineController _playerCameraStateMachineController;
-	private float _eugenicAttackRange = 3f;
+	private float _eugenicAttackRangePlayer = 3f;
+	private float _eugenicAttackRangeNPC = 2f;
+	private float _eugenicScaleSpeedPlayer = 5f;
+	private float _eugenicScaleSpeedNPC = 3f;
 	private float _eugenicGenieBreathKnockbackForce = 10f;
 
 
@@ -79,18 +82,18 @@ public class WeaponEugenicGenieBreath : WeaponEugenicAbstract
 			_vfxInstanceAttack.transform.parent = null;
 
 			Vector3 startPosition = _vfxInstanceAttack.transform.position;
-			_targetPosition = startPosition + _flightDirection * _eugenicAttackRange;
+			_targetPosition = startPosition + _flightDirection * _eugenicAttackRangePlayer;
 
 			if (IsWeaponAuto == false)
 			{
 				IsWeaponAttacking = false;
 			}
 
-			StartCoroutine(AnimateAndDestroyVFX());
+			StartCoroutine(AnimateAndDestroyVFX(_eugenicScaleSpeedPlayer, 0.4f));
 		}
 
 		Vector3 attackOrigin = _eugenicAttackDirection.transform.position + _eugenicAttackDirection.transform.forward * 1.5f;
-		Collider[] hitColliders = Physics.OverlapSphere(attackOrigin, _eugenicAttackRange);
+		Collider[] hitColliders = Physics.OverlapSphere(attackOrigin, _eugenicAttackRangePlayer);
 
 		foreach (Collider hit in hitColliders)
 		{
@@ -139,12 +142,12 @@ public class WeaponEugenicGenieBreath : WeaponEugenicAbstract
 			yield return new WaitForSeconds(0.52f);
 
 			// Сохраняем данные для анимации ДО запуска корутины
-			_flightDirection = _eugenicSourcePoint.transform.forward.normalized;
+			_flightDirection = -_eugenicSourcePoint.transform.right.normalized;
 
 		
 			_vfxInstanceAttack = Instantiate(
 			_VFXeffect,
-			_VFXspawnPoint.position,
+			_VFXspawnPoint.position + new Vector3(0, 1.2f, 0),
 			_VFXspawnPoint.rotation * Quaternion.Euler(0, 0, 0),
 			_VFXspawnPoint.transform);
 			
@@ -153,15 +156,15 @@ public class WeaponEugenicGenieBreath : WeaponEugenicAbstract
 			_vfxInstanceAttack.transform.parent = null;
 
 			Vector3 startPosition = _vfxInstanceAttack.transform.position;
-			_targetPosition = startPosition + _flightDirection * _eugenicAttackRange;
+			_targetPosition = startPosition + _flightDirection * _eugenicAttackRangeNPC;
 
 			IsWeaponAttacking = false;
 
-			StartCoroutine(AnimateAndDestroyVFX());
+			StartCoroutine(AnimateAndDestroyVFX(_eugenicScaleSpeedNPC, 0.55f));
 		}
 
 		Vector3 attackOrigin = _eugenicAttackDirection.transform.position + _eugenicAttackDirection.transform.forward * 1.5f;
-		Collider[] hitColliders = Physics.OverlapSphere(attackOrigin, _eugenicAttackRange);
+		Collider[] hitColliders = Physics.OverlapSphere(attackOrigin, _eugenicAttackRangePlayer);
 		foreach (Collider hit in hitColliders)
 		{
 			if (hit != _weaponUserCollider)
@@ -198,14 +201,13 @@ public class WeaponEugenicGenieBreath : WeaponEugenicAbstract
 		IsWeaponAttacking = false;
 	}
 
-	private IEnumerator AnimateAndDestroyVFX()
+	private IEnumerator AnimateAndDestroyVFX(float scaleSpeed, float duration)
 	{
-		float duration = 0.4f;
 		float elapsedTime = 0f;
 
 		Vector3 startScale = _vfxInstanceAttack.transform.localScale;
 		// Возвращаем логику из вашего исходного кода для масштаба
-		Vector3 targetScale = startScale * _eugenicAttackRange * 5;
+		Vector3 targetScale = startScale * _eugenicAttackRangePlayer * scaleSpeed;
 
 		// Сохраняем стартовую позицию один раз здесь
 		Vector3 startPosition = _vfxInstanceAttack.transform.position;
