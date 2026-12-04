@@ -156,8 +156,10 @@ public abstract class WeaponAbstract : MonoBehaviour
 
 	}
 
-	public void InstantiateWeaponNPC(Transform NPCweaponSlotTransform, Transform NPCweaponAttackPoint)
+	public void InstantiateWeaponNPC(Transform NPCweaponSlotTransform, Transform NPCweaponAttackPoint, WeaponHandType weaponHandType)
 	{
+		WeaponHandType = weaponHandType;
+
 		_weaponUserCollider = GetComponent<Collider>();
 
 		_layersToDamage = LayerMask.GetMask("Player", "Default", "Outline", "HitboxBody_Organism", "HitboxBody_Robot", "HitboxHead_Organism", "HitboxHead_Robot");

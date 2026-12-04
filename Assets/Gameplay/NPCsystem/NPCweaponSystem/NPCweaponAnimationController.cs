@@ -90,13 +90,44 @@ public class NPCweaponAnimationController : MonoBehaviour
 		if (handType == WeaponHandType.Right)
 		{
 			_NPCweaponAnimator.SetLayerWeight(_layerWeaponRightEquip, 1);
-			_NPCweaponAnimator.Play($"Weapon_Equip_Belt_{weapon.WeaponHandType}", _layerWeaponRightEquip);
+			_NPCweaponAnimator.Play($"Weapon_{AnimationsHumanoidWeapons.Equip}_{NPCweaponSlotTypes.Belt}_{weapon.WeaponHandType}", _layerWeaponRightEquip);
+
+			yield return new WaitForSeconds(0.5f);
+
+			_NPCweaponController.PlaceWeaponInHand();
+
+			_NPCweaponAnimator.SetLayerWeight(_layerWeaponRightPalm, 1);
+
+			if (weapon is not WeaponMeleeAbstract meleeWeapon)
+			{
+				_NPCweaponAnimator.Play($"{weapon.WeaponType}_{weapon.WeaponName}_{AnimationsHumanoidWeapons.Hold}_{weapon.WeaponHandType}", _layerWeaponRightPalm);
+			}
+			else
+			{
+				_NPCweaponAnimator.Play($"{weapon.WeaponType}_{meleeWeapon.WeaponMeleeType}_{AnimationsHumanoidWeapons.Hold}_{weapon.WeaponHandType}", _layerWeaponRightPalm);
+			}
 		}
 
 		if (handType == WeaponHandType.Left)
 		{
 			_NPCweaponAnimator.SetLayerWeight(_layerWeaponLeftEquip, 1);
-			_NPCweaponAnimator.Play($"Weapon_Equip_Belt_{weapon.WeaponHandType}", _layerWeaponLeftEquip);
+			Debug.Log($"Weapon_{AnimationsHumanoidWeapons.Equip}_{NPCweaponSlotTypes.Belt}_{weapon.WeaponHandType}");
+			_NPCweaponAnimator.Play($"Weapon_{AnimationsHumanoidWeapons.Equip}_{NPCweaponSlotTypes.Belt}_{weapon.WeaponHandType}", _layerWeaponLeftEquip);
+
+			yield return new WaitForSeconds(0.83f);
+
+			_NPCweaponController.PlaceWeaponInHand();
+
+			_NPCweaponAnimator.SetLayerWeight(_layerWeaponLeftPalm, 1);
+
+			if (weapon is not WeaponMeleeAbstract meleeWeapon)
+			{
+				_NPCweaponAnimator.Play($"{weapon.WeaponType}_{weapon.WeaponName}_{AnimationsHumanoidWeapons.Hold}_{weapon.WeaponHandType}", _layerWeaponLeftPalm);
+			}
+			else
+			{
+				_NPCweaponAnimator.Play($"{weapon.WeaponType}_{meleeWeapon.WeaponMeleeType}_{AnimationsHumanoidWeapons.Hold}_{weapon.WeaponHandType}", _layerWeaponLeftPalm);
+			}
 		}
 
 
@@ -106,7 +137,14 @@ public class NPCweaponAnimationController : MonoBehaviour
 	private IEnumerator EquipChest(WeaponAbstract weapon)
 	{
 		_NPCweaponAnimator.SetLayerWeight(_layerWeaponRightEquip, 1);
-		_NPCweaponAnimator.Play($"Weapon_Equip_Chest", _layerWeaponRightEquip);
+		_NPCweaponAnimator.Play($"Weapon_{AnimationsHumanoidWeapons.Equip}_{NPCweaponSlotTypes.Chest}", _layerWeaponRightEquip);
+
+		yield return new WaitForSeconds(0.83f);
+
+		_NPCweaponController.PlaceWeaponInHand();
+
+		_NPCweaponAnimator.SetLayerWeight(_layerWeaponRightPalm, 1);
+		_NPCweaponAnimator.Play($"{weapon.WeaponType}_{weapon.WeaponName}_{AnimationsHumanoidWeapons.Hold}_{weapon.WeaponHandType}", _layerWeaponRightPalm);
 
 		yield return null;
 	}

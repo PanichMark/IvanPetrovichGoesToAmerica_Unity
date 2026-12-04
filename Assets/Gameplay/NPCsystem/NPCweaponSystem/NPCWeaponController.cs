@@ -73,7 +73,7 @@ public class NPCweaponController : MonoBehaviour
 		_NPCweaponAttackPoint = transform.Find("NPC_3Dmodel/ArmatureHitbox/Armature_Humanoid/Root/Spine");
 		_NPCweaponAttackPoint.rotation = Quaternion.Euler(0f, 90f, 0f);
 
-		_NPCweaponComponent.InstantiateWeaponNPC(_weaponRestingSlot.transform, _NPCweaponAttackPoint);
+		_NPCweaponComponent.InstantiateWeaponNPC(_weaponRestingSlot.transform, _NPCweaponAttackPoint, _weaponHandType);
 
 		if (_NPCweaponComponent is WeaponRangedAbstract && _weaponRestingSlotType == NPCweaponSlotTypes.Belt)
 		{
@@ -93,7 +93,7 @@ public class NPCweaponController : MonoBehaviour
 		{
 			if (!_isWeaponEquipped || _weaponRestingSlotType != NPCweaponSlotTypes.Hand)
 			{
-				EqiupWeapon();
+				EqiupWeaponBegin();
 			}
 		}
 
@@ -114,17 +114,23 @@ public class NPCweaponController : MonoBehaviour
 		}
 	}
 
-	private void EqiupWeapon()
+	private void EqiupWeaponBegin()
 	{
 		_isWeaponEquipped = true;
 
 		OnWeaponEquipBegin(_weaponRestingSlotType, _weaponHandType, _NPCweaponComponent);
 
-		//_NPCweaponInstance.transform.SetParent(_weaponHandSlot.transform, false);
-
-		//_NPCweaponInstance.transform.localRotation = Quaternion.identity;
+		
 
 	}
+
+	public void PlaceWeaponInHand()
+	{
+		_NPCweaponInstance.transform.SetParent(_weaponHandSlot.transform, false);
+
+		_NPCweaponInstance.transform.localRotation = Quaternion.identity;
+	}
+
 
 	private void UnequipWeapon()
 	{

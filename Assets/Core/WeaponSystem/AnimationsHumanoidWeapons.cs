@@ -1,5 +1,6 @@
 ﻿public enum AnimationsHumanoidWeapons
 {
+	Equip,
 	Hold,
 	Attack,
 	Reload,
