@@ -60,11 +60,24 @@ public abstract class WeaponEugenicAbstract : WeaponAbstract
 			else
 			{
 				IsWeaponAttacking = true;
-				StartCoroutine(SingleEugenicAttack());
+				StartCoroutine(SingleEugenicAttackPlayer());
 			}
 		}
 
 	}
+
+	public override void WeaponNPCattack()
+	{
+		
+		//Debug.Log(NPCmagazineAmmoCurrent);
+		if (IsWeaponAttacking == false)
+		{
+			IsWeaponAttacking = true;
+			StartCoroutine(SingleEugenicAttackNPC());
+			//Debug.Log("TRY COURUTINE");
+		}
+	}
+
 
 	public override void StartAutoAttackingWeaponPlayer()
 	{
@@ -118,7 +131,7 @@ public abstract class WeaponEugenicAbstract : WeaponAbstract
 				break;
 			}
 
-			StartCoroutine(SingleEugenicAttack());
+			StartCoroutine(SingleEugenicAttackPlayer());
 
 			yield return new WaitForSeconds(WeaponAttackSpeedRate);
 
@@ -137,7 +150,12 @@ public abstract class WeaponEugenicAbstract : WeaponAbstract
 	
 	}
 
-	protected virtual IEnumerator SingleEugenicAttack()
+	protected virtual IEnumerator SingleEugenicAttackPlayer()
+	{
+		yield return null;
+	}
+
+	protected virtual IEnumerator SingleEugenicAttackNPC()
 	{
 		yield return null;
 	}

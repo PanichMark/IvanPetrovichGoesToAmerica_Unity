@@ -201,7 +201,7 @@ public abstract class WeaponRangedAbstract : WeaponAbstract
 		//Debug.Log("SHOOT NPC" + WeaponNameSystem + " " + NPCmagazineAmmoCurrent);
 		StartCoroutine(OnSpecificShootMechanics());
 
-		_currentWeaponShootRoutine = StartCoroutine(_weaponAnimationOuter.ShootNPC(this));
+		_currentWeaponShootRoutine = StartCoroutine(_weaponAnimationOuter.NPCattackAnimation(this));
 		yield return _currentWeaponShootRoutine;
 		_currentWeaponShootRoutine = null;
 

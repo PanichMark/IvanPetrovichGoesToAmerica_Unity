@@ -44,7 +44,7 @@ public class WeaponEugenicGenieBreath : WeaponEugenicAbstract
 		
 	}
 
-	protected override IEnumerator SingleEugenicAttack()
+	protected override IEnumerator SingleEugenicAttackPlayer()
 	{
 		_weaponAudioSource.PlayOneShot(_weaponSoundAttack);
 
@@ -85,6 +85,76 @@ public class WeaponEugenicGenieBreath : WeaponEugenicAbstract
 			{
 				IsWeaponAttacking = false;
 			}
+
+			StartCoroutine(AnimateAndDestroyVFX());
+		}
+
+		Vector3 attackOrigin = _eugenicAttackDirection.transform.position + _eugenicAttackDirection.transform.forward * 1.5f;
+		Collider[] hitColliders = Physics.OverlapSphere(attackOrigin, _eugenicAttackRange);
+
+		foreach (Collider hit in hitColliders)
+		{
+			if (hit != _weaponUserCollider)
+			{
+				NPCstateMachineController NPCstateMachineController = hit.GetComponent<NPCstateMachineController>();
+				if (NPCstateMachineController != null)
+				{
+					NPCstateMachineController.SetNPCState(NPCstateTypes.BlownAway);
+				}
+
+				IDamageable damageable = hit.GetComponent<IDamageable>();
+				if (damageable != null)
+				{
+					damageable.TakeDamage(_weaponDamage);
+				}
+
+				IBreakable breakable = hit.GetComponent<IBreakable>();
+				if (breakable != null)
+				{
+					breakable.TakeBreakDamage(_weaponDamage);
+				}
+
+				Rigidbody rb = hit.GetComponent<Rigidbody>();
+				if (rb != null && !rb.isKinematic)
+				{
+					Vector3 knockbackDirection = _eugenicSourcePoint.transform.forward.normalized;
+					rb.AddForce(knockbackDirection * _eugenicGenieBreathKnockbackForce, ForceMode.Impulse);
+				}
+			}
+		}
+
+		yield return _currentWeaponPlayerEugenicAttackRoutine;
+
+		IsWeaponAttacking = false;
+	}
+
+	protected override IEnumerator SingleEugenicAttackNPC()
+	{
+		_weaponAudioSource.PlayOneShot(_weaponSoundAttack);
+
+		_currentWeaponPlayerEugenicAttackRoutine = StartCoroutine(_weaponAnimationOuter.NPCattackAnimation(this));
+
+		if (_vfxInstanceAttack == null)
+		{
+			yield return new WaitForSeconds(0.52f);
+
+			// Сохраняем данные для анимации ДО запуска корутины
+			_flightDirection = _eugenicSourcePoint.transform.forward.normalized;
+
+			_vfxInstanceAttack = Instantiate(
+			_VFXeffect,
+			_VFXspawnPoint.position,
+			_VFXspawnPoint.rotation * Quaternion.Euler(0, 0, 0),
+			_VFXspawnPoint.transform);
+			
+
+
+			_vfxInstanceAttack.transform.parent = null;
+
+			Vector3 startPosition = _vfxInstanceAttack.transform.position;
+			_targetPosition = startPosition + _flightDirection * _eugenicAttackRange;
+
+			IsWeaponAttacking = false;
 
 			StartCoroutine(AnimateAndDestroyVFX());
 		}

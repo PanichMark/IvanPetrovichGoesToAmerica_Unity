@@ -66,7 +66,7 @@ public class WeaponEugenicTeslaShock : WeaponEugenicAbstract
 				break;
 			}
 
-			StartCoroutine(SingleEugenicAttack());
+			StartCoroutine(SingleEugenicAttackPlayer());
 
 			yield return new WaitForSeconds(0.8f);
 		}
@@ -75,7 +75,7 @@ public class WeaponEugenicTeslaShock : WeaponEugenicAbstract
 	
 	}
 
-	protected override IEnumerator SingleEugenicAttack()
+	protected override IEnumerator SingleEugenicAttackPlayer()
 	{
 	
 

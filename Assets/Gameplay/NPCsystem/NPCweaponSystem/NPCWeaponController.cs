@@ -72,7 +72,7 @@ public class NPCweaponController : MonoBehaviour
 		}
 		if (_weaponRestingSlotType == NPCweaponSlotTypes.Hand)
 		{
-			_isWeaponEquipped = true;
+			//_isWeaponEquipped = true;
 
 			_weaponRestingSlot = _weaponHandSlot;
 		}
@@ -108,7 +108,7 @@ public class NPCweaponController : MonoBehaviour
 	{
 		if (newNPCstateType == NPCstateTypes.Alarmed)
 		{
-			if (!_isWeaponEquipped || _weaponRestingSlotType != NPCweaponSlotTypes.Hand)
+			if (!_isWeaponEquipped /*|| _weaponRestingSlotType != NPCweaponSlotTypes.Hand*/)
 			{
 				EqiupWeaponBegin();
 			}
@@ -185,7 +185,7 @@ public class NPCweaponController : MonoBehaviour
 		{
 			//
 			//Debug.Log("START CORUTUINE!!!!");
-
+			//Debug.Log(1);
 			if (_NPCweaponComponent.IsWeaponAttacking == false)
 			{
 				_NPCweaponComponent.WeaponNPCattack();

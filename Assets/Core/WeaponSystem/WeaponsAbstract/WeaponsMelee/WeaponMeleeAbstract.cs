@@ -19,8 +19,10 @@ public abstract class WeaponMeleeAbstract : WeaponAbstract
 		InitializeWeaponMeleePlayer();
 	}
 
-	public override void InitializeWeaponNPC(Transform NPCweaponRangedShootPoint)
+	public override void InitializeWeaponNPC(Transform NPCweaponRangedAttackPoint)
 	{
+		_attackPoint = NPCweaponRangedAttackPoint.gameObject;
+
 		InitializeWeaponMeleeNPC();
 	}
 

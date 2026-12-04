@@ -163,7 +163,7 @@ public abstract class WeaponAbstract : MonoBehaviour
 		WeaponHandType = weaponHandType;
 		_NPCuser = NPC;
 		_weaponAudioSource = GetComponent<AudioSource>();
-
+		_weaponAnimationOuter = weaponAnimationOuter;
 		_weaponUserCollider = GetComponent<Collider>();
 
 		_layersToDamage = LayerMask.GetMask("Player", "Default", "Outline", "HitboxBody_Organism", "HitboxBody_Robot", "HitboxHead_Organism", "HitboxHead_Robot");

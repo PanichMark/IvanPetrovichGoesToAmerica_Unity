@@ -106,6 +106,35 @@ public class NPCweaponAnimationController : MonoBehaviour, IWeaponAnimationOuter
 		{
 			_currentEquipUnequipRoutine = StartCoroutine(EquipChest(weaponType));
 		}
+		if (slotType == NPCweaponSlotTypes.Hand)
+		{
+			_currentEquipUnequipRoutine = StartCoroutine(EquipHand(handType, weaponType));
+		}
+	}
+
+	private IEnumerator EquipHand(WeaponHandType handType, WeaponAbstract weapon)
+	{
+		if (handType == WeaponHandType.Right)
+		{
+			_NPCweaponAnimator.SetLayerWeight(_layerWeaponRightEquip, 1);
+			_NPCweaponAnimator.Play($"Weapon_{AnimationsHumanoidWeapons.Equip}_{NPCweaponSlotTypes.Hand}_{weapon.WeaponHandType}", _layerWeaponRightEquip);
+			_NPCweaponAnimator.SetLayerWeight(_layerWeaponRightPalm, 1);
+
+			yield return new WaitForSeconds(0.583f);
+
+			_NPCweaponController.EquipWeaponEnded();
+		}
+
+		if (handType == WeaponHandType.Left)
+		{
+			_NPCweaponAnimator.SetLayerWeight(_layerWeaponLeftEquip, 1);
+			_NPCweaponAnimator.Play($"Weapon_{AnimationsHumanoidWeapons.Equip}_{NPCweaponSlotTypes.Hand}_{weapon.WeaponHandType}", _layerWeaponLeftEquip);
+			_NPCweaponAnimator.SetLayerWeight(_layerWeaponLeftPalm, 1);
+
+			yield return new WaitForSeconds(0.583f);
+
+			_NPCweaponController.EquipWeaponEnded();
+		}
 	}
 
 	private IEnumerator EquipBelt(WeaponHandType handType, WeaponAbstract weapon)
@@ -231,12 +260,7 @@ public class NPCweaponAnimationController : MonoBehaviour, IWeaponAnimationOuter
 		_NPCweaponAnimator.SetFloat("UpDown", _aimUpDownParameter);
 	}
 
-	public IEnumerator WeaponRangedReload()
-	{
-		yield return null;
-	}
-
-	public IEnumerator ShootNPC(WeaponAbstract weapon)
+	public IEnumerator NPCattackAnimation(WeaponAbstract weapon)
 	{
 		if (weapon is WeaponMeleeAbstract meleeWeapon)
 		{
