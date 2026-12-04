@@ -16,12 +16,12 @@ public abstract class WeaponMeleeAbstract : WeaponAbstract
 	{
 		_attackPoint = ServiceLocator.Resolve(ServiceLocatorPlayerGameObjectsEnum.Player);
 		
-		InitializeWeaponMelee();
+		InitializeWeaponMeleePlayer();
 	}
 
-	public override void InitializeWeaponNPC(Transform NPCweaponSlotTransform, IWeaponAnimationOuter weaponAnimationOuter)
+	public override void InitializeWeaponNPC(Transform NPCweaponRangedShootPoint)
 	{
-		base.InitializeWeaponNPC(NPCweaponSlotTransform, weaponAnimationOuter);
+		InitializeWeaponMeleeNPC();
 	}
 
 	public override void WeaponPlayerAttack()
@@ -139,5 +139,10 @@ public abstract class WeaponMeleeAbstract : WeaponAbstract
 		target.TakeBreakDamage(_weaponDamage);
 	}
 
-	protected abstract void InitializeWeaponMelee();
+	protected abstract void InitializeWeaponMeleePlayer();
+
+	protected virtual void InitializeWeaponMeleeNPC()
+	{
+
+	}
 }

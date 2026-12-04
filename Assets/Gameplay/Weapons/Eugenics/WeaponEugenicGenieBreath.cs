@@ -20,7 +20,7 @@ public class WeaponEugenicGenieBreath : WeaponEugenicAbstract
 	private float _eugenicGenieBreathKnockbackForce = 10f;
 
 
-	protected override void InitializeWeaponEugenic()
+	protected override void InitializeWeaponEugenicPlayer()
 	{
 	_playerCameraStateMachineController = ServiceLocator.Resolve<PlayerCameraStateMachineController>();
 	_playerGameObject = ServiceLocator.Resolve(ServiceLocatorPlayerGameObjectsEnum.Player);
@@ -37,6 +37,11 @@ public class WeaponEugenicGenieBreath : WeaponEugenicAbstract
 		}
 
 		_playerCameraStateMachineController.OnCameraStateChanged += ChangeVFXSpawnPoint;
+	}
+
+	protected override void InitializeWeaponEugenicNPC()
+	{
+		
 	}
 
 	protected override IEnumerator SingleEugenicAttack()

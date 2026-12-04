@@ -16,7 +16,7 @@ public class WeaponMeleeCircularSaw : WeaponMeleeAbstract
 	private GameObject _sawBlade1stPerson;
 	private GameObject _sawBlade3rdPerson;
 
-	protected override void InitializeWeaponMelee()
+	protected override void InitializeWeaponMeleePlayer()
 	{
 		_sawBlade1stPerson = FirstPersonWeaponModelInstance.transform.Find("SawBlade").gameObject;
 		_sawBlade3rdPerson = ThirdPersonWeaponModelInstance.transform.Find("SawBlade").gameObject;

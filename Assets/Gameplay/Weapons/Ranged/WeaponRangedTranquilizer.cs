@@ -38,11 +38,6 @@ public class WeaponRangedTranquilizer : WeaponRangedAbstract
 		_dart3rdPerson = _loadingGate3rdPerson.transform.Find("Dart").gameObject;
 	}
 
-	protected override void InitializeWeaponRangedNPC()
-	{
-
-	}
-
 	public override IEnumerator ReloadWeaponPlayer(bool isSecondAnimation)
 	{
 		int ammoToAdd = 1;

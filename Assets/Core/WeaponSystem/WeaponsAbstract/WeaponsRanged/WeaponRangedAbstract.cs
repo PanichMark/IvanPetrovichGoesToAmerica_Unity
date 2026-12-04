@@ -53,9 +53,8 @@ public abstract class WeaponRangedAbstract : WeaponAbstract
 		InitializeWeaponRangedPlayer();
 	}
 
-	public override void InitializeWeaponNPC(Transform NPCweaponRangedShootPoint, IWeaponAnimationOuter weaponAnimationOuter)
+	public override void InitializeWeaponNPC(Transform NPCweaponRangedShootPoint)
 	{
-		base.InitializeWeaponNPC(NPCweaponRangedShootPoint, weaponAnimationOuter);
 		NPCmagazineAmmoCurrent = NPCmagazineAmmoMax;
 		//Debug.Log("INITIALIZE!!!");
 		WeaponRangedShootPoint = NPCweaponRangedShootPoint;
@@ -513,7 +512,10 @@ public abstract class WeaponRangedAbstract : WeaponAbstract
 	}
 
 	protected abstract void InitializeWeaponRangedPlayer();
-	protected abstract void InitializeWeaponRangedNPC();
+	protected virtual void InitializeWeaponRangedNPC()
+	{
+
+	}
 
 	protected virtual void ApplyWeaponRecoil()
 	{

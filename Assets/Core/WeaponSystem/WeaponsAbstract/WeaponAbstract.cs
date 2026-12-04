@@ -148,9 +148,9 @@ public abstract class WeaponAbstract : MonoBehaviour
 
 	public abstract void InitializeWeaponPlayer();
 
-	public virtual void InitializeWeaponNPC(Transform NPCweaponAttackPoint, IWeaponAnimationOuter weaponAnimationOuter)
+	public virtual void InitializeWeaponNPC(Transform NPCweaponRangedShootPoint)
 	{
-		_weaponAnimationOuter = weaponAnimationOuter;
+
 	}
 
 	public void InstantiateWeaponNPC(
@@ -178,7 +178,9 @@ public abstract class WeaponAbstract : MonoBehaviour
 
 	
 
-		InitializeWeaponNPC(NPCweaponAttackPoint, weaponAnimationOuter);
+		InitializeWeaponNPC(NPCweaponAttackPoint);
+
+		_isWeaponInitialized = true;
 	}
 
 	public void DestroyWeaponPlayerModels()

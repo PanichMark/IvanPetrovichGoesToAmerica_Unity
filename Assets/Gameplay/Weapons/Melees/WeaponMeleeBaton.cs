@@ -20,9 +20,9 @@ public class WeaponMeleeBaton : WeaponMeleeSwinging
 	private ViewModelHUDinteraction _viewModelHUDInteraction;
 	private GameController _gameController;
 	private bool _NPCstateIsAllowedToStrangle;
-	protected override void InitializeWeaponMelee()
+	protected override void InitializeWeaponMeleePlayer()
 	{
-		base.InitializeWeaponMelee();
+		base.InitializeWeaponMeleePlayer();
 		_gameController = ServiceLocator.Resolve<GameController>();
 		_playerWeaponFirstPersonRenderer = ServiceLocator.Resolve<PlayerWeaponFirstPersonRenderer>();
 		_viewModelHUDInteraction = ServiceLocator.Resolve<ViewModelHUDinteraction>();

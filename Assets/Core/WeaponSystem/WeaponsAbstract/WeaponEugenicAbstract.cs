@@ -30,12 +30,15 @@ public abstract class WeaponEugenicAbstract : WeaponAbstract
 
 		_playerResourcesManaManager = ServiceLocator.Resolve<PlayerManaController>();
 		
-		InitializeWeaponEugenic();
+		InitializeWeaponEugenicPlayer();
 	}
 
-	public override void InitializeWeaponNPC(Transform NPCweaponSlotTransform, IWeaponAnimationOuter weaponAnimationOuter)
+	public override void InitializeWeaponNPC(Transform NPCweaponRangedShootPoint)
 	{
-		base.InitializeWeaponNPC(NPCweaponSlotTransform, weaponAnimationOuter);
+		_eugenicAttackDirection = NPCweaponRangedShootPoint.gameObject;
+		_eugenicSourcePoint = NPCweaponRangedShootPoint.gameObject;
+		
+		InitializeWeaponEugenicNPC();
 	}
 
 
@@ -139,7 +142,9 @@ public abstract class WeaponEugenicAbstract : WeaponAbstract
 		yield return null;
 	}
 
-	protected abstract void InitializeWeaponEugenic();
+	protected abstract void InitializeWeaponEugenicPlayer();
+
+	protected abstract void InitializeWeaponEugenicNPC();
 
 	private void OnDestroy()
 	{

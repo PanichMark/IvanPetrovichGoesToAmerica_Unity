@@ -16,7 +16,7 @@ public class WeaponMeleeSwinging : WeaponMeleeAbstract
 
 	public override WeaponsMeleeTypes WeaponMeleeType => WeaponsMeleeTypes.Swinging;
 
-	protected override void InitializeWeaponMelee()
+	protected override void InitializeWeaponMeleePlayer()
 	{
 		_capsuleHeight = 1.8f;
 		_capsuleRadius = 0.3f;

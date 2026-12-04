@@ -13,7 +13,7 @@ public class WeaponEugenicTeslaShock : WeaponEugenicAbstract
 
 	public override float TimeBetweenAbilityToAttack => 0.41f;
 
-	protected override void InitializeWeaponEugenic()
+	protected override void InitializeWeaponEugenicPlayer()
 	{
 		_playerCameraStateMachineController = ServiceLocator.Resolve<PlayerCameraStateMachineController>();
 
@@ -28,6 +28,11 @@ public class WeaponEugenicTeslaShock : WeaponEugenicAbstract
 		}
 
 		_playerCameraStateMachineController.OnCameraStateChanged += ChangeVFXSpawnPoint;
+	}
+
+	protected override void InitializeWeaponEugenicNPC()
+	{
+		throw new System.NotImplementedException();
 	}
 
 
@@ -212,4 +217,6 @@ public class WeaponEugenicTeslaShock : WeaponEugenicAbstract
 		_vfxInstanceInspectRight.transform.localRotation *= Quaternion.Euler(0f, -90f, 0f);
 		_vfxInstanceInspectLeft.transform.localRotation *= Quaternion.Euler(0f, 90f, 0f);
 	}
+
+
 }
