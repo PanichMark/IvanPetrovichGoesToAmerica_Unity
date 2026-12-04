@@ -170,18 +170,17 @@ public abstract class WeaponRangedAbstract : WeaponAbstract
 
 	protected IEnumerator ShootRangedWeaponNPC(float weaponDamage)
 	{
-		Debug.Log("SHOOT NPC" + WeaponNameSystem + NPCmagazineAmmoCurrent);
+		
 
 		_weaponAudioSource.PlayOneShot(_weaponSoundAttack);
 
 		ShootRaycasts(weaponDamage, false);
 
-		_weaponAudioSource.PlayOneShot(_weaponSoundAttack);
 
 		StartCoroutine(ShowMuzzleVFX());
 
 		NPCmagazineAmmoCurrent--;
-
+		Debug.Log("SHOOT NPC" + WeaponNameSystem + " " + NPCmagazineAmmoCurrent);
 		StartCoroutine(OnSpecificShootMechanics());
 
 		//_currentWeaponShootRoutine = StartCoroutine(_playerWeaponAnimationController.WeaponPalmAttackAnimation(this));

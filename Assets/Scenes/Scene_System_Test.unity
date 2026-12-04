@@ -2274,6 +2274,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: NPC_Aggresive_Bandit
       objectReference: {fileID: 0}
+    - target: {fileID: 7624668447508454059, guid: 801157ed5966a994aa173cb627b5930c, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 7404107260827536429, guid: 801157ed5966a994aa173cb627b5930c, type: 3}
