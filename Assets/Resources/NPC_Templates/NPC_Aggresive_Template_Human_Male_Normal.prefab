@@ -46,7 +46,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Weight: 0.5
   m_Data:
-    m_ConstrainedObject: {fileID: 0}
+    m_ConstrainedObject: {fileID: 7256070056072905128}
     m_SourceObjects:
       m_Length: 0
       m_Item0:
@@ -207,7 +207,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Weight: 0.5
   m_Data:
-    m_ConstrainedObject: {fileID: 0}
+    m_ConstrainedObject: {fileID: 4099591940736948339}
     m_SourceObjects:
       m_Length: 0
       m_Item0:
@@ -700,7 +700,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7931608596350680917}
   m_Layer: 0
-  m_Name: 3Dmodel.......
+  m_Name: '### 3D MODEL ###'
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -752,7 +752,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6734039917349145859}
-  - {fileID: 6720426288575935226}
   - {fileID: 7931608596350680917}
   m_Father: {fileID: 6558712220525028564}
   m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
@@ -768,9 +767,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 115c3bb46e89b0a43b0ba1a4b690c01a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _baseArmatureRootBone: {fileID: 0}
+  _baseArmatureRootBone: {fileID: 5334230798470577437}
   _meshTorso: {fileID: 0}
-  _baseMeshTorso: 1
+  _bakeMeshTorso: 0
   _meshesLimbs:
   - {fileID: 0}
   - {fileID: 0}
@@ -785,6 +784,7 @@ GameObject:
   - component: {fileID: 6558712220525028564}
   - component: {fileID: 3697314988276649764}
   - component: {fileID: 8129815758839966801}
+  - component: {fileID: 5858771080161684715}
   - component: {fileID: 2595372963257789054}
   - component: {fileID: 7626172800362878798}
   - component: {fileID: 4110623875063476775}
@@ -803,8 +803,9 @@ GameObject:
   - component: {fileID: 1812829855749597439}
   - component: {fileID: 1271205961772688366}
   - component: {fileID: 7850117898901878848}
+  - component: {fileID: 1451662677695576659}
   m_Layer: 0
-  m_Name: NPC_Aggresive_Template
+  m_Name: NPC_Aggresive_Template_Human_Male_Normal
   m_TagString: Interactable
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -872,6 +873,33 @@ CapsuleCollider:
   m_Height: 1.8
   m_Direction: 1
   m_Center: {x: 0, y: 0.9, z: 0}
+--- !u!54 &5858771080161684715
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7624668447508454059}
+  serializedVersion: 4
+  m_Mass: 1
+  m_Drag: 0
+  m_AngularDrag: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 80
+  m_CollisionDetection: 0
 --- !u!195 &2595372963257789054
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -1090,10 +1118,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 194f481d0a4c92140bd5c952d711c607, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _NPCname: 
-  _NPCconfigBodyType: {fileID: 0}
-  _pickableBodyData: {fileID: 0}
-  _NPClootObject: {fileID: 0}
+  _NPCName: 
+  _NPCPickableBodyType: {fileID: 11400000, guid: 874e28c679e51e5418d9fb0100dada53, type: 2}
+  _NPCLootObject: {fileID: 0}
+  _NPCPhrasesDataAggressive: {fileID: 0}
 --- !u!114 &2460217941886915208
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1157,7 +1185,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 80e029d798f5f114ba9c2879ec2f0961, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _NPCphrasesData: {fileID: 0}
 --- !u!114 &7261340884942941246
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1251,37 +1278,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 11816908c46ca704fb92502c6aec76eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!1 &8721811324716155335
-GameObject:
+--- !u!114 &1451662677695576659
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 6720426288575935226}
-  m_Layer: 0
-  m_Name: HitboxArmature
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &6720426288575935226
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8721811324716155335}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 4556800999862781058}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_GameObject: {fileID: 7624668447508454059}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef250d1ea41aaba4f87e54917430c351, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &858386201573039327
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1342,8 +1350,23 @@ PrefabInstance:
       addedObject: {fileID: 8970029119661512866}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 278389a5212eb0440a3f2cbfac7d8788, type: 3}
+--- !u!4 &4099591940736948339 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3678654287727396012, guid: 278389a5212eb0440a3f2cbfac7d8788, type: 3}
+  m_PrefabInstance: {fileID: 858386201573039327}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &5334230798470577437 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4751129475617579458, guid: 278389a5212eb0440a3f2cbfac7d8788, type: 3}
+  m_PrefabInstance: {fileID: 858386201573039327}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &6734039917349145859 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6241289878030389724, guid: 278389a5212eb0440a3f2cbfac7d8788, type: 3}
+  m_PrefabInstance: {fileID: 858386201573039327}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &7256070056072905128 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8024047801636265335, guid: 278389a5212eb0440a3f2cbfac7d8788, type: 3}
   m_PrefabInstance: {fileID: 858386201573039327}
   m_PrefabAsset: {fileID: 0}

@@ -612,6 +612,7 @@ GameObject:
   - component: {fileID: 3078331183227577114}
   - component: {fileID: 6476295662836401067}
   - component: {fileID: 4790383494148908622}
+  - component: {fileID: 472375638680465938}
   m_Layer: 0
   m_Name: NPC_Neutral_Template
   m_TagString: Interactable
@@ -1057,6 +1058,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 11816908c46ca704fb92502c6aec76eb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &472375638680465938
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5438326878236411012}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef250d1ea41aaba4f87e54917430c351, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &6438370528083054005
