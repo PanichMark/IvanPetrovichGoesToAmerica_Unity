@@ -302,11 +302,11 @@ public class NPCweaponAnimationController : MonoBehaviour, IWeaponAnimationOuter
 
 	private IEnumerator PlayPalmAttackNPC(WeaponAbstract weapon, string weaponAnimationName)
 	{
-		int equipLayer = GetWeaponEquipLayer(weapon.WeaponHandType);
+		//int equipLayer = GetWeaponEquipLayer(weapon.WeaponHandType);
 		int palmLayer = GetWeaponPalmLayer(weapon.WeaponHandType);
 		int fullArmLayer = GetWeaponFullArmLayer(weapon.WeaponHandType);
 
-		_NPCweaponAnimator.SetLayerWeight(equipLayer, 0f);
+		//_NPCweaponAnimator.SetLayerWeight(equipLayer, 0f);
 		_NPCweaponAnimator.SetLayerWeight(palmLayer, 1f);
 		_NPCweaponAnimator.SetLayerWeight(fullArmLayer, 0f);
 
@@ -317,7 +317,7 @@ public class NPCweaponAnimationController : MonoBehaviour, IWeaponAnimationOuter
 
 		yield return new WaitForSeconds(weapon.WeaponAttackSpeedRate);
 
-		_NPCweaponAnimator.SetLayerWeight(equipLayer, 1f);
+		//_NPCweaponAnimator.SetLayerWeight(equipLayer, 1f);
 		_NPCweaponAnimator.Play(
 			$"{weapon.WeaponType}_{weaponAnimationName}_{AnimationsHumanoidWeapons.Hold}_{weapon.WeaponHandType}",
 			palmLayer,
