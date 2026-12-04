@@ -1,7 +1,7 @@
 ﻿using System.Collections;
 using UnityEngine;
 
-public class NPCweaponAnimationController : MonoBehaviour
+public class NPCweaponAnimationController : MonoBehaviour, IWeaponAnimationOuter
 {
 	private NPCweaponController _NPCweaponController;
 	private Animator _NPCweaponAnimator;
@@ -234,6 +234,216 @@ public class NPCweaponAnimationController : MonoBehaviour
 	public IEnumerator WeaponRangedReload()
 	{
 		yield return null;
+	}
+
+	public IEnumerator ShootNPC(WeaponAbstract weapon)
+	{
+		if (weapon is WeaponMeleeAbstract meleeWeapon)
+		{
+			if (meleeWeapon.WeaponMeleeType == WeaponsMeleeTypes.Swinging)
+			{
+				yield return PlayFullArmAttackNPC(weapon, meleeWeapon.WeaponMeleeType.ToString());
+			}
+			else if (meleeWeapon.WeaponMeleeType == WeaponsMeleeTypes.Thrusting)
+			{
+				yield return PlayFullArmAttackNPC(weapon, meleeWeapon.WeaponMeleeType.ToString());
+			}
+			else
+			{
+				yield return PlayPalmAttackNPC(weapon, meleeWeapon.WeaponMeleeType.ToString());
+			}
+		}
+		else if (weapon is WeaponEugenicAbstract)
+		{
+			if (weapon.WeaponName == PlayerWeaponNames.GenieBreath)
+			{
+				yield return PlayFullArmAttackNPC(weapon, weapon.WeaponName.ToString());
+			}
+			else
+			{
+				yield return PlayPalmAttackNPC(weapon, weapon.WeaponName.ToString());
+			}
+		}
+		else if (weapon is WeaponRangedAbstract)
+		{
+			yield return PlayPalmAttackNPC(weapon, weapon.WeaponName.ToString());
+		}
+		else
+		{
+			yield return PlayPalmAttackNPC(weapon, weapon.WeaponName.ToString());
+		}
+	}
+
+	private IEnumerator PlayFullArmAttackNPC(WeaponAbstract weapon, string weaponAnimationName)
+	{
+		int equipLayer = GetWeaponEquipLayer(weapon.WeaponHandType);
+		int palmLayer = GetWeaponPalmLayer(weapon.WeaponHandType);
+		int fullArmLayer = GetWeaponFullArmLayer(weapon.WeaponHandType);
+
+		_NPCweaponAnimator.SetLayerWeight(equipLayer, 0f);
+		_NPCweaponAnimator.SetLayerWeight(palmLayer, 0f);
+		_NPCweaponAnimator.SetLayerWeight(fullArmLayer, 1f);
+
+		_NPCweaponAnimator.Play(
+			$"{weapon.WeaponType}_{weaponAnimationName}_{AnimationsHumanoidWeapons.Attack}_{weapon.WeaponHandType}",
+			fullArmLayer,
+			0f);
+
+		yield return new WaitForSeconds(weapon.WeaponAttackSpeedRate);
+
+		_NPCweaponAnimator.SetLayerWeight(fullArmLayer, 0f);
+		_NPCweaponAnimator.SetLayerWeight(palmLayer, 1f);
+		_NPCweaponAnimator.SetLayerWeight(equipLayer, 1f);
+		_NPCweaponAnimator.Play(
+			$"{weapon.WeaponType}_{weaponAnimationName}_{AnimationsHumanoidWeapons.Hold}_{weapon.WeaponHandType}",
+			palmLayer,
+			0f);
+	}
+
+	private IEnumerator PlayPalmAttackNPC(WeaponAbstract weapon, string weaponAnimationName)
+	{
+		int equipLayer = GetWeaponEquipLayer(weapon.WeaponHandType);
+		int palmLayer = GetWeaponPalmLayer(weapon.WeaponHandType);
+		int fullArmLayer = GetWeaponFullArmLayer(weapon.WeaponHandType);
+
+		_NPCweaponAnimator.SetLayerWeight(equipLayer, 0f);
+		_NPCweaponAnimator.SetLayerWeight(palmLayer, 1f);
+		_NPCweaponAnimator.SetLayerWeight(fullArmLayer, 0f);
+
+		_NPCweaponAnimator.Play(
+			$"{weapon.WeaponType}_{weaponAnimationName}_{AnimationsHumanoidWeapons.Attack}_{weapon.WeaponHandType}",
+			palmLayer,
+			0f);
+
+		yield return new WaitForSeconds(weapon.WeaponAttackSpeedRate);
+
+		_NPCweaponAnimator.SetLayerWeight(equipLayer, 1f);
+		_NPCweaponAnimator.Play(
+			$"{weapon.WeaponType}_{weaponAnimationName}_{AnimationsHumanoidWeapons.Hold}_{weapon.WeaponHandType}",
+			palmLayer,
+			0f);
+	}
+
+	public IEnumerator ReloadNPC(WeaponRangedAbstract weapon)
+	{
+		SetWeaponLayersForReload();
+
+		if (weapon.WeaponName == PlayerWeaponNames.Revolver)
+		{
+			if (weapon.NPCmagazineAmmoCurrent > 0)
+			{
+				string pushAnimation;
+				if (weapon.WeaponHandType == WeaponHandType.Right)
+				{
+					pushAnimation = AnimationsHumanoidWeapons.Ranged_Revolver_ReloadPush_Right.ToString();
+				}
+				else
+				{
+					pushAnimation = AnimationsHumanoidWeapons.Ranged_Revolver_ReloadPush_Left.ToString();
+				}
+
+				_NPCweaponAnimator.Play(pushAnimation, _layerWeaponReload, 0f);
+				yield return null;
+				yield return WaitForCurrentAnimation(_layerWeaponReload);
+			}
+		}
+
+		string reloadAnimation;
+		if (weapon.WeaponName == PlayerWeaponNames.Revolver)
+		{
+			reloadAnimation = GetRevolverReloadInsertAnimation(weapon.WeaponHandType);
+		}
+		else
+		{
+			reloadAnimation = $"{weapon.WeaponType}_{weapon.WeaponName}_{AnimationsHumanoidWeapons.Reload}_{weapon.WeaponHandType}";
+		}
+		_NPCweaponAnimator.Play(reloadAnimation, _layerWeaponReload, 0f);
+		yield return null;
+		yield return WaitForCurrentAnimation(_layerWeaponReload);
+
+		RestoreWeaponLayersAfterReload(weapon);
+	}
+
+	private IEnumerator WaitForCurrentAnimation(int layer)
+	{
+		float animationLength = _NPCweaponAnimator.GetCurrentAnimatorStateInfo(layer).length;
+		if (animationLength > 0f)
+		{
+			yield return new WaitForSeconds(animationLength);
+		}
+	}
+
+	private int GetWeaponPalmLayer(WeaponHandType handType)
+	{
+		if (handType == WeaponHandType.Right)
+		{
+			return _layerWeaponRightPalm;
+		}
+		else
+		{
+			return _layerWeaponLeftPalm;
+		}
+	}
+
+	private int GetWeaponFullArmLayer(WeaponHandType handType)
+	{
+		if (handType == WeaponHandType.Right)
+		{
+			return _layerWeaponRightFullArm;
+		}
+		else
+		{
+			return _layerWeaponLeftFullArm;
+		}
+	}
+
+	private int GetWeaponEquipLayer(WeaponHandType handType)
+	{
+		if (handType == WeaponHandType.Right)
+		{
+			return _layerWeaponRightEquip;
+		}
+		else
+		{
+			return _layerWeaponLeftEquip;
+		}
+	}
+
+	private string GetRevolverReloadInsertAnimation(WeaponHandType handType)
+	{
+		if (handType == WeaponHandType.Right)
+		{
+			return AnimationsHumanoidWeapons.Ranged_Revolver_ReloadInsert_Right.ToString();
+		}
+		else
+		{
+			return AnimationsHumanoidWeapons.Ranged_Revolver_ReloadInsert_Left.ToString();
+		}
+	}
+
+	private void SetWeaponLayersForReload()
+	{
+		_NPCweaponAnimator.SetLayerWeight(_layerWeaponRightEquip, 0f);
+		_NPCweaponAnimator.SetLayerWeight(_layerWeaponRightFullArm, 0f);
+		_NPCweaponAnimator.SetLayerWeight(_layerWeaponRightPalm, 0f);
+		_NPCweaponAnimator.SetLayerWeight(_layerWeaponLeftEquip, 0f);
+		_NPCweaponAnimator.SetLayerWeight(_layerWeaponLeftFullArm, 0f);
+		_NPCweaponAnimator.SetLayerWeight(_layerWeaponLeftPalm, 0f);
+		_NPCweaponAnimator.SetLayerWeight(_layerWeaponReload, 1f);
+	}
+
+	private void RestoreWeaponLayersAfterReload(WeaponRangedAbstract weapon)
+	{
+		_NPCweaponAnimator.SetLayerWeight(_layerWeaponReload, 0f);
+
+		int equipLayer = GetWeaponEquipLayer(weapon.WeaponHandType);
+		int palmLayer = GetWeaponPalmLayer(weapon.WeaponHandType);
+		_NPCweaponAnimator.SetLayerWeight(equipLayer, 1f);
+		_NPCweaponAnimator.SetLayerWeight(palmLayer, 1f);
+
+		string weaponAnimationName = weapon.WeaponName.ToString();
+		string holdAnimation = $"{weapon.WeaponType}_{weaponAnimationName}_{AnimationsHumanoidWeapons.Hold}_{weapon.WeaponHandType}";
+		_NPCweaponAnimator.Play(holdAnimation, palmLayer, 0f);
 	}
 
 	private void DeactivateAllWeaponLayers()

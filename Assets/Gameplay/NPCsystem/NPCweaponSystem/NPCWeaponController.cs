@@ -13,6 +13,7 @@ public class NPCweaponController : MonoBehaviour
 	private GameObject _weaponRestingSlot;
 	private NPCdetectionManager _NPCdetectionManager;
 	private NPCstateMachineController _NPCstateMachineController;
+	private IWeaponAnimationOuter _weaponAnimationOuter;
 	private GameObject _weaponHandSlot;
 	private TransferSkinnedMeshRendererArmatureBones _transferArmatureBones;
 	private Transform _NPCweaponAttackPoint;
@@ -34,6 +35,13 @@ public class NPCweaponController : MonoBehaviour
 		_NPCstateMachineController = NPCstateMachineController;
 		_NPCdetectionManager = NPCdetectionManager;
 		_transferArmatureBones = transferArmatureBones;
+		_weaponAnimationOuter = GetComponent<NPCweaponAnimationController>();
+
+		if (_weaponAnimationOuter == null)
+		{
+			Debug.LogError("IWeaponAnimationOuter component not found on NPC!");
+			return;
+		}
 
 		_NPCweaponInstance = Instantiate(_NPCweaponGive);
 		
@@ -77,7 +85,12 @@ public class NPCweaponController : MonoBehaviour
 		_NPCweaponAttackPoint = transform.Find("NPC_3Dmodel/ArmatureHitbox/Armature_Humanoid/Root/Spine");
 		_NPCweaponAttackPoint.rotation = Quaternion.Euler(0f, 90f, 0f);
 
-		_NPCweaponComponent.InstantiateWeaponNPC(_weaponRestingSlot.transform, _NPCweaponAttackPoint, _weaponHandType, gameObject);
+		_NPCweaponComponent.InstantiateWeaponNPC(
+			_weaponRestingSlot.transform,
+			_NPCweaponAttackPoint,
+			_weaponHandType,
+			gameObject,
+			_weaponAnimationOuter);
 
 		if (_NPCweaponComponent is WeaponRangedAbstract && _weaponRestingSlotType == NPCweaponSlotTypes.Belt)
 		{

@@ -1,6 +1,12 @@
 ﻿using System.Collections;
 using UnityEngine;
 
+public interface IWeaponAnimationOuter
+{
+	IEnumerator ShootNPC(WeaponAbstract weapon);
+	IEnumerator ReloadNPC(WeaponRangedAbstract weapon);
+}
+
 public abstract class WeaponAbstract : MonoBehaviour
 {
 	public abstract PlayerWeaponNames WeaponName { get; }
@@ -31,6 +37,7 @@ public abstract class WeaponAbstract : MonoBehaviour
 	protected bool _isWeaponInitialized;
 	protected PlayerWeaponController _playerWeaponController;
 	protected PlayerWeaponAnimationController _playerWeaponAnimationController;
+	protected IWeaponAnimationOuter _weaponAnimationOuter;
 	protected AudioSource _weaponAudioSource;
 	public bool IsWeaponAttacking { get; protected set; }
 
@@ -147,12 +154,17 @@ public abstract class WeaponAbstract : MonoBehaviour
 
 	public abstract void InitializeWeaponPlayer();
 
-	public virtual void InitializeWeaponNPC(Transform NPCweaponAttackPoint)
+	public virtual void InitializeWeaponNPC(Transform NPCweaponAttackPoint, IWeaponAnimationOuter weaponAnimationOuter)
 	{
-
+		_weaponAnimationOuter = weaponAnimationOuter;
 	}
 
-	public void InstantiateWeaponNPC(Transform NPCweaponSlotTransform, Transform NPCweaponAttackPoint, WeaponHandType weaponHandType, GameObject NPC)
+	public void InstantiateWeaponNPC(
+		Transform NPCweaponSlotTransform,
+		Transform NPCweaponAttackPoint,
+		WeaponHandType weaponHandType,
+		GameObject NPC,
+		IWeaponAnimationOuter weaponAnimationOuter)
 	{
 		WeaponHandType = weaponHandType;
 		_NPCuser = NPC;
@@ -172,7 +184,7 @@ public abstract class WeaponAbstract : MonoBehaviour
 
 	
 
-		InitializeWeaponNPC(NPCweaponAttackPoint);
+		InitializeWeaponNPC(NPCweaponAttackPoint, weaponAnimationOuter);
 	}
 
 	public void DestroyWeaponPlayerModels()

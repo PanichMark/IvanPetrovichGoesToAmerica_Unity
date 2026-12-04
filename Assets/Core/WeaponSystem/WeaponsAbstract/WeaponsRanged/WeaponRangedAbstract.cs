@@ -10,6 +10,7 @@ public abstract class WeaponRangedAbstract : WeaponAbstract
 	public Transform WeaponRangedShootPoint {  get; protected set; }
 	protected PlayerCameraStateMachineController _playerCameraStateMachineController;
 	protected Coroutine _currentWeaponShootRoutine;
+	private bool _isNPCReloading;
 
 	public abstract float WeaponRange { get; }
 	protected HUDweaponsController _HUDweaponsController;
@@ -52,8 +53,9 @@ public abstract class WeaponRangedAbstract : WeaponAbstract
 		InitializeWeaponRangedPlayer();
 	}
 
-	public override void InitializeWeaponNPC(Transform NPCweaponRangedShootPoint)
+	public override void InitializeWeaponNPC(Transform NPCweaponRangedShootPoint, IWeaponAnimationOuter weaponAnimationOuter)
 	{
+		base.InitializeWeaponNPC(NPCweaponRangedShootPoint, weaponAnimationOuter);
 		NPCmagazineAmmoCurrent = NPCmagazineAmmoMax;
 		//Debug.Log("INITIALIZE!!!");
 		WeaponRangedShootPoint = NPCweaponRangedShootPoint;
@@ -163,9 +165,26 @@ public abstract class WeaponRangedAbstract : WeaponAbstract
 		}
 		else
 		{
-			ReloadWeaponNPC();
+			StartNPCReload();
 		
 		}
+	}
+
+	private void StartNPCReload()
+	{
+		if (_isNPCReloading)
+		{
+			return;
+		}
+
+		StartCoroutine(ReloadWeaponNPCWithState());
+	}
+
+	private IEnumerator ReloadWeaponNPCWithState()
+	{
+		_isNPCReloading = true;
+		yield return ReloadWeaponNPC();
+		_isNPCReloading = false;
 	}
 
 	protected IEnumerator ShootRangedWeaponNPC(float weaponDamage)
@@ -183,7 +202,7 @@ public abstract class WeaponRangedAbstract : WeaponAbstract
 		Debug.Log("SHOOT NPC" + WeaponNameSystem + " " + NPCmagazineAmmoCurrent);
 		StartCoroutine(OnSpecificShootMechanics());
 
-		//_currentWeaponShootRoutine = StartCoroutine(_playerWeaponAnimationController.WeaponPalmAttackAnimation(this));
+		_currentWeaponShootRoutine = StartCoroutine(_weaponAnimationOuter.ShootNPC(this));
 		yield return _currentWeaponShootRoutine;
 		_currentWeaponShootRoutine = null;
 
@@ -480,14 +499,14 @@ public abstract class WeaponRangedAbstract : WeaponAbstract
 
 	public virtual IEnumerator ReloadWeaponNPC()
 	{
-		//Coroutine animRoutine = StartCoroutine(_playerWeaponAnimationController.PrepareForReloadingWeapon(this, IsReloadingAnimationSingle, isSecondAnimation));
+		Coroutine animationRoutine = StartCoroutine(_weaponAnimationOuter.ReloadNPC(this));
 		yield return new WaitForSeconds(_waitForAmmoRefillNPC);
 
 
 		NPCmagazineAmmoCurrent += NPCmagazineAmmoMax;
 
 
-		//yield return animRoutine;
+		yield return animationRoutine;
 
 		Debug.Log("Reloaded");
 		yield return null;

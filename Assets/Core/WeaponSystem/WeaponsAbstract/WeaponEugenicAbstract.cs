@@ -33,8 +33,9 @@ public abstract class WeaponEugenicAbstract : WeaponAbstract
 		InitializeWeaponEugenic();
 	}
 
-	public override void InitializeWeaponNPC(Transform NPCweaponSlotTransform)
+	public override void InitializeWeaponNPC(Transform NPCweaponSlotTransform, IWeaponAnimationOuter weaponAnimationOuter)
 	{
+		base.InitializeWeaponNPC(NPCweaponSlotTransform, weaponAnimationOuter);
 	}
 
 

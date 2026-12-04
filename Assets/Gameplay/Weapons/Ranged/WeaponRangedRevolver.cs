@@ -279,18 +279,17 @@ public class WeaponRangedRevolver : WeaponRangedAbstract
 
 	public override IEnumerator ReloadWeaponNPC()
 	{
-		//Coroutine animRoutine = StartCoroutine(_playerWeaponAnimationController.PrepareForReloadingWeapon(this, IsReloadingAnimationSingle, isSecondAnimation));
+		Coroutine animationRoutine = StartCoroutine(_weaponAnimationOuter.ReloadNPC(this));
 
 		_waitForAmmoRefillRevolver = 1.2f;
-		
-		yield return new WaitForSeconds(_waitForAmmoRefillPlayer);
+		yield return new WaitForSeconds(_waitForAmmoRefillNPC);
 
 		NPCmagazineAmmoCurrent += NPCmagazineAmmoMax;
 		RefillHarmonicaCartridge(NPCmagazineAmmoMax);
 
 		_weaponAudioSource.PlayOneShot(_weaponSoundCartridgeInsert);
 
-		//yield return animRoutine;
+		yield return animationRoutine;
 
 		Debug.Log("Reloaded");
 		yield return null;

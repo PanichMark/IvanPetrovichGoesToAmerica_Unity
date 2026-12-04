@@ -19,8 +19,9 @@ public abstract class WeaponMeleeAbstract : WeaponAbstract
 		InitializeWeaponMelee();
 	}
 
-	public override void InitializeWeaponNPC(Transform NPCweaponSlotTransform)
+	public override void InitializeWeaponNPC(Transform NPCweaponSlotTransform, IWeaponAnimationOuter weaponAnimationOuter)
 	{
+		base.InitializeWeaponNPC(NPCweaponSlotTransform, weaponAnimationOuter);
 	}
 
 	public override void WeaponPlayerAttack()
