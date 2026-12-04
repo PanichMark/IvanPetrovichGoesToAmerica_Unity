@@ -17,7 +17,7 @@ public class NPCweaponAnimationController : MonoBehaviour, IWeaponAnimationOuter
 	private int _layerWeaponLeftFullArm;
 	private int _layerWeaponLeftPalm;
 	
-	private int _layerWeaponReload;
+	private int _layerWeaponBothArms;
 
 	private bool _isInitialized;
 
@@ -46,7 +46,7 @@ public class NPCweaponAnimationController : MonoBehaviour, IWeaponAnimationOuter
 		_layerWeaponLeftEquip = _NPCweaponAnimator.GetLayerIndex(AnimatorControllerHumanoidLayers.LayerWeaponLeftEquip.ToString());
 		_layerWeaponLeftPalm = _NPCweaponAnimator.GetLayerIndex(AnimatorControllerHumanoidLayers.LayerWeaponLeftPalm.ToString());
 		_layerWeaponLeftFullArm = _NPCweaponAnimator.GetLayerIndex(AnimatorControllerHumanoidLayers.LayerWeaponLeftFullArm.ToString());
-		_layerWeaponReload = _NPCweaponAnimator.GetLayerIndex(AnimatorControllerHumanoidLayers.LayerWeaponBothArms.ToString());
+		_layerWeaponBothArms = _NPCweaponAnimator.GetLayerIndex(AnimatorControllerHumanoidLayers.LayerWeaponBothArms.ToString());
 
 		_aimUpDownParameter = _NPCweaponAnimator.GetFloat("UpDown");
 
@@ -328,38 +328,11 @@ public class NPCweaponAnimationController : MonoBehaviour, IWeaponAnimationOuter
 	{
 		SetWeaponLayersForReload();
 
-		if (weapon.WeaponName == PlayerWeaponNames.Revolver)
-		{
-			if (weapon.NPCmagazineAmmoCurrent > 0)
-			{
-				string pushAnimation;
-				if (weapon.WeaponHandType == WeaponHandType.Right)
-				{
-					pushAnimation = AnimationsHumanoidWeapons.Ranged_Revolver_ReloadPush_Right.ToString();
-				}
-				else
-				{
-					pushAnimation = AnimationsHumanoidWeapons.Ranged_Revolver_ReloadPush_Left.ToString();
-				}
-
-				_NPCweaponAnimator.Play(pushAnimation, _layerWeaponReload, 0f);
-				yield return null;
-				yield return WaitForCurrentAnimation(_layerWeaponReload);
-			}
-		}
-
-		string reloadAnimation;
-		if (weapon.WeaponName == PlayerWeaponNames.Revolver)
-		{
-			reloadAnimation = GetRevolverReloadInsertAnimation(weapon.WeaponHandType);
-		}
-		else
-		{
-			reloadAnimation = $"{weapon.WeaponType}_{weapon.WeaponName}_{AnimationsHumanoidWeapons.Reload}_{weapon.WeaponHandType}";
-		}
-		_NPCweaponAnimator.Play(reloadAnimation, _layerWeaponReload, 0f);
+		string reloadAnimation = $"{weapon.WeaponType}_{weapon.WeaponName}_{AnimationsHumanoidWeapons.Reload}_{weapon.WeaponHandType}";
+		
+		_NPCweaponAnimator.Play(reloadAnimation, _layerWeaponBothArms, 0f);
 		yield return null;
-		yield return WaitForCurrentAnimation(_layerWeaponReload);
+		yield return WaitForCurrentAnimation(_layerWeaponBothArms);
 
 		RestoreWeaponLayersAfterReload(weapon);
 	}
@@ -429,12 +402,12 @@ public class NPCweaponAnimationController : MonoBehaviour, IWeaponAnimationOuter
 		_NPCweaponAnimator.SetLayerWeight(_layerWeaponLeftEquip, 0f);
 		_NPCweaponAnimator.SetLayerWeight(_layerWeaponLeftFullArm, 0f);
 		_NPCweaponAnimator.SetLayerWeight(_layerWeaponLeftPalm, 0f);
-		_NPCweaponAnimator.SetLayerWeight(_layerWeaponReload, 1f);
+		_NPCweaponAnimator.SetLayerWeight(_layerWeaponBothArms, 1f);
 	}
 
 	private void RestoreWeaponLayersAfterReload(WeaponRangedAbstract weapon)
 	{
-		_NPCweaponAnimator.SetLayerWeight(_layerWeaponReload, 0f);
+		_NPCweaponAnimator.SetLayerWeight(_layerWeaponBothArms, 0f);
 
 		int equipLayer = GetWeaponEquipLayer(weapon.WeaponHandType);
 		int palmLayer = GetWeaponPalmLayer(weapon.WeaponHandType);
@@ -455,6 +428,6 @@ public class NPCweaponAnimationController : MonoBehaviour, IWeaponAnimationOuter
 		_NPCweaponAnimator.SetLayerWeight(_layerWeaponLeftEquip, 0);
 		_NPCweaponAnimator.SetLayerWeight(_layerWeaponLeftPalm, 0);
 		_NPCweaponAnimator.SetLayerWeight(_layerWeaponLeftFullArm, 0);
-		_NPCweaponAnimator.SetLayerWeight(_layerWeaponReload, 0);
+		_NPCweaponAnimator.SetLayerWeight(_layerWeaponBothArms, 0);
 	}
 }

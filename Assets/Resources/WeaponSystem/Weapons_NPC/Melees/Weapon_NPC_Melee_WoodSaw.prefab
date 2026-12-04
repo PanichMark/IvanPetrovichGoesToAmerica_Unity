@@ -49,8 +49,8 @@ MonoBehaviour:
   _weaponDamage: 0
   _weaponIconBig: {fileID: 0}
   _weaponIconSmall: {fileID: 0}
-  _weaponSoundAttack: {fileID: 0}
-  _weaponSoundSwing: {fileID: 0}
+  _weaponSoundAttack: {fileID: 8300000, guid: d91b1976817f6214bb3e20effdb17f4c, type: 3}
+  _weaponSoundSwing: {fileID: 8300000, guid: 24588a9e236fa35458a046435e4a44dc, type: 3}
 --- !u!82 &1395313273517242881
 AudioSource:
   m_ObjectHideFlags: 0

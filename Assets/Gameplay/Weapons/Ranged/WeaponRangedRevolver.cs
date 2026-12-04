@@ -291,7 +291,7 @@ public class WeaponRangedRevolver : WeaponRangedAbstract
 
 		yield return animationRoutine;
 
-		Debug.Log("Reloaded");
+		//Debug.Log("Reloaded");
 		yield return null;
 	}
 

@@ -723,13 +723,13 @@ public class PlayerWeaponAnimationController : MonoBehaviour
 	{
 		if (weaponPalm.WeaponHandType == WeaponHandType.Right)
 		{
-			Debug.Log("SHOOT RIGHT ANIMATION");
+			//Debug.Log("SHOOT RIGHT ANIMATION");
 			_playerAnimator1stPerson.Play($"{weaponPalm.WeaponType}_{weaponPalm.WeaponName}_{AnimationsHumanoidWeapons.Attack}_{weaponPalm.WeaponHandType}", _layer1stWeaponRightPalm, 0f);
 			_playerAnimator3rdPerson.Play($"{weaponPalm.WeaponType}_{weaponPalm.WeaponName}_{AnimationsHumanoidWeapons.Attack}_{weaponPalm.WeaponHandType}", _layer3rdWeaponRightPalm, 0f);
 		}
 		else
 		{
-			Debug.Log("SHOOT LEFT ANIMATION");
+			//Debug.Log("SHOOT LEFT ANIMATION");
 			_playerAnimator1stPerson.Play($"{weaponPalm.WeaponType}_{weaponPalm.WeaponName}_{AnimationsHumanoidWeapons.Attack}_{weaponPalm.WeaponHandType}", _layer1stWeaponLeftPalm, 0f);
 			_playerAnimator3rdPerson.Play($"{weaponPalm.WeaponType}_{weaponPalm.WeaponName}_{AnimationsHumanoidWeapons.Attack}_{weaponPalm.WeaponHandType}", _layer3rdWeaponLeftPalm, 0f);
 		}
@@ -790,7 +790,7 @@ public class PlayerWeaponAnimationController : MonoBehaviour
 			}
 		}
 
-		Debug.Log("Courutine shoot ended");
+		//Debug.Log("Courutine shoot ended");
 
 		yield return null;
 	}
@@ -992,7 +992,7 @@ public class PlayerWeaponAnimationController : MonoBehaviour
 
 	private void TurnOnBothArmsLayers()
 	{
-		Debug.Log($"turn ON reload layers");
+		//Debug.Log($"turn ON reload layers");
 
 		_playerAnimator1stPerson.SetLayerWeight(_layer1stWeaponRightEquip, 0);
 		_playerAnimator1stPerson.SetLayerWeight(_layer1stWeaponRightArm, 0);
@@ -1013,7 +1013,7 @@ public class PlayerWeaponAnimationController : MonoBehaviour
 
 	private void TurnOffBothArmsLayers()
 	{
-		Debug.Log($"turn OFF reload layers");
+		//Debug.Log($"turn OFF reload layers");
 
 		if (_playerWeaponController.RightHandWeapon != null)
 		{

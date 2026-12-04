@@ -211,7 +211,7 @@ public abstract class WeaponRangedAbstract : WeaponAbstract
 
 	protected IEnumerator ShootRangedWeaponPlayer(float weaponDamage)
 	{
-		Debug.Log($"{WeaponName} Shoot");
+		//Debug.Log($"{WeaponName} Shoot");
 
 		_weaponAudioSource.PlayOneShot(_weaponSoundAttack);
 

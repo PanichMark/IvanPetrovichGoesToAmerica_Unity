@@ -8,6 +8,8 @@ public class NPCaggressive : NPClivingBeing
 
 	protected override void InitializeNPClivingBeing()
 	{
+		gameObject.tag = "Untagged";
+
 		_NPCweaponController = GetComponent<NPCweaponController>();
 		_NPCweaponAnimationController = GetComponent<NPCweaponAnimationController>();
 

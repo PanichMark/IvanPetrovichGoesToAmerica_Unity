@@ -261,7 +261,7 @@ public class WeaponRangedAutoPistol : WeaponRangedAbstract
 
 		yield return animRoutine;
 
-		Debug.Log("Reloaded");
+		//Debug.Log("Reloaded");
 		yield return null;
 	}
 

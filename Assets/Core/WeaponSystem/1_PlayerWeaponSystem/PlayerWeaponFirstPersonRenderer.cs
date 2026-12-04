@@ -212,7 +212,7 @@ public class PlayerWeaponFirstPersonRenderer : MonoBehaviour
 
 	public void HideReloadingHelpingHand()
 	{
-		Debug.Log(_weaponAnimationController.CurrentPlayerReloadingHelpingHand);
+		//Debug.Log(_weaponAnimationController.CurrentPlayerReloadingHelpingHand);
 
 		if (_playerCameraStateMachine.CurrentPlayerCameraStateType == PlayerCameraStateTypes.FirstPerson)
 		{
