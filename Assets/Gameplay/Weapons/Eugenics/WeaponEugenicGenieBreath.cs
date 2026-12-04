@@ -41,7 +41,7 @@ public class WeaponEugenicGenieBreath : WeaponEugenicAbstract
 
 	protected override void InitializeWeaponEugenicNPC()
 	{
-		
+		_VFXspawnPoint = _NPCuser.transform;
 	}
 
 	protected override IEnumerator SingleEugenicAttackPlayer()
@@ -141,6 +141,7 @@ public class WeaponEugenicGenieBreath : WeaponEugenicAbstract
 			// Сохраняем данные для анимации ДО запуска корутины
 			_flightDirection = _eugenicSourcePoint.transform.forward.normalized;
 
+		
 			_vfxInstanceAttack = Instantiate(
 			_VFXeffect,
 			_VFXspawnPoint.position,
@@ -161,7 +162,6 @@ public class WeaponEugenicGenieBreath : WeaponEugenicAbstract
 
 		Vector3 attackOrigin = _eugenicAttackDirection.transform.position + _eugenicAttackDirection.transform.forward * 1.5f;
 		Collider[] hitColliders = Physics.OverlapSphere(attackOrigin, _eugenicAttackRange);
-
 		foreach (Collider hit in hitColliders)
 		{
 			if (hit != _weaponUserCollider)
