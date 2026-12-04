@@ -174,47 +174,62 @@ public class WeaponEugenicTeslaShock : WeaponEugenicAbstract
 
 		Collider[] hitColliders = Physics.OverlapSphere(attackOrigin, AttackRange);
 
-		foreach (Collider hit in hitColliders)
+		int howManyTimesNPCattacks = 0;
+
+		while (true)
 		{
-			if (hit != _weaponUserCollider)
+			foreach (Collider hit in hitColliders)
 			{
-				NPCstateMachineController NPCstateMachineController = hit.GetComponent<NPCstateMachineController>();
-				if (NPCstateMachineController != null)
+				if (hit != _weaponUserCollider)
 				{
-					if (NPCstateMachineController.CurrentNPCState != NPCstateTypes.Strangled &&
-						NPCstateMachineController.CurrentNPCState != NPCstateTypes.Hooked &&
-						NPCstateMachineController.CurrentNPCState != NPCstateTypes.BlownAway &&
-						NPCstateMachineController.CurrentNPCState != NPCstateTypes.Carried &&
-						NPCstateMachineController.CurrentNPCState != NPCstateTypes.Dizzy &&
-						NPCstateMachineController.CurrentNPCState != NPCstateTypes.Unconscious &&
-						NPCstateMachineController.CurrentNPCState != NPCstateTypes.Dying &&
-						NPCstateMachineController.CurrentNPCState != NPCstateTypes.Dead)
+					NPCstateMachineController NPCstateMachineController = hit.GetComponent<NPCstateMachineController>();
+					if (NPCstateMachineController != null)
+					{
+						if (NPCstateMachineController.CurrentNPCState != NPCstateTypes.Strangled &&
+							NPCstateMachineController.CurrentNPCState != NPCstateTypes.Hooked &&
+							NPCstateMachineController.CurrentNPCState != NPCstateTypes.BlownAway &&
+							NPCstateMachineController.CurrentNPCState != NPCstateTypes.Carried &&
+							NPCstateMachineController.CurrentNPCState != NPCstateTypes.Dizzy &&
+							NPCstateMachineController.CurrentNPCState != NPCstateTypes.Unconscious &&
+							NPCstateMachineController.CurrentNPCState != NPCstateTypes.Dying &&
+							NPCstateMachineController.CurrentNPCState != NPCstateTypes.Dead)
 
-						NPCstateMachineController.SetNPCState(NPCstateTypes.ElectroShocked);
-				}
+							NPCstateMachineController.SetNPCState(NPCstateTypes.ElectroShocked);
+					}
 
-				IDamageable damageable = hit.GetComponent<IDamageable>();
-				if (damageable != null)
-				{
-					damageable.TakeDamage(_weaponDamage);
-					Debug.Log($"[{WeaponName}] Нанесено {_weaponDamage} урона объекту: {hit.name}");
-				}
+					IDamageable damageable = hit.GetComponent<IDamageable>();
+					if (damageable != null)
+					{
+						damageable.TakeDamage(_weaponDamage);
+						Debug.Log($"[{WeaponName}] Нанесено {_weaponDamage} урона объекту: {hit.name}");
+					}
 
-				IElectroShockable electroShokable = hit.GetComponent<IElectroShockable>();
-				if (electroShokable != null)
-				{
-					electroShokable.Electrify(_weaponDamage);
-					Debug.Log($"[{WeaponName}] Электроударил {hit.name}");
+					IElectroShockable electroShokable = hit.GetComponent<IElectroShockable>();
+					if (electroShokable != null)
+					{
+						electroShokable.Electrify(_weaponDamage);
+						Debug.Log($"[{WeaponName}] Электроударил {hit.name}");
+					}
 				}
 			}
 
+			yield return new WaitForSeconds (0.4f);
+			howManyTimesNPCattacks++;
 
+			if (howManyTimesNPCattacks == 5)
+			{
+				break;
+			}
 		}
+
+	
 
 		yield return _currentWeaponPlayerEugenicAttackRoutine;
 
 
 		_currentWeaponPlayerEugenicAttackRoutine = null;
+
+		IsWeaponAttacking = false;
 	}
 
 	private void OnDestroy()
@@ -249,8 +264,17 @@ public class WeaponEugenicTeslaShock : WeaponEugenicAbstract
 		_vfxInstanceAttack.transform.localScale = Vector3.one;
 
 		while (true)
-		{ 
-			float endTime = Time.time + WeaponAttackSpeedRate;
+		{
+			float endTime = 0;
+
+			if (_isWeaponPlayer)
+			{
+				endTime = Time.time + WeaponAttackSpeedRate;
+			}
+			else
+			{
+				endTime = Time.time + 2;
+			}
 
 			yield return new WaitUntil(() => Time.time >= endTime);
 

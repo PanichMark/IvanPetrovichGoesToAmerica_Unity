@@ -339,7 +339,14 @@ public class NPCweaponAnimationController : MonoBehaviour, IWeaponAnimationOuter
 			palmLayer,
 			0f);
 
-		yield return new WaitForSeconds(weapon.WeaponAttackSpeedRate);
+		if (weapon.WeaponName is not PlayerWeaponNames.TeslaShock)
+		{
+			yield return new WaitForSeconds(weapon.WeaponAttackSpeedRate);
+		}
+		else
+		{
+			yield return new WaitForSeconds(2);
+		}
 
 		//_NPCweaponAnimator.SetLayerWeight(equipLayer, 1f);
 		_NPCweaponAnimator.Play(

@@ -4056,7 +4056,7 @@ PrefabInstance:
       objectReference: {fileID: 5425955709747190656, guid: 95317deb5c6524b4db624a3e89996e9b, type: 3}
     - target: {fileID: 7261340884942941246, guid: 801157ed5966a994aa173cb627b5930c, type: 3}
       propertyPath: _attackCooldown
-      value: 1
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 7261340884942941246, guid: 801157ed5966a994aa173cb627b5930c, type: 3}
       propertyPath: _weaponHandType
@@ -14549,7 +14549,7 @@ PrefabInstance:
       objectReference: {fileID: 8630901646176705322}
     - target: {fileID: 6558712220525028564, guid: 12a052e76e1e93a4dba854ff72171377, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -1.82
+      value: -4.35
       objectReference: {fileID: 0}
     - target: {fileID: 6558712220525028564, guid: 12a052e76e1e93a4dba854ff72171377, type: 3}
       propertyPath: m_LocalPosition.y
@@ -14605,7 +14605,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7624668447508454059, guid: 12a052e76e1e93a4dba854ff72171377, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
