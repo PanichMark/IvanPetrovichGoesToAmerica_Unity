@@ -138,7 +138,7 @@ public class NPCweaponAnimationController : MonoBehaviour, IWeaponAnimationOuter
 		if (handType == WeaponHandType.Left)
 		{
 			_NPCweaponAnimator.SetLayerWeight(_layerWeaponLeftEquip, 1);
-			Debug.Log($"Weapon_{AnimationsHumanoidWeapons.Equip}_{NPCweaponSlotTypes.Belt}_{weapon.WeaponHandType}");
+			//Debug.Log($"Weapon_{AnimationsHumanoidWeapons.Equip}_{NPCweaponSlotTypes.Belt}_{weapon.WeaponHandType}");
 			_NPCweaponAnimator.Play($"Weapon_{AnimationsHumanoidWeapons.Equip}_{NPCweaponSlotTypes.Belt}_{weapon.WeaponHandType}", _layerWeaponLeftEquip);
 
 			yield return new WaitForSeconds(0.83f);

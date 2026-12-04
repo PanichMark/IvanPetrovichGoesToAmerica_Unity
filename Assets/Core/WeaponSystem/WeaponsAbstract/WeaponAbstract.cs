@@ -1,12 +1,6 @@
 ﻿using System.Collections;
 using UnityEngine;
 
-public interface IWeaponAnimationOuter
-{
-	IEnumerator ShootNPC(WeaponAbstract weapon);
-	IEnumerator ReloadNPC(WeaponRangedAbstract weapon);
-}
-
 public abstract class WeaponAbstract : MonoBehaviour
 {
 	public abstract PlayerWeaponNames WeaponName { get; }

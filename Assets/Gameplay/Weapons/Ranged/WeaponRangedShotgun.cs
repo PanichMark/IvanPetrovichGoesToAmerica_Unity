@@ -129,7 +129,7 @@ public class WeaponRangedShotgun : WeaponRangedAbstract
 
 		yield return animationRoutine;
 
-		Debug.Log("Reloaded");
+		//Debug.Log("Reloaded");
 		yield return null;
 	}
 
@@ -246,14 +246,26 @@ public class WeaponRangedShotgun : WeaponRangedAbstract
 		float duration = 0.208f;
 		float targetAngle = -75f; // Изменено на отрицательное значение
 
-		Transform barrel1stTrans = _shotgunBarrel1stPerson.transform;
+		Transform barrel1stTrans = null;
+
+		if (_isWeaponPlayer)
+		{
+			barrel1stTrans = _shotgunBarrel1stPerson.transform;
+		}
 		Transform barrel3rdTrans = _shotgunBarrel3rdPerson.transform;
 
-		Quaternion startRot1st = barrel1stTrans.localRotation;
+		Quaternion startRot1st = Quaternion.identity;
+		if (_isWeaponPlayer)
+		{
+			startRot1st = barrel1stTrans.localRotation;
+		}
 		Quaternion startRot3rd = barrel3rdTrans.localRotation;
 
-		// Целевой поворот будет "текущий угол МИНУС 75"
-		Quaternion endRot1st = startRot1st * Quaternion.Euler(targetAngle, 0f, 0f);
+		Quaternion endRot1st = Quaternion.identity;
+		if (_isWeaponPlayer)
+		{
+			endRot1st = startRot1st * Quaternion.Euler(targetAngle, 0f, 0f);
+		}
 		Quaternion endRot3rd = startRot3rd * Quaternion.Euler(targetAngle, 0f, 0f);
 
 		float timer = 0f;
@@ -262,61 +274,108 @@ public class WeaponRangedShotgun : WeaponRangedAbstract
 		{
 			float t = Mathf.Clamp01(timer / duration);
 
-			barrel1stTrans.localRotation = Quaternion.Lerp(startRot1st, endRot1st, t);
+			if (_isWeaponPlayer)
+			{
+				barrel1stTrans.localRotation = Quaternion.Lerp(startRot1st, endRot1st, t);
+			}
 			barrel3rdTrans.localRotation = Quaternion.Lerp(startRot3rd, endRot3rd, t);
 
 			timer += Time.deltaTime;
 			yield return null;
 		}
 
-		barrel1stTrans.localRotation = endRot1st;
+		if (_isWeaponPlayer)
+		{
+			barrel1stTrans.localRotation = endRot1st;
+		}
 		barrel3rdTrans.localRotation = endRot3rd;
 	}
 
 	private void EjectShell()
 	{
-		if (_playerCameraStateMachineController.CurrentPlayerCameraStateType == PlayerCameraStateTypes.FirstPerson)
+		if (_isWeaponPlayer)
 		{
-			GameObject ejectedShellRight = Instantiate(_shellRight1stPerson, _shellRight1stPerson.transform.position, _shellRight1stPerson.transform.rotation);
-
-			ejectedShellRight.transform.SetParent(null);
-			ejectedShellRight.layer = LayerMask.NameToLayer("Default");
-			SceneManager.MoveGameObjectToScene(ejectedShellRight, SceneManager.GetSceneAt(1));
-
-			Renderer rendererRight = ejectedShellRight.GetComponent<Renderer>();
-			rendererRight.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.On;
-
-			Rigidbody rbRight = ejectedShellRight.AddComponent<Rigidbody>();
-			rbRight.useGravity = true;
-
-			rbRight.AddForce(_shellRight1stPerson.transform.up * 2f, ForceMode.Impulse);
-
-			_shellRight1stPerson.SetActive(false);
-
-			StartCoroutine(AddEjectedShellColliderDelayed(ejectedShellRight));
-
-			if (PlayerMagazineAmmoCurrent == 0)
+			if (_playerCameraStateMachineController.CurrentPlayerCameraStateType == PlayerCameraStateTypes.FirstPerson)
 			{
-				GameObject ejectedShellLeft = Instantiate(_shellLeft1stPerson, _shellLeft1stPerson.transform.position, _shellLeft1stPerson.transform.rotation);
+				GameObject ejectedShellRight = Instantiate(_shellRight1stPerson, _shellRight1stPerson.transform.position, _shellRight1stPerson.transform.rotation);
 
-				ejectedShellLeft.transform.SetParent(null);
-				ejectedShellLeft.layer = LayerMask.NameToLayer("Default");
-				SceneManager.MoveGameObjectToScene(ejectedShellLeft, SceneManager.GetSceneAt(1));
+				ejectedShellRight.transform.SetParent(null);
+				ejectedShellRight.layer = LayerMask.NameToLayer("Default");
+				SceneManager.MoveGameObjectToScene(ejectedShellRight, SceneManager.GetSceneAt(1));
 
-				Renderer rendererLeft = ejectedShellLeft.GetComponent<Renderer>();
-				rendererLeft.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.On;
+				Renderer rendererRight = ejectedShellRight.GetComponent<Renderer>();
+				rendererRight.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.On;
 
-				Rigidbody rbLeft = ejectedShellLeft.AddComponent<Rigidbody>();
-				rbLeft.useGravity = true;
+				Rigidbody rbRight = ejectedShellRight.AddComponent<Rigidbody>();
+				rbRight.useGravity = true;
 
-				rbLeft.AddForce(_shellLeft1stPerson.transform.up * 2f, ForceMode.Impulse);
+				rbRight.AddForce(_shellRight1stPerson.transform.up * 2f, ForceMode.Impulse);
 
-				_shellLeft1stPerson.SetActive(false);
+				_shellRight1stPerson.SetActive(false);
 
-				StartCoroutine(AddEjectedShellColliderDelayed(ejectedShellLeft));
+				StartCoroutine(AddEjectedShellColliderDelayed(ejectedShellRight));
+
+				if (PlayerMagazineAmmoCurrent == 0)
+				{
+					GameObject ejectedShellLeft = Instantiate(_shellLeft1stPerson, _shellLeft1stPerson.transform.position, _shellLeft1stPerson.transform.rotation);
+
+					ejectedShellLeft.transform.SetParent(null);
+					ejectedShellLeft.layer = LayerMask.NameToLayer("Default");
+					SceneManager.MoveGameObjectToScene(ejectedShellLeft, SceneManager.GetSceneAt(1));
+
+					Renderer rendererLeft = ejectedShellLeft.GetComponent<Renderer>();
+					rendererLeft.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.On;
+
+					Rigidbody rbLeft = ejectedShellLeft.AddComponent<Rigidbody>();
+					rbLeft.useGravity = true;
+
+					rbLeft.AddForce(_shellLeft1stPerson.transform.up * 2f, ForceMode.Impulse);
+
+					_shellLeft1stPerson.SetActive(false);
+
+					StartCoroutine(AddEjectedShellColliderDelayed(ejectedShellLeft));
+				}
+			}
+			else
+			{
+				GameObject ejectedShellRight = Instantiate(_shellRight3rdPerson, _shellRight3rdPerson.transform.position, _shellRight3rdPerson.transform.rotation);
+				ejectedShellRight.transform.SetParent(null);
+				ejectedShellRight.layer = LayerMask.NameToLayer("Default");
+				SceneManager.MoveGameObjectToScene(ejectedShellRight, SceneManager.GetSceneAt(1));
+
+				Renderer rendererRight = ejectedShellRight.GetComponent<Renderer>();
+				rendererRight.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.On;
+
+				Rigidbody rbRight = ejectedShellRight.AddComponent<Rigidbody>();
+				rbRight.useGravity = true;
+				rbRight.AddForce(_shellRight3rdPerson.transform.up * 2f, ForceMode.Impulse);
+
+				_shellRight3rdPerson.SetActive(false);
+
+				StartCoroutine(AddEjectedShellColliderDelayed(ejectedShellRight));
+
+				if (PlayerMagazineAmmoCurrent == 0)
+				{
+					GameObject ejectedShellLeft = Instantiate(_shellLeft3rdPerson, _shellLeft3rdPerson.transform.position, _shellLeft3rdPerson.transform.rotation);
+					ejectedShellLeft.transform.SetParent(null);
+					ejectedShellLeft.layer = LayerMask.NameToLayer("Default");
+					SceneManager.MoveGameObjectToScene(ejectedShellLeft, SceneManager.GetSceneAt(1));
+
+					Renderer rendererLeft = ejectedShellLeft.GetComponent<Renderer>();
+					rendererLeft.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.On;
+
+					Rigidbody rbLeft = ejectedShellLeft.AddComponent<Rigidbody>();
+					rbLeft.useGravity = true;
+					rbLeft.AddForce(_shellLeft3rdPerson.transform.up * 2f, ForceMode.Impulse);
+
+					_shellLeft3rdPerson.SetActive(false);
+
+					StartCoroutine(AddEjectedShellColliderDelayed(ejectedShellLeft));
+				}
 			}
 		}
-		else
+
+		if (_isWeaponPlayer == false)
 		{
 			GameObject ejectedShellRight = Instantiate(_shellRight3rdPerson, _shellRight3rdPerson.transform.position, _shellRight3rdPerson.transform.rotation);
 			ejectedShellRight.transform.SetParent(null);
@@ -334,24 +393,22 @@ public class WeaponRangedShotgun : WeaponRangedAbstract
 
 			StartCoroutine(AddEjectedShellColliderDelayed(ejectedShellRight));
 
-			if (PlayerMagazineAmmoCurrent == 0)
-			{
-				GameObject ejectedShellLeft = Instantiate(_shellLeft3rdPerson, _shellLeft3rdPerson.transform.position, _shellLeft3rdPerson.transform.rotation);
-				ejectedShellLeft.transform.SetParent(null);
-				ejectedShellLeft.layer = LayerMask.NameToLayer("Default");
-				SceneManager.MoveGameObjectToScene(ejectedShellLeft, SceneManager.GetSceneAt(1));
+			GameObject ejectedShellLeft = Instantiate(_shellLeft3rdPerson, _shellLeft3rdPerson.transform.position, _shellLeft3rdPerson.transform.rotation);
+			ejectedShellLeft.transform.SetParent(null);
+			ejectedShellLeft.layer = LayerMask.NameToLayer("Default");
+			SceneManager.MoveGameObjectToScene(ejectedShellLeft, SceneManager.GetSceneAt(1));
 
-				Renderer rendererLeft = ejectedShellLeft.GetComponent<Renderer>();
-				rendererLeft.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.On;
+			Renderer rendererLeft = ejectedShellLeft.GetComponent<Renderer>();
+			rendererLeft.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.On;
 
-				Rigidbody rbLeft = ejectedShellLeft.AddComponent<Rigidbody>();
-				rbLeft.useGravity = true;
-				rbLeft.AddForce(_shellLeft3rdPerson.transform.up * 2f, ForceMode.Impulse);
+			Rigidbody rbLeft = ejectedShellLeft.AddComponent<Rigidbody>();
+			rbLeft.useGravity = true;
+			rbLeft.AddForce(_shellLeft3rdPerson.transform.up * 2f, ForceMode.Impulse);
 
-				_shellLeft3rdPerson.SetActive(false);
+			_shellLeft3rdPerson.SetActive(false);
 
-				StartCoroutine(AddEjectedShellColliderDelayed(ejectedShellLeft));
-			}
+			StartCoroutine(AddEjectedShellColliderDelayed(ejectedShellLeft));
+			
 		}
 	}
 

@@ -199,7 +199,7 @@ public abstract class WeaponRangedAbstract : WeaponAbstract
 		StartCoroutine(ShowMuzzleVFX());
 
 		NPCmagazineAmmoCurrent--;
-		Debug.Log("SHOOT NPC" + WeaponNameSystem + " " + NPCmagazineAmmoCurrent);
+		//Debug.Log("SHOOT NPC" + WeaponNameSystem + " " + NPCmagazineAmmoCurrent);
 		StartCoroutine(OnSpecificShootMechanics());
 
 		_currentWeaponShootRoutine = StartCoroutine(_weaponAnimationOuter.ShootNPC(this));
