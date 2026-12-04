@@ -41,16 +41,13 @@ public class HeadBlendShapesController : MonoBehaviour
 
 		if (!_isThisPlayerHead)
 		{
-			//_NPCStateMachineController.NewNPCstate += CloseEyes;
-			//_NPCStateMachineController.NewNPCstate += StopBlinking;
-			//_NPCStateMachineController.NewNPCstate += ResetAllBlendShapesFacialExpressions;
+			_NPCStateMachineController.OnNewNPCstate += CheckForNPCstateBlendShapeAction;
 
 			if (_NPCDialogueController != null)
 			{
 				_NPCDialogueController.OnChangeBlendShapeFacialExpression += ChangeBlendShapeFacialExpression;
 				_NPCDialogueController.OnResetAllBlendShapesFacialExpressions += ResetAllBlendShapesFacialExpressions;
 				_NPCDialogueController.OnResetAllBlendShapesPhonemes += ResetAllBlendShapesPhonemes;
-				_NPCStateMachineController.OnNewNPCstate += CheckForNPCstateBlendShapeAction;
 			}
 		}
 	}
@@ -59,16 +56,13 @@ public class HeadBlendShapesController : MonoBehaviour
 	{
 		if (!_isThisPlayerHead)
 		{
-			//_NPCStateMachineController.NewNPCstate -= CloseEyes;
-			//_NPCStateMachineController.NewNPCstate -= StopBlinking;
-			//_NPCStateMachineController.NewNPCstate -= ResetAllBlendShapesFacialExpressions;
+			_NPCStateMachineController.OnNewNPCstate -= CheckForNPCstateBlendShapeAction;
 
 			if (_NPCDialogueController != null)
 			{
 				_NPCDialogueController.OnChangeBlendShapeFacialExpression -= ChangeBlendShapeFacialExpression;
 				_NPCDialogueController.OnResetAllBlendShapesFacialExpressions -= ResetAllBlendShapesFacialExpressions;
 				_NPCDialogueController.OnResetAllBlendShapesPhonemes -= ResetAllBlendShapesPhonemes;
-				_NPCStateMachineController.OnNewNPCstate -= CheckForNPCstateBlendShapeAction;
 			}
 		}
 	}
