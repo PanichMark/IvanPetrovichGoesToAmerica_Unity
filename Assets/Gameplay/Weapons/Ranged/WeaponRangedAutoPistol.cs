@@ -16,7 +16,7 @@ public class WeaponRangedAutoPistol : WeaponRangedAbstract
 	public override bool IsReloadingAnimationSingle => true;
 
 	public override float TimeBetweenAbilityToAttack => throw new System.NotImplementedException();
-	public override int NPCmagazineAmmoMax => 20;
+	public override int NPCmagazineAmmoMax => 30;
 
 	private SkinnedMeshRenderer _bergmann1stPersonGunMesh;
 	private SkinnedMeshRenderer _bergmann3rdPersonGunMesh;
@@ -52,7 +52,10 @@ public class WeaponRangedAutoPistol : WeaponRangedAbstract
 
 	protected override void InitializeWeaponRangedNPC()
 	{
-
+		_bergmann3rdPersonGunMesh = gameObject.transform.Find("Weapon_Ranged_BergmannBayard_Gun").GetComponent<SkinnedMeshRenderer>();
+		_ejectedBullet3rdPersonSpawnPoint = gameObject.transform.Find("SpawnBullet").GetComponent<Transform>();
+		_ejectedBullet = gameObject.transform.Find("Bullet").gameObject;
+		_magazine3rdPersonOld = gameObject.transform.Find("Magazine").gameObject;
 	}
 
 	private void ShowMagazine1stPersonNewVisibility()
@@ -111,12 +114,18 @@ public class WeaponRangedAutoPistol : WeaponRangedAbstract
 			if (timer < 0.02f)
 			{
 				float t = Mathf.Clamp01(timer / 0.02f);
-				_bergmann1stPersonGunMesh.SetBlendShapeWeight(shapeIndex, Mathf.Lerp(0f, 100f, t));
+				if (_isWeaponPlayer)
+				{
+					_bergmann1stPersonGunMesh.SetBlendShapeWeight(shapeIndex, Mathf.Lerp(0f, 100f, t));
+				}
 				_bergmann3rdPersonGunMesh.SetBlendShapeWeight(shapeIndex, Mathf.Lerp(0f, 100f, t));
 			}
 			else if (timer >= 0.02f && timer < 0.06f)
 			{
-				_bergmann1stPersonGunMesh.SetBlendShapeWeight(shapeIndex, 100f);
+				if (_isWeaponPlayer)
+				{
+					_bergmann1stPersonGunMesh.SetBlendShapeWeight(shapeIndex, 100f);
+				}
 				_bergmann3rdPersonGunMesh.SetBlendShapeWeight(shapeIndex, 100f);
 				if (timer >= 0.04f && timer < 0.04f + Time.deltaTime)
 				{
@@ -126,26 +135,41 @@ public class WeaponRangedAutoPistol : WeaponRangedAbstract
 			else if (timer >= 0.06f)
 			{
 				float t = Mathf.Clamp01((timer - 0.06f) / 0.02f);
-				_bergmann1stPersonGunMesh.SetBlendShapeWeight(shapeIndex, Mathf.Lerp(100f, 0f, t));
+				if (_isWeaponPlayer)
+				{
+					_bergmann1stPersonGunMesh.SetBlendShapeWeight(shapeIndex, Mathf.Lerp(100f, 0f, t));
+				}
 				_bergmann3rdPersonGunMesh.SetBlendShapeWeight(shapeIndex, Mathf.Lerp(100f, 0f, t));
 			}
 			timer += Time.deltaTime;
 			yield return null;
 		}
-		_bergmann1stPersonGunMesh.SetBlendShapeWeight(shapeIndex, 0f);
+
+		if (_isWeaponPlayer)
+		{
+			_bergmann1stPersonGunMesh.SetBlendShapeWeight(shapeIndex, 0f);
+		}
 		_bergmann3rdPersonGunMesh.SetBlendShapeWeight(shapeIndex, 0f);
 	}
 
 	private void EjectBullet()
 	{
 		GameObject ejectedBullet = null;
-		Transform spawnPoint;
+		Transform spawnPoint = null;
 
-		if (_playerCameraStateMachineController.CurrentPlayerCameraStateType == PlayerCameraStateTypes.FirstPerson)
+		if (_isWeaponPlayer)
 		{
-			spawnPoint = _ejectedBullet1stPersonSpawnPoint;
+			if (_playerCameraStateMachineController.CurrentPlayerCameraStateType == PlayerCameraStateTypes.FirstPerson)
+			{
+				spawnPoint = _ejectedBullet1stPersonSpawnPoint;
+			}
+			else
+			{
+				spawnPoint = _ejectedBullet3rdPersonSpawnPoint;
+			}
 		}
-		else
+
+		if (_isWeaponPlayer == false)
 		{
 			spawnPoint = _ejectedBullet3rdPersonSpawnPoint;
 		}
@@ -162,11 +186,19 @@ public class WeaponRangedAutoPistol : WeaponRangedAbstract
 		Rigidbody rb = ejectedBullet.AddComponent<Rigidbody>();
 		rb.useGravity = true;
 
-		if (_playerCameraStateMachineController.CurrentPlayerCameraStateType == PlayerCameraStateTypes.FirstPerson)
+		if (_isWeaponPlayer)
 		{
-			rb.AddForce(_ejectedBullet1stPersonSpawnPoint.up * 3f, ForceMode.Impulse);
+			if (_playerCameraStateMachineController.CurrentPlayerCameraStateType == PlayerCameraStateTypes.FirstPerson)
+			{
+				rb.AddForce(_ejectedBullet1stPersonSpawnPoint.up * 3f, ForceMode.Impulse);
+			}
+			else
+			{
+				rb.AddForce(_ejectedBullet3rdPersonSpawnPoint.up * 3f, ForceMode.Impulse);
+			}
 		}
-		else
+
+		if (_isWeaponPlayer == false)
 		{
 			rb.AddForce(_ejectedBullet3rdPersonSpawnPoint.up * 3f, ForceMode.Impulse);
 		}
