@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class InteractionObjectPickableNonThrowableMusicalInstrument : InteractionObjectPickableNonThrowableAbstract
 {
+	[Header("Musical Instrument")]
 	[SerializeField] private float AnimationDuration;
 	private const float TargetWeight = 100f;
 
