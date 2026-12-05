@@ -1,16 +1,30 @@
+﻿using System.Collections;
 using UnityEngine;
 
-public class WeaponMeleeThrusting : MonoBehaviour
+public class WeaponMeleeThrusting : WeaponMeleeAbstract
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+	public override float MeleeAttackDelay => throw new System.NotImplementedException();
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+	public override WeaponsMeleeTypes WeaponMeleeType => WeaponsMeleeTypes.Thrusting;
+
+	public override PlayerWeaponNames WeaponName => PlayerWeaponNames.Rapier;
+
+	public override WeaponTypes WeaponType => WeaponTypes.Melee;
+
+	public override float TimeBetweenAbilityToAttack => throw new System.NotImplementedException();
+
+	public override bool IsWeaponAuto => false;
+
+	public override float WeaponAttackSpeedRate => throw new System.NotImplementedException();
+
+	public override IEnumerator InspectWeaponAnimation()
+	{
+		yield return null;
+		//throw new System.NotImplementedException();
+	}
+
+	protected override void InitializeWeaponMeleePlayer()
+	{
+		//throw new System.NotImplementedException();
+	}
 }

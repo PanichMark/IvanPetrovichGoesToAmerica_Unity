@@ -132,6 +132,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1a9c30556e6ec2b4e9904167aea04aaa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _weaponDamage: 10
+  _weaponIconBig: {fileID: 0}
+  _weaponIconSmall: {fileID: 0}
+  _weaponSoundAttack: {fileID: 0}
 --- !u!82 &5498858707205079824
 AudioSource:
   m_ObjectHideFlags: 0
