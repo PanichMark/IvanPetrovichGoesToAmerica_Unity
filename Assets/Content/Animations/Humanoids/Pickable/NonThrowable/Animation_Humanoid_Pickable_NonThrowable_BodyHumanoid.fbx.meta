@@ -59,19 +59,19 @@ ModelImporter:
       - path: 
         weight: 1
       - path: Armature_Humanoid
-        weight: 1
+        weight: 0
       - path: Armature_Humanoid/Root
-        weight: 1
+        weight: 0
       - path: Armature_Humanoid/Root/ChestPheumaticPiston_Bottom.L
-        weight: 1
+        weight: 0
       - path: Armature_Humanoid/Root/ChestPheumaticPiston_Bottom.R
-        weight: 1
+        weight: 0
       - path: Armature_Humanoid/Root/Monowheel_Segment1
-        weight: 1
+        weight: 0
       - path: Armature_Humanoid/Root/Monowheel_Segment1/Monowheel_Segment2
-        weight: 1
+        weight: 0
       - path: Armature_Humanoid/Root/Spine
-        weight: 1
+        weight: 0
       - path: Armature_Humanoid/Root/Spine/Arm.L
         weight: 1
       - path: Armature_Humanoid/Root/Spine/Arm.L/Forearm.L
@@ -153,9 +153,9 @@ ModelImporter:
       - path: Armature_Humanoid/Root/Spine/Arm.R/Forearm.R/UniversalJoint_Palm_Swivel.R/UniversalJoint_Palm_Ball.R
         weight: 1
       - path: Armature_Humanoid/Root/Spine/ChestPheumaticPiston_Top.L
-        weight: 1
+        weight: 0
       - path: Armature_Humanoid/Root/Spine/ChestPheumaticPiston_Top.R
-        weight: 1
+        weight: 0
       - path: Armature_Humanoid/Root/Spine/Neck
         weight: 0
       - path: Armature_Humanoid/Root/Spine/Neck/Head
@@ -165,43 +165,43 @@ ModelImporter:
       - path: Armature_Humanoid/Root/Spine/Neck_Segment1/Neck_Segment2
         weight: 0
       - path: Armature_Humanoid/Root/Spine/UniversalJoint_Shoulder_Swivel.L
-        weight: 1
+        weight: 0
       - path: Armature_Humanoid/Root/Spine/UniversalJoint_Shoulder_Swivel.L/UniversalJoint_Shoulder_Ball.L
-        weight: 1
+        weight: 0
       - path: Armature_Humanoid/Root/Spine/UniversalJoint_Shoulder_Swivel.R
-        weight: 1
+        weight: 0
       - path: Armature_Humanoid/Root/Spine/UniversalJoint_Shoulder_Swivel.R/UniversalJoint_Shoulder_Ball.R
-        weight: 1
+        weight: 0
       - path: Armature_Humanoid/Root/Spine/WeaponSlot_Chest
-        weight: 1
+        weight: 0
       - path: Armature_Humanoid/Root/Thigh.L
-        weight: 1
+        weight: 0
       - path: Armature_Humanoid/Root/Thigh.L/Leg.L
-        weight: 1
+        weight: 0
       - path: Armature_Humanoid/Root/Thigh.L/Leg.L/Foot.L
-        weight: 1
+        weight: 0
       - path: Armature_Humanoid/Root/Thigh.L/Leg.L/Foot.L/Toes.L
-        weight: 1
+        weight: 0
       - path: Armature_Humanoid/Root/Thigh.R
-        weight: 1
+        weight: 0
       - path: Armature_Humanoid/Root/Thigh.R/Leg.R
-        weight: 1
+        weight: 0
       - path: Armature_Humanoid/Root/Thigh.R/Leg.R/Foot.R
-        weight: 1
+        weight: 0
       - path: Armature_Humanoid/Root/Thigh.R/Leg.R/Foot.R/Toes.R
-        weight: 1
+        weight: 0
       - path: Armature_Humanoid/Root/UniversalJoint_Hip_Swivel.L
-        weight: 1
+        weight: 0
       - path: Armature_Humanoid/Root/UniversalJoint_Hip_Swivel.L/UniversalJoint_Hip_Ball.L
-        weight: 1
+        weight: 0
       - path: Armature_Humanoid/Root/UniversalJoint_Hip_Swivel.R
-        weight: 1
+        weight: 0
       - path: Armature_Humanoid/Root/UniversalJoint_Hip_Swivel.R/UniversalJoint_Hip_Ball.R
-        weight: 1
+        weight: 0
       - path: Armature_Humanoid/Root/WeaponSlot_Belt
-        weight: 1
+        weight: 0
       maskType: 1
-      maskSource: {fileID: 31900000, guid: e1ff3be0015553b4dba85ecf26ce1d3d, type: 2}
+      maskSource: {fileID: 31900000, guid: e5ed30242418d1148928016adb193199, type: 2}
       additiveReferencePoseFrame: 0
     isReadable: 0
   meshes:

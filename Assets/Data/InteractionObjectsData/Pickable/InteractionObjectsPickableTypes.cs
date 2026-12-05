@@ -7,6 +7,8 @@
 	SafeRound,
 	SafeRoundDoor,
 	Accordion,
+	Trombone,
+	Guitar,
 	BodyHumanoid,
 	Pig,
 	SniperFifle,
