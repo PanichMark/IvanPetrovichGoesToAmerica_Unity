@@ -6,6 +6,7 @@ public class InteractionObjectPickableNonThrowableMusicalInstrument : Interactio
 	[Header("Musical Instrument")]
 	[SerializeField] private float AnimationDuration;
 	private const float TargetWeight = 100f;
+	private Coroutine _currentMuscialInstrumentCourutine;
 
 	 //= 0.604f;
 
@@ -16,13 +17,13 @@ public class InteractionObjectPickableNonThrowableMusicalInstrument : Interactio
 	{
 		base.PickUpObject(isPickedUpByLoadSafeFile);
 		_animationStartTime = Time.time;
-		StartCoroutine(PlayMusicalInstrumentBlendShapeAnimation());
+		_currentMuscialInstrumentCourutine = StartCoroutine(PlayMusicalInstrumentBlendShapeAnimation());
 	}
 
 	public override void DropOffObject()
 	{
 		base.DropOffObject();
-		StopAllCoroutines();
+		StopCoroutine(_currentMuscialInstrumentCourutine);
 		SetMusicalInstrumentBlendShape(0f);
 		
 	}
