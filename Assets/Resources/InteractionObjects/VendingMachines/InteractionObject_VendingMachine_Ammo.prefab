@@ -449,6 +449,12 @@ MonoBehaviour:
   - AmmoName: InteractionObject_Loot_Ammo_12gauge_Box
     AmmoPrefab: {fileID: 4070691657063921009, guid: 6dfaa9beae9a57843bcbace056946cc1, type: 3}
     Price: 30
+  - AmmoName: InteractionObject_Loot_Ammo_12gauge_Box
+    AmmoPrefab: {fileID: 4070691657063921009, guid: 5b73fd8becab19f449ff9c047e5bd1c9, type: 3}
+    Price: 10
+  - AmmoName: InteractionObject_Loot_Ammo_12gauge_Box
+    AmmoPrefab: {fileID: 4070691657063921009, guid: 769f001fc56bd514ca53cacc0604e90a, type: 3}
+    Price: 3
 --- !u!65 &3774697815736373161
 BoxCollider:
   m_ObjectHideFlags: 0
