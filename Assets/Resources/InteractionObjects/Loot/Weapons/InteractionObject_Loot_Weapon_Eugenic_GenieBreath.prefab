@@ -9,8 +9,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 548694978812824670}
-  - component: {fileID: 1526130528456516440}
   - component: {fileID: 5777788428298599057}
+  - component: {fileID: 81922604538293621}
   m_Layer: 0
   m_Name: InteractionObject_Loot_Weapon_Eugenic_GenieBreath
   m_TagString: Interactable
@@ -35,7 +35,24 @@ Transform:
   - {fileID: 6491700229591651114}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &1526130528456516440
+--- !u!114 &5777788428298599057
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2185277230314554520}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5fb92d919352d142bd32d533ff243cd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _interactionObjectNameSystem: Weapon_Eugenic_GenieBreath
+  _lootObjectIcon: {fileID: 21300000, guid: 7ce50be7ea090864d8c7a6957ce3eafc, type: 3}
+  _weapon: {fileID: 2235938425154306676, guid: 365964d639e756047950d9cb38ee7afe, type: 3}
+  _noteObject: {fileID: 0}
+  _cutsceneController: {fileID: 0}
+--- !u!65 &81922604538293621
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -54,24 +71,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.13387161, y: 0.26576146, z: 0.18020695}
-  m_Center: {x: -0.0329087, y: 0.13232185, z: -0.0018598586}
---- !u!114 &5777788428298599057
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2185277230314554520}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c5fb92d919352d142bd32d533ff243cd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _interactionObjectNameSystem: Weapon_Eugenic_GenieBreath
-  _lootObjectIcon: {fileID: 21300000, guid: 7ce50be7ea090864d8c7a6957ce3eafc, type: 3}
-  _weapon: {fileID: 2235938425154306676, guid: 365964d639e756047950d9cb38ee7afe, type: 3}
-  _noteObject: {fileID: 0}
+  m_Size: {x: 0.18, y: 0.26617882, z: 0.13477185}
+  m_Center: {x: 0, y: 0.12975879, z: 0.014418501}
 --- !u!1 &5060760318699567138
 GameObject:
   m_ObjectHideFlags: 0

@@ -26,13 +26,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1415689023662264621}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0.70606935, w: 0.70814276}
-  m_LocalPosition: {x: 0.045, y: 0.018, z: -0.109}
+  m_LocalRotation: {x: 0.42937204, y: 0.42937207, z: 0.5618182, w: 0.5618182}
+  m_LocalPosition: {x: -0, y: 0.032, z: -0.206}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6027873586887390053}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 89.832}
+  m_LocalEulerAnglesHint: {x: 0, y: 74.778, z: 90}
 --- !u!33 &6895459523681104709
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -40,7 +40,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1415689023662264621}
-  m_Mesh: {fileID: -7150438883319287721, guid: 3b3914c48f875f04981fc3f406f1205f, type: 3}
+  m_Mesh: {fileID: 5983280664172015696, guid: 3b3914c48f875f04981fc3f406f1205f, type: 3}
 --- !u!23 &3456563353728578323
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -65,6 +65,7 @@ MeshRenderer:
   m_RendererPriority: 0
   m_Materials:
   - {fileID: 2100000, guid: 40a2200b27914f5458da58bc1e07ca0f, type: 2}
+  - {fileID: 2100000, guid: dabc7eb9e0587ad43aefa06f721b4a28, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -95,8 +96,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6027873586887390053}
-  - component: {fileID: 1951249842840423559}
   - component: {fileID: 4592685040853342463}
+  - component: {fileID: 5766141575482740691}
   m_Layer: 0
   m_Name: InteractionObject_Loot_Weapon_Melee_Baton
   m_TagString: Interactable
@@ -120,7 +121,24 @@ Transform:
   - {fileID: 5429798178782624408}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
---- !u!65 &1951249842840423559
+--- !u!114 &4592685040853342463
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4564314732972607286}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5fb92d919352d142bd32d533ff243cd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _interactionObjectNameSystem: Weapon_Melee_Baton
+  _lootObjectIcon: {fileID: 21300000, guid: c6755365b57ff8a4897d259f9f164d60, type: 3}
+  _weapon: {fileID: 4834892234495708273, guid: 49643d32c6595304f84297c5ab491994, type: 3}
+  _noteObject: {fileID: 0}
+  _cutsceneController: {fileID: 0}
+--- !u!65 &5766141575482740691
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -139,21 +157,5 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.1698451, y: 0.06525546, z: 0.7778456}
-  m_Center: {x: 0.07015395, y: 0.023296982, z: 0.11107719}
---- !u!114 &4592685040853342463
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4564314732972607286}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c5fb92d919352d142bd32d533ff243cd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _interactionObjectNameSystem: Weapon_Melee_Baton
-  _lootObjectIcon: {fileID: 21300000, guid: c6755365b57ff8a4897d259f9f164d60, type: 3}
-  _weapon: {fileID: 4834892234495708273, guid: 49643d32c6595304f84297c5ab491994, type: 3}
-  _noteObject: {fileID: 0}
+  m_Size: {x: 0.37, y: 0.07229813, z: 0.7}
+  m_Center: {x: -0, y: 0.036709886, z: 0}

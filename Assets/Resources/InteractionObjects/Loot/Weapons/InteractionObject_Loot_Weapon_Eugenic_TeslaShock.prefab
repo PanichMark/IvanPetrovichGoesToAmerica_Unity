@@ -227,7 +227,7 @@ BoxCollider:
   m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 0.13999726, y: 0.26488096, z: 0.12999448}
-  m_Center: {x: -0.03500139, y: 0.13239583, z: -0.000000007450581}
+  m_Center: {x: 0, y: 0.13239583, z: -0.000000007450581}
 --- !u!114 &2627606877959691733
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -244,3 +244,4 @@ MonoBehaviour:
   _lootObjectIcon: {fileID: 21300000, guid: e7222cff3c8d1004ab5074f44a8242cb, type: 3}
   _weapon: {fileID: 3614424653599792698, guid: 00d204e59c0c08946b745986cb93a646, type: 3}
   _noteObject: {fileID: 0}
+  _cutsceneController: {fileID: 0}
