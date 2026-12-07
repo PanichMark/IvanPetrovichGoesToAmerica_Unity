@@ -568,6 +568,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: NPC_Automaton_ThinLegless_Shawarmazin
       objectReference: {fileID: 0}
+    - target: {fileID: 5224393819727361492, guid: e4421934d6d69994cbbaab6664eae929, type: 3}
+      propertyPath: _NPCName
+      value: NPC_Shawarmazin
+      objectReference: {fileID: 0}
+    - target: {fileID: 5224393819727361492, guid: e4421934d6d69994cbbaab6664eae929, type: 3}
+      propertyPath: _NPCPhrasesDataAutomaton
+      value: 
+      objectReference: {fileID: 11400000, guid: 7e7c22b91c2e2d44c83590a131b94af9, type: 2}
     - target: {fileID: 7568543073937914440, guid: e4421934d6d69994cbbaab6664eae929, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

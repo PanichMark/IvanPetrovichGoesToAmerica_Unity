@@ -728,8 +728,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 28c6a6ff15aedff47b40d1265118be04, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _NPCName: NPC_Shawarmazin
-  _NPCPhrasesDataAutomaton: {fileID: 11400000, guid: 7e7c22b91c2e2d44c83590a131b94af9, type: 2}
+  _NPCName: 
+  _NPCPhrasesDataAutomaton: {fileID: 0}
 --- !u!114 &5320492875676621522
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1087,7 +1087,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6874894325543305219}
   m_Layer: 0
-  m_Name: 3Dmodel_Automaton_ThinLegless_Shawarmazin
+  m_Name: 3Dmodel_Automaton_ThinLegless
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
