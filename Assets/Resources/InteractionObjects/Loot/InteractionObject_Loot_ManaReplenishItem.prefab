@@ -10,9 +10,11 @@ GameObject:
   m_Component:
   - component: {fileID: 1572725512310258765}
   - component: {fileID: 7656657120540910833}
-  - component: {fileID: 5915489389518927498}
+  - component: {fileID: 4748623709738767131}
+  - component: {fileID: 6841044759522610851}
+  - component: {fileID: 3276143124804100936}
   m_Layer: 0
-  m_Name: InteractionObject_Loot_ManaSyrup
+  m_Name: InteractionObject_Loot_ManaReplenishItem
   m_TagString: Interactable
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -28,10 +30,9 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.7, y: 1.7, z: 1.7}
-  m_ConstrainProportionsScale: 1
-  m_Children:
-  - {fileID: 6887938562457687289}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &7656657120540910833
@@ -46,77 +47,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bdde1a3704ed3764a97ff9711c8f73dc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _interactionObjectNameSystem: InteractionObject_Loot_ManaSyrup
+  _interactionObjectNameSystem: InteractionObject_Loot_DoctorPoppelsTonic
   _lootObjectIcon: {fileID: 21300000, guid: a3e80608a98bcbc439d0b67c91fd3f5f, type: 3}
---- !u!65 &5915489389518927498
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1489394216976377722}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.09027796, y: 0.15512417, z: 0.06406946}
-  m_Center: {x: 0, y: 0.077059485, z: 0}
---- !u!1 &6115060415009459779
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 6887938562457687289}
-  - component: {fileID: 7510038482317630300}
-  - component: {fileID: 5755023614329925526}
-  m_Layer: 0
-  m_Name: 3Dmodel_Prop_Drink_SyrupDoctorPoppels
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &6887938562457687289
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6115060415009459779}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1572725512310258765}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &7510038482317630300
+--- !u!33 &4748623709738767131
 MeshFilter:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6115060415009459779}
-  m_Mesh: {fileID: -4158933760248442334, guid: 70cdd2f8f2aa7ac41b2a4d35f19ce82b, type: 3}
---- !u!23 &5755023614329925526
+  m_GameObject: {fileID: 1489394216976377722}
+  m_Mesh: {fileID: 1394969541071018090, guid: 4bc5535cd4b139149a2696c2d38d0d83, type: 3}
+--- !u!23 &6841044759522610851
 MeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6115060415009459779}
+  m_GameObject: {fileID: 1489394216976377722}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
@@ -133,7 +80,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 7ef7c90fbb06ec24f9f29ea15ad9b581, type: 2}
+  - {fileID: 2100000, guid: 54d66f4ca1ff5754fa3f980217510a42, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -155,3 +102,24 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!65 &3276143124804100936
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1489394216976377722}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.119999915, y: 0.25, z: 0.08099665}
+  m_Center: {x: 0, y: 0.125, z: 0.00049830787}
