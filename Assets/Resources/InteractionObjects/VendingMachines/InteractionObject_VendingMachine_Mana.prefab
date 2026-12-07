@@ -88,6 +88,37 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &3780669113249289446
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6644443303236113110}
+  m_Layer: 0
+  m_Name: GoodsSpawnPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6644443303236113110
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3780669113249289446}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
+  m_LocalPosition: {x: 0.13, y: 0.6812, z: 0.453}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 154420504845724618}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 90}
 --- !u!1 &3919983025175668082
 GameObject:
   m_ObjectHideFlags: 0
@@ -98,6 +129,10 @@ GameObject:
   m_Component:
   - component: {fileID: 154420504845724618}
   - component: {fileID: 9143125571989353483}
+  - component: {fileID: 4223456524322735742}
+  - component: {fileID: 2107408605421702872}
+  - component: {fileID: 1906771618201719898}
+  - component: {fileID: 8432843412743783246}
   m_Layer: 0
   m_Name: InteractionObject_VendingMachine_Mana
   m_TagString: Interactable
@@ -120,6 +155,7 @@ Transform:
   m_Children:
   - {fileID: 1756876698349911680}
   - {fileID: 5440149776096041506}
+  - {fileID: 6644443303236113110}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &9143125571989353483
@@ -135,10 +171,94 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _vendingMachineName: InteractionObject_VendingMachine_Mana
-  _goodsSpawnPoint: {fileID: 0}
+  _goodsSpawnPoint: {fileID: 3780669113249289446}
   _moneyType: 0
   _goodsForSale: {fileID: 1489394216976377722, guid: 5c4485f4e710015448ac7a7a7c8c08ad, type: 3}
   _goodsPrice: 15
+--- !u!65 &4223456524322735742
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3919983025175668082}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.5, y: 1.2002082, z: 0.40206048}
+  m_Center: {x: 0, y: 1.2001047, z: 0.19492088}
+--- !u!65 &2107408605421702872
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3919983025175668082}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.5550579, y: 0.79999995, z: 0.18345134}
+  m_Center: {x: 0.52689666, y: 1.2001047, z: 0.0856163}
+--- !u!65 &1906771618201719898
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3919983025175668082}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.5550579, y: 0.79999995, z: 0.18345134}
+  m_Center: {x: -0.5268967, y: 1.2001047, z: 0.0856163}
+--- !u!65 &8432843412743783246
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3919983025175668082}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.3, y: 0.056429923, z: 0.18463326}
+  m_Center: {x: 0, y: 0.6282157, z: 0.45578748}
 --- !u!1001 &2483619430570909802
 PrefabInstance:
   m_ObjectHideFlags: 0
