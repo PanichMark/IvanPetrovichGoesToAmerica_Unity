@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class InteractionObjectVendingMachineCasino : InteractionObjectVendingMachine, IInteractable
+public class InteractionObjectVendingMachineCasino : InteractionObjectVendingMachine
 {
 	[Header("Casino Prizes")]
 	[SerializeField] private List<GameObject> _prize2Same = new List<GameObject>();
@@ -31,7 +31,7 @@ public class InteractionObjectVendingMachineCasino : InteractionObjectVendingMac
 	private int _casinoResult;
 
 
-	public override string InteractionHintMessageMain => $"{InteractionObjectNameSystem} {_buyFor} {_goodsPrice} {_moneyUI}?";
+	public override string InteractionHintMessageMain => $"{InteractionObjectNameUI} {_buyFor} {_goodsPrice} {_moneyUI}?";
 	public override bool IsInteractionHintMessageFailActive => _isAdditionalInteractionHintActive;
 
 	public override void SetpUpVendingMachine()

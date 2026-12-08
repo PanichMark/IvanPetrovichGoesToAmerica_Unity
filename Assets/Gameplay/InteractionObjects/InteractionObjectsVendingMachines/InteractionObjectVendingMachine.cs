@@ -39,16 +39,20 @@ public class InteractionObjectVendingMachine : GameplayObjectJsonSaveLoad, IInte
 	public virtual bool IsInteractionHintMessageFailActive => _isAdditionalInteractionHintActive;
 
 	public virtual string InteractionObjectNameUI => _localizationManager.GetLocalizedString(InteractionObjectNameSystem, gameObject.name);
+
 	protected override void InitializeGameplayObjectJsonSaveLoad()
 	{
 		_localizationManager = ServiceLocator.Resolve<LocalizationManager>();
 		SetpUpVendingMachine();
 
-		_goodsComponent = _goodsForSale.GetComponent<InteractionObjectLootAbstract>();
+		if (_goodsForSale != null)
+		{
+			_goodsComponent = _goodsForSale.GetComponent<InteractionObjectLootAbstract>();
+			_goodsName = _localizationManager.GetLocalizedString(_goodsComponent.InteractionObjectNameSystem, gameObject.name);
+		}
 
 		_playerResourcesMoneyManager = ServiceLocator.Resolve<PlayerMoneyController>();
-
-		_goodsName = _localizationManager.GetLocalizedString(_goodsComponent.InteractionObjectNameSystem, gameObject.name);
+		
 		_buyFor = _localizationManager.GetLocalizedString("InteractionObject_VendingMachine_BuyFor", gameObject.name);
 		_moneyUI = _localizationManager.GetLocalizedString($"Money_{_moneyType}", gameObject.name);
 
