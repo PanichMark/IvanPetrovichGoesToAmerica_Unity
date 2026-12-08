@@ -43,6 +43,7 @@ Transform:
   - {fileID: 637296134885431603}
   - {fileID: 3927384355022968427}
   - {fileID: 602519561186104158}
+  - {fileID: 495170492783370821}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &7437405697876671158
@@ -57,17 +58,28 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f3979a71ac9413e4e86744fc6b932bf7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _vendingMachineName: 
-  _goodsSpawnPoint: {fileID: 0}
+  _vendingMachineName: InteractionObject_VendingMachine_Casino
+  _goodsSpawnPoint: {fileID: 6556040954532360165}
   _moneyType: 0
   _goodsForSale: {fileID: 0}
-  _goodsPrice: 10
-  _prize2Same: 0
-  _prize3Same: 0
-  _prizeJackpot: 0
-  _slot1: {fileID: 0}
-  _slot2: {fileID: 0}
-  _slot3: {fileID: 0}
+  _goodsPrice: 5
+  _prize2Same:
+  - {fileID: 5444857254240638938, guid: 6538ef550b66b3747a732fb8955431e6, type: 3}
+  - {fileID: 5444857254240638938, guid: 6538ef550b66b3747a732fb8955431e6, type: 3}
+  - {fileID: 5444857254240638938, guid: 6538ef550b66b3747a732fb8955431e6, type: 3}
+  - {fileID: 5444857254240638938, guid: 6538ef550b66b3747a732fb8955431e6, type: 3}
+  _prize3Same:
+  - {fileID: 751171582044607888, guid: 6552881ab8b00b645a20e13f2f2c0f72, type: 3}
+  - {fileID: 7520381233971329940, guid: ba03309ebd508714a97e55fd1b88ad0a, type: 3}
+  _prizeJackpot:
+  - {fileID: 7520381233971329940, guid: ba03309ebd508714a97e55fd1b88ad0a, type: 3}
+  - {fileID: 7520381233971329940, guid: ba03309ebd508714a97e55fd1b88ad0a, type: 3}
+  - {fileID: 7520381233971329940, guid: ba03309ebd508714a97e55fd1b88ad0a, type: 3}
+  - {fileID: 7520381233971329940, guid: ba03309ebd508714a97e55fd1b88ad0a, type: 3}
+  - {fileID: 5656842342774170745, guid: d47be34d72e08204299fc5ee4d1a115f, type: 3}
+  _slot1: {fileID: 8432570918301570863}
+  _slot2: {fileID: 5001228685038927109}
+  _slot3: {fileID: 4144012371329329201}
   _handle: {fileID: 0}
 --- !u!65 &5421692243248589245
 BoxCollider:
@@ -581,6 +593,37 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &6556040954532360165
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 495170492783370821}
+  m_Layer: 0
+  m_Name: SpawnsGoodsPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &495170492783370821
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6556040954532360165}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.598, z: 0.247}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8117344062024863060}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8432570918301570863
 GameObject:
   m_ObjectHideFlags: 0

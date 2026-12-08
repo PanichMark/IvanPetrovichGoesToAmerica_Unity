@@ -12,7 +12,7 @@ public class InteractionObjectVendingMachine : GameplayObjectJsonSaveLoad, IInte
 	private List<GameObject> _spawnedGoods = new List<GameObject>();
 	[Header("Object Info")]
 	[SerializeField] private string _vendingMachineName;
-	[SerializeField] private GameObject _goodsSpawnPoint;
+	[SerializeField] protected GameObject _goodsSpawnPoint;
 	[SerializeField] private PlayerMoneyTypes _moneyType;
 
 	[Header("Goods Info")]
@@ -23,22 +23,22 @@ public class InteractionObjectVendingMachine : GameplayObjectJsonSaveLoad, IInte
 	public bool IsOutOfService { get; protected set; }
 	private InteractionObjectLootAbstract _goodsComponent;
 
-	private string _moneyUI;
+	protected string _moneyUI;
 	public event IInteractable.InteractableObjectHandler OnInteract;
-	private PlayerMoneyController _playerResourcesMoneyManager;
-	private bool _isAdditionalInteractionHintActive;
+	protected PlayerMoneyController _playerResourcesMoneyManager;
+	protected bool _isAdditionalInteractionHintActive;
 	protected LocalizationManager _localizationManager;
-	private string _buyFor;
+	protected string _buyFor;
 
-	private string _interactionHintMessageFail;
+	protected string _interactionHintMessageFail;
 	
 	public virtual string InteractionHintMessageMain => $"{InteractionHintMessageAction} {_goodsName} {_goodsPrice} {_buyFor} {_moneyUI}?";
 	public virtual string InteractionHintMessageFail => _interactionHintMessageFail;
-	public string InteractionHintMessageAction => _localizationManager.GetLocalizedString("UI_HUD_Interaction_HintMessage_Action_Purchase", gameObject.name);
+	public virtual string InteractionHintMessageAction => _localizationManager.GetLocalizedString("UI_HUD_Interaction_HintMessage_Action_Purchase", gameObject.name);
 	public string InteractionObjectNameSystem => _vendingMachineName;
 	public virtual bool IsInteractionHintMessageFailActive => _isAdditionalInteractionHintActive;
 
-	public virtual string InteractionObjectNameUI => null;
+	public virtual string InteractionObjectNameUI => _localizationManager.GetLocalizedString(InteractionObjectNameSystem, gameObject.name);
 	protected override void InitializeGameplayObjectJsonSaveLoad()
 	{
 		_localizationManager = ServiceLocator.Resolve<LocalizationManager>();
@@ -121,7 +121,7 @@ public class InteractionObjectVendingMachine : GameplayObjectJsonSaveLoad, IInte
 		}
 	}
 
-	protected void SpawnGoods()
+	protected virtual void SpawnGoods()
 	{
 		OnInteract?.Invoke();
 
@@ -161,7 +161,7 @@ public class InteractionObjectVendingMachine : GameplayObjectJsonSaveLoad, IInte
 		Interact();
 	}
 
-	public void Electrify(float damage)
+	public virtual void Electrify(float damage)
 	{
 		if (!IsOutOfService)
 		{
@@ -171,14 +171,14 @@ public class InteractionObjectVendingMachine : GameplayObjectJsonSaveLoad, IInte
 			{
 				IsOutOfService = true;
 
-				OnWentOutOfService?.Invoke();
+				InvokeOnWentOutOfService();
 
 				StartCoroutine(BreakDownAndSpawnGoods());
 			}
 		}
 	}
 
-	private IEnumerator BreakDownAndSpawnGoods()
+	protected IEnumerator BreakDownAndSpawnGoods()
 	{
 		for (int i = 0; i < 5; i++)
 		{

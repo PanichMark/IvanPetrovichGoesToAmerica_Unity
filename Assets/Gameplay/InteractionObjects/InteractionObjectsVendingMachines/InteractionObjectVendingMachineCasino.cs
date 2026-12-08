@@ -1,11 +1,14 @@
-﻿using UnityEngine;
+﻿using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.SceneManagement;
 
-public class InteractionObjectVendingMachineCasino : InteractionObjectVendingMachine
+public class InteractionObjectVendingMachineCasino : InteractionObjectVendingMachine, IInteractable
 {
 	[Header("Casino Prizes")]
-	[SerializeField] private int _prize2Same;
-	[SerializeField] private int _prize3Same;
-	[SerializeField] private int _prizeJackpot;
+	[SerializeField] private List<GameObject> _prize2Same = new List<GameObject>();
+	[SerializeField] private List<GameObject> _prize3Same = new List<GameObject>();
+	[SerializeField] private List<GameObject> _prizeJackpot = new List<GameObject>();
 
 	[Header("Casino Objects")]
 	[SerializeField] private GameObject _slot1;
@@ -13,4 +16,286 @@ public class InteractionObjectVendingMachineCasino : InteractionObjectVendingMac
 	[SerializeField] private GameObject _slot3;
 
 	[SerializeField] private GameObject _handle;
+	private const float _rotationSpeed = 720f;
+
+	private const int SectionAngle = 45;
+	private const float InitialSpinDuration = 2f;
+	private const float StopDuration = 0.5f;
+	private const float PrizeSpawnDelay = 0.1f;
+	private const int SectionsPerReel = 8;
+
+	private GameObject[] _slots;
+	private Quaternion[] _slotStartRotations;
+	private int[] _slotInitialOffsets;
+	private bool _isSpinning;
+	private int _casinoResult;
+
+
+	public override string InteractionHintMessageMain => $"{InteractionObjectNameSystem} {_buyFor} {_goodsPrice} {_moneyUI}?";
+	public override bool IsInteractionHintMessageFailActive => _isAdditionalInteractionHintActive;
+
+	public override void SetpUpVendingMachine()
+	{
+		_interactionHintMessageFail = string.Empty;
+		_slots = new[] {_slot1, _slot2, _slot3};
+		_slotStartRotations = new Quaternion[_slots.Length];
+		_slotInitialOffsets = new int[_slots.Length];
+		SetRandomInitialSlotRotations();
+	}
+
+	private void SetRandomInitialSlotRotations()
+	{
+		for (int i = 0; i < _slots.Length; i++)
+		{
+			int sectionOffset = Random.Range(0, SectionsPerReel);
+			int direction = 1;
+			if (Random.Range(0, 2) == 0)
+			{
+				direction = -1;
+			}
+
+			_slotInitialOffsets[i] = direction * sectionOffset * SectionAngle;
+			_slots[i].transform.localRotation *= Quaternion.AngleAxis(_slotInitialOffsets[i], Vector3.right);
+			_slotStartRotations[i] = _slots[i].transform.localRotation;
+		}
+	}
+
+	public new void Interact()
+	{
+		if (!_isSpinning)
+		{
+			if (IsOutOfService)
+			{
+				_interactionHintMessageFail = $"{_localizationManager.GetLocalizedString("UI_HUD_Interaction_HintMessage_Fail_OutOfService", gameObject.name)}!";
+			}
+			else
+			{
+				if (_playerResourcesMoneyManager.PlayerMoneyRubles < _goodsPrice)
+				{
+					_interactionHintMessageFail = $"{_localizationManager.GetLocalizedString("UI_HUD_Interaction_HintMessage_Fail_Money", gameObject.name)}!";
+				}
+				else
+				{
+					_interactionHintMessageFail = "Автомат занят!";
+					_playerResourcesMoneyManager.DeductMoney(-_goodsPrice);
+					StartCoroutine(PlayCasino());
+				}
+			}
+		}
+	}
+
+	public override void Electrify(float damage)
+	{
+		if (!_isSpinning)
+		{
+			if (!IsOutOfService)
+			{
+				_vendingMachineElectroHealth -= damage;
+
+				if (_vendingMachineElectroHealth <= 0)
+				{
+					IsOutOfService = true;
+
+					InvokeOnWentOutOfService();
+
+					StartCoroutine(BreakDownAndSpawnGoods());
+				}
+			}
+		}
+	}
+
+	public new void InteractAfterDialogueOrCutscene()
+	{
+		Interact();
+	}
+
+	private IEnumerator PlayCasino()
+	{
+		_isSpinning = true;
+		int[] resultSections = new int[_slots.Length];
+		float[] currentAngles = new float[_slots.Length];
+
+		float elapsed = 0f;
+		while (elapsed < InitialSpinDuration)
+		{
+			float deltaTime = Time.deltaTime;
+			elapsed += deltaTime;
+			RotateSlots(currentAngles, _rotationSpeed * deltaTime);
+			yield return null;
+		}
+
+		for (int i = 0; i < _slots.Length; i++)
+		{
+			resultSections[i] = Random.Range(0, SectionsPerReel);
+			yield return StopSlot(i, resultSections[i], currentAngles);
+		}
+
+		// Итог рассчитывается только после завершения остановки третьего барабана.
+		_casinoResult = GetResult(resultSections);
+		SpawnGoods();
+	}
+
+	protected override void SpawnGoods()
+	{
+		StartCoroutine(SpawnGoodsCoroutine());
+	}
+
+	private IEnumerator SpawnGoodsCoroutine()
+	{
+		if (_casinoResult == 1)
+		{
+			for (int i = 0; i < _prize2Same.Count; i++)
+			{
+				GameObject spawnedGood = Instantiate(_prize2Same[i], _goodsSpawnPoint.transform.position, _goodsSpawnPoint.transform.rotation);
+				InteractionObjectLootAbstract loot = spawnedGood.GetComponent<InteractionObjectLootAbstract>();
+				loot.SetLootObjectAsVendingMachineGood();
+				SceneManager.MoveGameObjectToScene(spawnedGood, SceneManager.GetSceneAt(1));
+
+				Rigidbody rigidbody = spawnedGood.AddComponent<Rigidbody>();
+				rigidbody.isKinematic = false;
+				rigidbody.useGravity = true;
+
+				if (i < _prize2Same.Count - 1)
+				{
+					yield return new WaitForSeconds(PrizeSpawnDelay);
+				}
+			}
+		}
+		else if (_casinoResult == 2)
+		{
+			for (int i = 0; i < _prize3Same.Count; i++)
+			{
+				GameObject spawnedGood = Instantiate(_prize3Same[i], _goodsSpawnPoint.transform.position, _goodsSpawnPoint.transform.rotation);
+				InteractionObjectLootAbstract loot = spawnedGood.GetComponent<InteractionObjectLootAbstract>();
+				loot.SetLootObjectAsVendingMachineGood();
+				SceneManager.MoveGameObjectToScene(spawnedGood, SceneManager.GetSceneAt(1));
+
+				Rigidbody rigidbody = spawnedGood.AddComponent<Rigidbody>();
+				rigidbody.isKinematic = false;
+				rigidbody.useGravity = true;
+
+				if (i < _prize3Same.Count - 1)
+				{
+					yield return new WaitForSeconds(PrizeSpawnDelay);
+				}
+			}
+		}
+		else if (_casinoResult == 3)
+		{
+			for (int i = 0; i < _prizeJackpot.Count; i++)
+			{
+				GameObject spawnedGood = Instantiate(_prizeJackpot[i], _goodsSpawnPoint.transform.position, _goodsSpawnPoint.transform.rotation);
+				InteractionObjectLootAbstract loot = spawnedGood.GetComponent<InteractionObjectLootAbstract>();
+				loot.SetLootObjectAsVendingMachineGood();
+				SceneManager.MoveGameObjectToScene(spawnedGood, SceneManager.GetSceneAt(1));
+
+				Rigidbody rigidbody = spawnedGood.AddComponent<Rigidbody>();
+				rigidbody.isKinematic = false;
+				rigidbody.useGravity = true;
+
+				if (i < _prizeJackpot.Count - 1)
+				{
+					yield return new WaitForSeconds(PrizeSpawnDelay);
+				}
+			}
+		}
+
+		_interactionHintMessageFail = string.Empty;
+		_isSpinning = false;
+	}
+
+	private void RotateSlots(float[] currentAngles, float deltaAngle)
+	{
+		for (int i = 0; i < _slots.Length; i++)
+		{
+			currentAngles[i] += deltaAngle;
+			_slots[i].transform.localRotation = _slotStartRotations[i] * Quaternion.AngleAxis(currentAngles[i], Vector3.right);
+		}
+	}
+
+	private IEnumerator StopSlot(int slotIndex, int resultSection, float[] currentAngles)
+	{
+		float targetAngle = resultSection * SectionAngle - _slotInitialOffsets[slotIndex];
+		float remainingAngle = Mathf.Repeat(targetAngle - currentAngles[slotIndex], 360f);
+		if (remainingAngle < SectionAngle)
+		{
+			remainingAngle += 360f;
+		}
+
+		float startAngle = currentAngles[slotIndex];
+		float endAngle = startAngle + remainingAngle;
+		float elapsed = 0f;
+
+		while (elapsed < StopDuration)
+		{
+			float deltaTime = Time.deltaTime;
+			elapsed += deltaTime;
+			float progress = Mathf.Clamp01(elapsed / StopDuration);
+			float easedProgress = 1f - Mathf.Pow(1f - progress, 3f);
+			currentAngles[slotIndex] = Mathf.Lerp(startAngle, endAngle, easedProgress);
+			_slots[slotIndex].transform.localRotation = _slotStartRotations[slotIndex] * Quaternion.AngleAxis(currentAngles[slotIndex], Vector3.right);
+
+			for (int i = 0; i < _slots.Length; i++)
+			{
+				if (i > slotIndex)
+				{
+					currentAngles[i] += _rotationSpeed * deltaTime;
+					_slots[i].transform.localRotation = _slotStartRotations[i] * Quaternion.AngleAxis(currentAngles[i], Vector3.right);
+				}
+			}
+
+			yield return null;
+		}
+
+		currentAngles[slotIndex] = endAngle;
+		_slots[slotIndex].transform.localRotation = _slotStartRotations[slotIndex] * Quaternion.AngleAxis(endAngle, Vector3.right);
+	}
+
+	private int GetResult(int[] sections)
+	{
+		int symbol0 = GetSymbol(sections[0]);
+		int symbol1 = GetSymbol(sections[1]);
+		int symbol2 = GetSymbol(sections[2]);
+
+		if (symbol0 == 0 && symbol1 == 0 && symbol2 == 0)
+		{
+			return 3; // JACKPOT
+		}
+		else if (symbol0 == symbol1 && symbol1 == symbol2)
+		{
+			return 2; // MEDIUM
+		}
+		else if (symbol0 == symbol1 || symbol1 == symbol2 || symbol0 == symbol2)
+		{
+			return 1; // SMALL
+		}
+		else
+		{
+			return 0; // LOSS
+		}
+	}
+
+	private int GetSymbol(int section)
+	{
+		if (section == 0)
+		{
+			return 0; // JACKPOT
+		}
+		else if (section <= 2)
+		{
+			return 1; // A
+		}
+		else if (section <= 4)
+		{
+			return 2; // B
+		}
+		else if (section <= 6)
+		{
+			return 3; // C
+		}
+		else
+		{
+			return 4; // D
+		}
+	}
 }
