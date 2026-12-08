@@ -133,10 +133,16 @@ public class InteractionObjectVendingMachineCasino : InteractionObjectVendingMac
 		{
 			resultSections[i] = Random.Range(0, SectionsPerReel);
 			yield return StopSlot(i, resultSections[i], currentAngles);
+			Debug.Log($"Slot {i} stopped on cell {resultSections[i]}");
 		}
 
 		// Итог рассчитывается только после завершения остановки третьего барабана.
 		_casinoResult = GetResult(resultSections);
+		if (_casinoResult == 3)
+		{
+			Debug.Log("Jackpot");
+		}
+
 		StartCoroutine(SpawnPrizeItemsCoroutine());
 	}
 
@@ -256,49 +262,21 @@ public class InteractionObjectVendingMachineCasino : InteractionObjectVendingMac
 
 	private int GetResult(int[] sections)
 	{
-		int symbol0 = GetSymbol(sections[0]);
-		int symbol1 = GetSymbol(sections[1]);
-		int symbol2 = GetSymbol(sections[2]);
-
-		if (symbol0 == 0 && symbol1 == 0 && symbol2 == 0)
+		if (sections[0] == 0 && sections[1] == 0 && sections[2] == 0)
 		{
 			return 3; // JACKPOT
 		}
-		else if (symbol0 == symbol1 && symbol1 == symbol2)
+		else if (sections[0] == sections[1] && sections[1] == sections[2])
 		{
-			return 2; // MEDIUM
+			return 2; // MEDIUM: три одинаковых обычных секции
 		}
-		else if (symbol0 == symbol1 || symbol1 == symbol2 || symbol0 == symbol2)
+		else if (sections[0] == sections[1] || sections[1] == sections[2] || sections[0] == sections[2])
 		{
-			return 1; // SMALL
+			return 1; // SMALL: ровно две совпавшие секции
 		}
 		else
 		{
 			return 0; // LOSS
-		}
-	}
-
-	private int GetSymbol(int section)
-	{
-		if (section == 0)
-		{
-			return 0; // JACKPOT
-		}
-		else if (section <= 2)
-		{
-			return 1; // A
-		}
-		else if (section <= 4)
-		{
-			return 2; // B
-		}
-		else if (section <= 6)
-		{
-			return 3; // C
-		}
-		else
-		{
-			return 4; // D
 		}
 	}
 }

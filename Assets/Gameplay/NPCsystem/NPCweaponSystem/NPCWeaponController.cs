@@ -207,9 +207,20 @@ public class NPCweaponController : MonoBehaviour
 		_wasWeaponDropped = true;
 
 		_NPCweaponInstance.transform.SetParent(null);
-		_NPCweaponInstance.AddComponent<Rigidbody>();
-		var droppedWeaponCollider = _NPCweaponInstance.AddComponent<MeshCollider>();
-		droppedWeaponCollider.convex = true;
+
+		Rigidbody firstRigidbody = null;
+
+		foreach (var renderer in _NPCweaponInstance.GetComponentsInChildren<Renderer>(true))
+		{
+			if (renderer is MeshRenderer || renderer is SkinnedMeshRenderer)
+			{
+				if (firstRigidbody == null)
+					firstRigidbody = renderer.gameObject.AddComponent<Rigidbody>();
+
+				var meshCollider = renderer.gameObject.AddComponent<MeshCollider>();
+				meshCollider.convex = true;
+			}
+		}
 	}
 
 	private void TransferWeaponEugenicBones(WeaponHandType weaponHand)

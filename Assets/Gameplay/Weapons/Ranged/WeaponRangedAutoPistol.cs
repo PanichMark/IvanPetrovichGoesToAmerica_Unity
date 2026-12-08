@@ -37,8 +37,8 @@ public class WeaponRangedAutoPistol : WeaponRangedAbstract
 
 	protected override void InitializeWeaponRangedPlayer()
 	{
-		_bergmann1stPersonGunMesh = FirstPersonWeaponModelInstance.transform.Find("Weapon_Ranged_BergmannBayard_Gun").GetComponent<SkinnedMeshRenderer>();
-		_bergmann3rdPersonGunMesh = ThirdPersonWeaponModelInstance.transform.Find("Weapon_Ranged_BergmannBayard_Gun").GetComponent<SkinnedMeshRenderer>();
+		_bergmann1stPersonGunMesh = FirstPersonWeaponModelInstance.GetComponent<SkinnedMeshRenderer>();
+		_bergmann3rdPersonGunMesh = ThirdPersonWeaponModelInstance.GetComponent<SkinnedMeshRenderer>();
 
 		_ejectedBullet1stPersonSpawnPoint = FirstPersonWeaponModelInstance.transform.Find("SpawnBullet").GetComponent<Transform>();
 		_ejectedBullet3rdPersonSpawnPoint = ThirdPersonWeaponModelInstance.transform.Find("SpawnBullet").GetComponent<Transform>();
@@ -54,7 +54,7 @@ public class WeaponRangedAutoPistol : WeaponRangedAbstract
 
 	protected override void InitializeWeaponRangedNPC()
 	{
-		_bergmann3rdPersonGunMesh = gameObject.transform.Find("Weapon_Ranged_BergmannBayard_Gun").GetComponent<SkinnedMeshRenderer>();
+		_bergmann3rdPersonGunMesh = gameObject.GetComponent<SkinnedMeshRenderer>();
 		_ejectedBullet3rdPersonSpawnPoint = gameObject.transform.Find("SpawnBullet").GetComponent<Transform>();
 		_ejectedBullet = gameObject.transform.Find("Bullet").gameObject;
 		_magazine3rdPersonOld = gameObject.transform.Find("Magazine").gameObject;
