@@ -16,6 +16,9 @@ public class InteractionObjectVendingMachineCasino : InteractionObjectVendingMac
 	[SerializeField] private GameObject _slot3;
 
 	[SerializeField] private GameObject _handle;
+	private const float HandleTiltAngle = 45f;
+	private const float HandleTiltDuration = 0.3f;
+
 	private const float _rotationSpeed = 720f;
 
 	private const int SectionAngle = 45;
@@ -92,6 +95,30 @@ public class InteractionObjectVendingMachineCasino : InteractionObjectVendingMac
 		}
 	}
 
+	private IEnumerator TiltHandleCoroutine()
+	{
+		Quaternion rest = _handle.transform.localRotation;
+		float elapsed = 0f;
+		while (elapsed < HandleTiltDuration)
+		{
+			elapsed += Time.deltaTime;
+			float t = Mathf.Clamp01(elapsed / HandleTiltDuration);
+			_handle.transform.localRotation = rest * Quaternion.AngleAxis(Mathf.Lerp(0f, HandleTiltAngle, t), Vector3.right);
+			yield return null;
+		}
+		_handle.transform.localRotation = rest * Quaternion.AngleAxis(HandleTiltAngle, Vector3.right);
+
+		elapsed = 0f;
+		while (elapsed < HandleTiltDuration)
+		{
+			elapsed += Time.deltaTime;
+			float t = Mathf.Clamp01(elapsed / HandleTiltDuration);
+			_handle.transform.localRotation = rest * Quaternion.AngleAxis(Mathf.Lerp(HandleTiltAngle, 0f, t), Vector3.right);
+			yield return null;
+		}
+		_handle.transform.localRotation = rest;
+	}
+
 	public override void Electrify(float damage)
 	{
 		if (!_isSpinning)
@@ -115,7 +142,8 @@ public class InteractionObjectVendingMachineCasino : InteractionObjectVendingMac
 	private IEnumerator PlayCasino()
 	{
 		_isAdditionalInteractionHintActive = true;
-
+		StartCoroutine(TiltHandleCoroutine());
+		yield return new WaitForSeconds(HandleTiltDuration);
 		_isSpinning = true;
 		int[] resultSections = new int[_slots.Length];
 		float[] currentAngles = new float[_slots.Length];

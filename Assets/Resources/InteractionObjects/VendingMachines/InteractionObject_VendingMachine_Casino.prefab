@@ -80,7 +80,7 @@ MonoBehaviour:
   _slot1: {fileID: 8432570918301570863}
   _slot2: {fileID: 5001228685038927109}
   _slot3: {fileID: 4144012371329329201}
-  _handle: {fileID: 0}
+  _handle: {fileID: 4015411453870773674}
 --- !u!65 &5421692243248589245
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -313,7 +313,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: fb3affaa98cca6b4b9400fbd7eb62e61, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -571,7 +571,8 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: fb3affaa98cca6b4b9400fbd7eb62e61, type: 2}
+  - {fileID: 2100000, guid: 22e83288c6ac97e49b407d9efe74711b, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
