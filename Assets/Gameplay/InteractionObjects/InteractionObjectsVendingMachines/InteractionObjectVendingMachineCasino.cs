@@ -1,16 +1,16 @@
-using UnityEngine;
+﻿using UnityEngine;
 
-public class InteractionObjectVendingMachineCasino : MonoBehaviour
+public class InteractionObjectVendingMachineCasino : InteractionObjectVendingMachine
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+	[Header("Casino Prizes")]
+	[SerializeField] private int _prize2Same;
+	[SerializeField] private int _prize3Same;
+	[SerializeField] private int _prizeJackpot;
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+	[Header("Casino Objects")]
+	[SerializeField] private GameObject _slot1;
+	[SerializeField] private GameObject _slot2;
+	[SerializeField] private GameObject _slot3;
+
+	[SerializeField] private GameObject _handle;
 }

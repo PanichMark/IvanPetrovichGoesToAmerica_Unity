@@ -106,7 +106,7 @@ public class JsonSavefile
 		PlayerBehaviour.WasPlayerArmed = false;
 
 		// PlayerMovement
-		PlayerMovement.PlayerPosition = new Vector3(0, 0, -5);
+		PlayerMovement.PlayerPosition = new Vector3(0, 0, 0);
 		PlayerMovement.PlayerRotation = new Quaternion(0, 0, 0, 0);
 		PlayerMovement.PlayerMovementStateType = PlayerMovementStateTypes.PlayerIdleStanding.ToString();
 
