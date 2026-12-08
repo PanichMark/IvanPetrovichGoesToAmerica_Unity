@@ -58,7 +58,7 @@ public class WeaponMeleeBaton : WeaponMeleeSwinging
 			return;
 		}
 
-		StartCoroutine(SingleMeleeWeaponAttack());
+		StartCoroutine(SingleMeleeWeaponAttackPlayer());
 
 	}
 

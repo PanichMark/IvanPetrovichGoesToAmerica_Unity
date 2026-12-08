@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class WeaponMeleeThrusting : WeaponMeleeAbstract
 {
-	public override float MeleeAttackDelay => throw new System.NotImplementedException();
+	public override float MeleeAttackDelay => 0.2f;
 
 	public override WeaponsMeleeTypes WeaponMeleeType => WeaponsMeleeTypes.Thrusting;
 
@@ -15,7 +15,7 @@ public class WeaponMeleeThrusting : WeaponMeleeAbstract
 
 	public override bool IsWeaponAuto => false;
 
-	public override float WeaponAttackSpeedRate => throw new System.NotImplementedException();
+	public override float WeaponAttackSpeedRate => 0.4f;
 
 	public override IEnumerator InspectWeaponAnimation()
 	{

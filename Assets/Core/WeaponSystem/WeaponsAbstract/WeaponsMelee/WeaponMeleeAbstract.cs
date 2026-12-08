@@ -10,6 +10,7 @@ public abstract class WeaponMeleeAbstract : WeaponAbstract
 	protected float _forwardOffset;
 	public abstract float MeleeAttackDelay { get; }
 	protected Coroutine _currentWeaponPlayerMeleeAttackRoutine;
+	protected Coroutine _currentWeaponNPCMeleeAttackRoutine;
 	abstract public WeaponsMeleeTypes WeaponMeleeType {  get; }
 
 	public override void InitializeWeaponPlayer()
@@ -42,7 +43,18 @@ public abstract class WeaponMeleeAbstract : WeaponAbstract
 		else
 		{
 			IsWeaponAttacking = true;
-			StartCoroutine(SingleMeleeWeaponAttack());
+			StartCoroutine(SingleMeleeWeaponAttackPlayer());
+		}
+	}
+
+	public override void WeaponNPCattack()
+	{
+		//Debug.Log(NPCmagazineAmmoCurrent);
+		if (IsWeaponAttacking == false)
+		{
+			IsWeaponAttacking = true;
+			StartCoroutine(SingleMeleeWeaponAttackNPC());
+			//Debug.Log("TRY COURUTINE");
 		}
 	}
 
@@ -81,7 +93,7 @@ public abstract class WeaponMeleeAbstract : WeaponAbstract
 	{
 		while (IsWeaponPlayerAutoAttacking)
 		{
-			StartCoroutine(SingleMeleeWeaponAttack());
+			StartCoroutine(SingleMeleeWeaponAttackPlayer());
 
 			yield return new WaitForSeconds(WeaponAttackSpeedRate);
 		}
@@ -90,7 +102,7 @@ public abstract class WeaponMeleeAbstract : WeaponAbstract
 		_currentWeaponPlayerAutoAttackCourutine = null;
 	}
 
-	protected virtual IEnumerator SingleMeleeWeaponAttack()
+	protected virtual IEnumerator SingleMeleeWeaponAttackPlayer()
 	{
 		StartCoroutine(DelayAttackSound());
 
@@ -122,9 +134,44 @@ public abstract class WeaponMeleeAbstract : WeaponAbstract
 		_currentWeaponPlayerMeleeAttackRoutine = null;
 	}
 
+	protected virtual IEnumerator SingleMeleeWeaponAttackNPC()
+	{
+		StartCoroutine(DelayAttackSound());
+
+		_currentWeaponNPCMeleeAttackRoutine = StartCoroutine(_weaponAnimationOuter.NPCattackAnimation(this));
+
+		Vector3 startPoint = _attackPoint.transform.position + _attackPoint.transform.forward * _forwardOffset;
+		Vector3 endPoint = startPoint + _attackPoint.transform.up * _capsuleHeight;
+
+		RaycastHit[] hits = Physics.CapsuleCastAll(startPoint, endPoint, _capsuleRadius, _attackPoint.transform.forward, 0f);
+
+		foreach (RaycastHit hit in hits)
+		{
+			if (hit.collider.gameObject == _attackPoint)
+				continue;
+
+			if (hit.collider.TryGetComponent<IDamageable>(out var damageable))
+			{
+				if (_isWeaponPlayer == false && damageable != _NPCuser.GetComponent<IDamageable>())
+				{
+					StartCoroutine(DelayMeleeAttackDamageable(damageable, MeleeAttackDelay));
+				}
+			}
+		}
+
+		yield return _currentWeaponNPCMeleeAttackRoutine;
+
+		if (IsWeaponAuto == false)
+		{
+			IsWeaponAttacking = false;
+		}
+
+		_currentWeaponNPCMeleeAttackRoutine = null;
+	}
+
 	protected IEnumerator DelayMeleeAttackDamageable(IDamageable target, float delayTime)
 	{
-		Debug.Log("DELAY!");
+		//Debug.Log("DELAY!");
 		yield return new WaitForSeconds(delayTime);
 		target.TakeDamage(_weaponDamage);
 

@@ -32,11 +32,11 @@ public class WeaponMeleeSwinging : WeaponMeleeAbstract
 			return;
 		}
 
-		StartCoroutine(SingleMeleeWeaponAttack());
+		StartCoroutine(SingleMeleeWeaponAttackPlayer());
 		
 	}
 
-	protected override IEnumerator SingleMeleeWeaponAttack()
+	protected override IEnumerator SingleMeleeWeaponAttackPlayer()
 	{
 		IsWeaponAttacking = true;
 
@@ -74,7 +74,7 @@ public class WeaponMeleeSwinging : WeaponMeleeAbstract
 
 	protected override IEnumerator DelayAttackSound()
 	{
-		Debug.Log("SOUND ON HIT");
+		//Debug.Log("SOUND ON HIT");
 		yield return new WaitForSeconds(MeleeAttackDelay - 0.35f);
 		_weaponAudioSource.PlayOneShot(_weaponSoundSwing);
 		yield return new WaitForSeconds(0.18f);

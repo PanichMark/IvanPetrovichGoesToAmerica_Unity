@@ -34,7 +34,7 @@ public class WeaponMeleeCircularSaw : WeaponMeleeAbstract
 	}
 	*/
 
-	protected override IEnumerator SingleMeleeWeaponAttack()
+	protected override IEnumerator SingleMeleeWeaponAttackPlayer()
 	{
 		if (!_weaponAudioSource.isPlaying)
 		{
