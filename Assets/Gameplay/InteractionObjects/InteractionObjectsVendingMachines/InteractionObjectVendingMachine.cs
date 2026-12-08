@@ -69,7 +69,11 @@ public class InteractionObjectVendingMachine : GameplayObjectJsonSaveLoad, IInte
 	{
 		_localizationManager = localizationManager;
 
-		_goodsName = _localizationManager.GetLocalizedString(_goodsComponent.InteractionObjectNameSystem, gameObject.name);
+		if (_goodsForSale != null)
+		{
+			_goodsName = _localizationManager.GetLocalizedString(_goodsComponent.InteractionObjectNameSystem, gameObject.name);
+		}
+		
 		_moneyUI = _localizationManager.GetLocalizedString($"Money_{_moneyType}", gameObject.name);
 		_buyFor = _localizationManager.GetLocalizedString("InteractionObject_VendingMachine_BuyFor", gameObject.name);
 	}
@@ -83,7 +87,7 @@ public class InteractionObjectVendingMachine : GameplayObjectJsonSaveLoad, IInte
 		_localizationManager.OnLanguageChanged -= ChangeLangauge;
 	}
 
-	public void Interact()
+	public virtual void Interact()
 	{
 		if (!IsOutOfService)
 		{
@@ -114,7 +118,7 @@ public class InteractionObjectVendingMachine : GameplayObjectJsonSaveLoad, IInte
 				Debug.Log("Недостаточно денег");
 
 				_isAdditionalInteractionHintActive = true;
-				_interactionHintMessageFail = $"{_localizationManager.GetLocalizedString("UI_HUD_Interaction_HintMessage_Fail_Money", gameObject.name)}!";
+				_interactionHintMessageFail = $"{_localizationManager.GetLocalizedString("UI_HUD_Interaction_HintMessage_Fail_NotEnoughMoney", gameObject.name)}!";
 			}
 		}
 		else

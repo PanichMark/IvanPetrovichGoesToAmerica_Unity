@@ -19,7 +19,7 @@ public class InteractionObjectVendingMachineCasino : InteractionObjectVendingMac
 	private const float _rotationSpeed = 720f;
 
 	private const int SectionAngle = 45;
-	private const float InitialSpinDuration = 2f;
+	private const float InitialSpinDuration = 1f;
 	private const float StopDuration = 0.5f;
 	private const float PrizeSpawnDelay = 0.1f;
 	private const int SectionsPerReel = 8;
@@ -60,7 +60,7 @@ public class InteractionObjectVendingMachineCasino : InteractionObjectVendingMac
 		}
 	}
 
-	public new void Interact()
+	public override void Interact()
 	{
 		if (!_isSpinning)
 		{
@@ -72,15 +72,18 @@ public class InteractionObjectVendingMachineCasino : InteractionObjectVendingMac
 			{
 				if (_playerResourcesMoneyManager.PlayerMoneyRubles < _goodsPrice)
 				{
-					_interactionHintMessageFail = $"{_localizationManager.GetLocalizedString("UI_HUD_Interaction_HintMessage_Fail_Money", gameObject.name)}!";
+					_interactionHintMessageFail = $"{_localizationManager.GetLocalizedString("UI_HUD_Interaction_HintMessage_Fail_NotEnoughMoney", gameObject.name)}!";
 				}
 				else
 				{
-					_interactionHintMessageFail = "Автомат занят!";
 					_playerResourcesMoneyManager.DeductMoney(-_goodsPrice);
 					StartCoroutine(PlayCasino());
 				}
 			}
+		}
+		else
+		{
+			_interactionHintMessageFail = $"{_localizationManager.GetLocalizedString("UI_HUD_Interaction_HintMessage_Fail_Wait", gameObject.name)}!";
 		}
 	}
 
@@ -111,6 +114,8 @@ public class InteractionObjectVendingMachineCasino : InteractionObjectVendingMac
 
 	private IEnumerator PlayCasino()
 	{
+		_isAdditionalInteractionHintActive = true;
+
 		_isSpinning = true;
 		int[] resultSections = new int[_slots.Length];
 		float[] currentAngles = new float[_slots.Length];
@@ -202,6 +207,7 @@ public class InteractionObjectVendingMachineCasino : InteractionObjectVendingMac
 
 		_interactionHintMessageFail = string.Empty;
 		_isSpinning = false;
+		_isAdditionalInteractionHintActive = false;
 	}
 
 	private void RotateSlots(float[] currentAngles, float deltaAngle)
