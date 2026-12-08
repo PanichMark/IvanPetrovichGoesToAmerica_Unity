@@ -62,20 +62,23 @@ public class InteractionObjectVendingMachineCasino : InteractionObjectVendingMac
 
 	public override void Interact()
 	{
-		if (!_isSpinning)
+		if (!IsOutOfService)
 		{
-			if (IsOutOfService)
+			if (_isSpinning)
 			{
-				_interactionHintMessageFail = $"{_localizationManager.GetLocalizedString("UI_HUD_Interaction_HintMessage_Fail_OutOfService", gameObject.name)}!";
+				_isAdditionalInteractionHintActive = true;
+				_interactionHintMessageFail = $"{_localizationManager.GetLocalizedString("UI_HUD_Interaction_HintMessage_Fail_Wait", gameObject.name)}!";
 			}
 			else
 			{
 				if (_playerResourcesMoneyManager.PlayerMoneyRubles < _goodsPrice)
 				{
+					_isAdditionalInteractionHintActive = true;
 					_interactionHintMessageFail = $"{_localizationManager.GetLocalizedString("UI_HUD_Interaction_HintMessage_Fail_NotEnoughMoney", gameObject.name)}!";
 				}
 				else
 				{
+					_isAdditionalInteractionHintActive = false;
 					_playerResourcesMoneyManager.DeductMoney(-_goodsPrice);
 					StartCoroutine(PlayCasino());
 				}
@@ -83,7 +86,9 @@ public class InteractionObjectVendingMachineCasino : InteractionObjectVendingMac
 		}
 		else
 		{
-			_interactionHintMessageFail = $"{_localizationManager.GetLocalizedString("UI_HUD_Interaction_HintMessage_Fail_Wait", gameObject.name)}!";
+			Debug.Log("Out of service");
+			_isAdditionalInteractionHintActive = true;
+			_interactionHintMessageFail = $"{_localizationManager.GetLocalizedString("UI_HUD_Interaction_HintMessage_Fail_OutOfService", gameObject.name)}!";
 		}
 	}
 
@@ -105,11 +110,6 @@ public class InteractionObjectVendingMachineCasino : InteractionObjectVendingMac
 				}
 			}
 		}
-	}
-
-	public new void InteractAfterDialogueOrCutscene()
-	{
-		Interact();
 	}
 
 	private IEnumerator PlayCasino()
@@ -137,15 +137,10 @@ public class InteractionObjectVendingMachineCasino : InteractionObjectVendingMac
 
 		// Итог рассчитывается только после завершения остановки третьего барабана.
 		_casinoResult = GetResult(resultSections);
-		SpawnGoods();
+		StartCoroutine(SpawnPrizeItemsCoroutine());
 	}
 
-	protected override void SpawnGoods()
-	{
-		StartCoroutine(SpawnGoodsCoroutine());
-	}
-
-	private IEnumerator SpawnGoodsCoroutine()
+	private IEnumerator SpawnPrizeItemsCoroutine()
 	{
 		if (_casinoResult == 1)
 		{
@@ -209,6 +204,8 @@ public class InteractionObjectVendingMachineCasino : InteractionObjectVendingMac
 		_isSpinning = false;
 		_isAdditionalInteractionHintActive = false;
 	}
+
+
 
 	private void RotateSlots(float[] currentAngles, float deltaAngle)
 	{

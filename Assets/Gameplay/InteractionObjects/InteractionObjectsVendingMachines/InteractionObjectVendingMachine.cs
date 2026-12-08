@@ -9,7 +9,7 @@ public class InteractionObjectVendingMachine : GameplayObjectJsonSaveLoad, IInte
 	public event OutOfServiceHandler OnWentOutOfService;
 
 	public delegate void InteractionDelegate();
-	private List<GameObject> _spawnedGoods = new List<GameObject>();
+	protected List<GameObject> _spawnedGoods = new List<GameObject>();
 	[Header("Object Info")]
 	[SerializeField] private string _vendingMachineName;
 	[SerializeField] protected GameObject _goodsSpawnPoint;
@@ -45,11 +45,10 @@ public class InteractionObjectVendingMachine : GameplayObjectJsonSaveLoad, IInte
 		_localizationManager = ServiceLocator.Resolve<LocalizationManager>();
 		SetpUpVendingMachine();
 
-		if (_goodsForSale != null)
-		{
-			_goodsComponent = _goodsForSale.GetComponent<InteractionObjectLootAbstract>();
-			_goodsName = _localizationManager.GetLocalizedString(_goodsComponent.InteractionObjectNameSystem, gameObject.name);
-		}
+		
+		_goodsComponent = _goodsForSale.GetComponent<InteractionObjectLootAbstract>();
+		_goodsName = _localizationManager.GetLocalizedString(_goodsComponent.InteractionObjectNameSystem, gameObject.name);
+		
 
 		_playerResourcesMoneyManager = ServiceLocator.Resolve<PlayerMoneyController>();
 		
@@ -69,10 +68,9 @@ public class InteractionObjectVendingMachine : GameplayObjectJsonSaveLoad, IInte
 	{
 		_localizationManager = localizationManager;
 
-		if (_goodsForSale != null)
-		{
-			_goodsName = _localizationManager.GetLocalizedString(_goodsComponent.InteractionObjectNameSystem, gameObject.name);
-		}
+		
+		_goodsName = _localizationManager.GetLocalizedString(_goodsComponent.InteractionObjectNameSystem, gameObject.name);
+		
 		
 		_moneyUI = _localizationManager.GetLocalizedString($"Money_{_moneyType}", gameObject.name);
 		_buyFor = _localizationManager.GetLocalizedString("InteractionObject_VendingMachine_BuyFor", gameObject.name);
@@ -104,7 +102,7 @@ public class InteractionObjectVendingMachine : GameplayObjectJsonSaveLoad, IInte
 					return;
 				}
 
-				SpawnGoods();
+				SpawnGoods(false);
 
 				Debug.Log($"Вы купили {_goodsName}");
 
@@ -129,9 +127,12 @@ public class InteractionObjectVendingMachine : GameplayObjectJsonSaveLoad, IInte
 		}
 	}
 
-	protected virtual void SpawnGoods()
+	protected virtual void SpawnGoods(bool spawnsByBreakingDown)
 	{
-		OnInteract?.Invoke();
+		if (spawnsByBreakingDown == false)
+		{
+			OnInteract?.Invoke();
+		}
 
 		Vector3 spawnPosition = _goodsSpawnPoint.transform.position;
 		Quaternion spawnRotation = _goodsSpawnPoint.transform.rotation;
@@ -190,7 +191,7 @@ public class InteractionObjectVendingMachine : GameplayObjectJsonSaveLoad, IInte
 	{
 		for (int i = 0; i < 5; i++)
 		{
-			SpawnGoods();
+			SpawnGoods(true);
 			yield return new WaitForSeconds(0.15f);
 		}
 	}
@@ -249,7 +250,7 @@ public class InteractionObjectVendingMachine : GameplayObjectJsonSaveLoad, IInte
 				{
 					for (int i = 0; i < savedState.VendingMachineSpawnedGoods; i++)
 					{
-						SpawnGoods();
+						SpawnGoods(true);
 					}
 				}
 

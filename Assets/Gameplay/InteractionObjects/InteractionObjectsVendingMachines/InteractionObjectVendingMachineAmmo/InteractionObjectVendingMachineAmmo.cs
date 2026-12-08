@@ -53,7 +53,7 @@ public class InteractionObjectVendingMachineAmmo : InteractionObjectVendingMachi
 				{
 					for (int i = 0; i < savedState.VendingMachineSpawnedGoods; i++)
 					{
-						SpawnGoods();
+						SpawnGoods(true);
 					}
 				}
 
