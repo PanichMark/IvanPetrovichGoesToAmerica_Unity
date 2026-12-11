@@ -838,6 +838,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: InteractionObject_Loot_Weapon_Eugenic_GenieBreath
       objectReference: {fileID: 0}
+    - target: {fileID: 5777788428298599057, guid: 6c7e120269d448f4daae5890dca39dd9, type: 3}
+      propertyPath: _cutsceneController
+      value: 
+      objectReference: {fileID: 286108992}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5564,7 +5568,7 @@ PrefabInstance:
       objectReference: {fileID: 5091319326003894932}
     - target: {fileID: 6558712220525028564, guid: 801157ed5966a994aa173cb627b5930c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1.37
+      value: 8.8
       objectReference: {fileID: 0}
     - target: {fileID: 6558712220525028564, guid: 801157ed5966a994aa173cb627b5930c, type: 3}
       propertyPath: m_LocalPosition.y
@@ -5572,7 +5576,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6558712220525028564, guid: 801157ed5966a994aa173cb627b5930c, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 4.8859425
+      value: 7.09
       objectReference: {fileID: 0}
     - target: {fileID: 6558712220525028564, guid: 801157ed5966a994aa173cb627b5930c, type: 3}
       propertyPath: m_LocalRotation.w
@@ -5624,7 +5628,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7624668447508454059, guid: 801157ed5966a994aa173cb627b5930c, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
@@ -6301,6 +6305,81 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1298731839}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &286108989
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 286108990}
+  - component: {fileID: 286108992}
+  - component: {fileID: 286108991}
+  m_Layer: 0
+  m_Name: Cutscene_Eugenic_GenieBreath
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &286108990
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 286108989}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1584664266}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!320 &286108991
+PlayableDirector:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 286108989}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_PlayableAsset: {fileID: 11400000, guid: 1a3dc242318dc044f8b205698ae0d3e4, type: 2}
+  m_InitialState: 1
+  m_WrapMode: 2
+  m_DirectorUpdateMode: 2
+  m_InitialTime: 0
+  m_SceneBindings: []
+  m_ExposedReferences:
+    m_References: []
+--- !u!114 &286108992
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 286108989}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7599f708eb5d337479fe1be1ea788468, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _showBlackLines: 1
+  _showMissionGoalHint: 0
+  _cutscenePlayerProxy: {fileID: 236625222}
+  _cutscenePlayerCameraProxy: {fileID: 197507385}
+  _cutsceneDialogueData: {fileID: 0}
+  _animatedNPCs: []
+  _ShouldDisarmPlayer: 0
+  _dialogueActorsMapping: []
+  _newPlayerTransform: {fileID: 0}
+  _shouldLoadScene: 0
+  _sceneToLoadAfterCutscene: 0
+  _NPCstateChanges: []
+  _interactionObjects: []
 --- !u!1 &289092509
 GameObject:
   m_ObjectHideFlags: 0
@@ -12274,8 +12353,8 @@ Transform:
   - {fileID: 1450272501}
   - {fileID: 552947571}
   - {fileID: 978996348}
-  - {fileID: 197507386}
   - {fileID: 236625223}
+  - {fileID: 197507386}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &597925195
@@ -19999,7 +20078,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7624668447508454059, guid: 12a052e76e1e93a4dba854ff72171377, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
@@ -29682,6 +29761,38 @@ Transform:
   m_Children:
   - {fileID: 368113599}
   m_Father: {fileID: 184431995}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1584664265
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1584664266}
+  m_Layer: 0
+  m_Name: '### CUTSCENES ###'
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1584664266
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1584664265}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 286108990}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1584841625
 GameObject:
@@ -80337,6 +80448,7 @@ SceneRoots:
   - {fileID: 595408338}
   - {fileID: 304420878}
   - {fileID: 1889913175}
+  - {fileID: 1584664266}
   - {fileID: 543450651816619971}
   - {fileID: 543450653291320266}
   - {fileID: 309337180}
