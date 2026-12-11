@@ -606,8 +606,4 @@ public class WeaponSpecialCrossbow : WeaponAbstract
 		_Crossbow3rdPersonSkinnedMesh.SetBlendShapeWeight(0, 100f);
 	}
 
-	public override IEnumerator InspectWeaponAnimation()
-	{
-		throw new System.NotImplementedException();
-	}
 }

@@ -104,8 +104,5 @@ public class WeaponMeleeCircularSaw : WeaponMeleeAbstract
 		_sawBlade3rdPerson.transform.localEulerAngles = Vector3.zero;
 	}
 
-	public override IEnumerator InspectWeaponAnimation()
-	{
-		throw new System.NotImplementedException();
-	}
+
 }

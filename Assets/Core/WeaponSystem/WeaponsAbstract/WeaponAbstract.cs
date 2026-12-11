@@ -69,7 +69,7 @@ public abstract class WeaponAbstract : MonoBehaviour
 
 	public abstract IEnumerator AutoAttackWeaponPlayerCourutine();
 
-	public abstract IEnumerator InspectWeaponAnimation();
+	//public abstract IEnumerator InspectWeaponAnimation();
 
 	public void InstantiateWeaponPlayer(PlayerWeaponController playerWeaponController, WeaponHandType handType)
 	{

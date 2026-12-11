@@ -23,10 +23,7 @@ public class WeaponSpecialPocketWatch : WeaponAbstract
 		throw new System.NotImplementedException();
 	}
 
-	public override IEnumerator InspectWeaponAnimation()
-	{
-		throw new System.NotImplementedException();
-	}
+
 
 	public override void StartAutoAttackingWeaponPlayer()
 	{

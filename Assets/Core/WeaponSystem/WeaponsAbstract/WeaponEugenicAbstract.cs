@@ -164,10 +164,7 @@ public abstract class WeaponEugenicAbstract : WeaponAbstract
 
 	protected abstract void InitializeWeaponEugenicNPC();
 
-	private void OnDestroy()
-	{
-		//TurnEugenicVFXOff();
-	}
+
 
 
 
@@ -185,6 +182,7 @@ public abstract class WeaponEugenicAbstract : WeaponAbstract
 		_eugenicBottle.gameObject.SetActive(true);
 	}
 
+	/*
 	public override IEnumerator InspectWeaponAnimation()
 	{
 		//Destroy(gameObject);
@@ -195,23 +193,23 @@ public abstract class WeaponEugenicAbstract : WeaponAbstract
 
 		yield return new WaitForSecondsRealtime(3.33f);
 
-		HideEugenicBottleCap();
+		//HideEugenicBottleCap();
 
 		yield return new WaitForSecondsRealtime(4.58f);
 
-		ShowEugenicInspectEverything();
+		//ShowEugenicInspectEverything();
 
 
 		yield return new WaitForSecondsRealtime(3.2f);
 
-		HideEugenicInspectVFXs();
+		//HideEugenicInspectVFX();
 
 		yield return new WaitForSecondsRealtime(0.8f);
 
 		// Смотрим, тот ли это вообще объект по ID
 		//Debug.Log("BEFORE DESTROY: " + _eugenicEffectRightHand.name + " Instance ID: " + _eugenicEffectRightHand.GetInstanceID());
 
-		DestoryAllInspectedEugenicStuff();
+		//DestoryAllInspectedEugenicStuff();
 
 
 
@@ -221,8 +219,9 @@ public abstract class WeaponEugenicAbstract : WeaponAbstract
 
 		yield return null;
 	}
+	*/
 
-	private void DestoryAllInspectedEugenicStuff()
+	public void DestoryAllInspectedEugenicStuff()
 	{
 		Destroy(_eugenicEffectRightHand);
 		Destroy(_eugenicEffectLeftHand);
@@ -232,7 +231,7 @@ public abstract class WeaponEugenicAbstract : WeaponAbstract
 		Destroy(gameObject);
 	}
 
-	private void ShowEugenicInspectEverything()
+	public void ShowEugenicInspectEverything()
 	{
 		_vfxInstanceInspectRight = Instantiate(_VFXeffect);
 		_vfxInstanceInspectRight.transform.SetParent(_firstPersonRightHandWeaponSlotTransform, false);
@@ -250,7 +249,7 @@ public abstract class WeaponEugenicAbstract : WeaponAbstract
 		ChangeEugenicInspectVFXtransform();
 	}
 
-	private void HideEugenicInspectVFXs()
+	public void HideEugenicInspectVFX()
 	{
 		Destroy(_vfxInstanceInspectRight);
 		Destroy(_vfxInstanceInspectLeft);

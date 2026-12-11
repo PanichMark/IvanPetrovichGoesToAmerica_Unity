@@ -107,10 +107,7 @@ public class WeaponSpecialMonocular : WeaponAbstract
 		//_currentWeaponPlayerMeleeAttackRoutine = null;
 	}
 
-	public override IEnumerator InspectWeaponAnimation()
-	{
-		throw new System.NotImplementedException();
-	}
+
 
 	public override void OnHideWeaponPlayer()
 	{

@@ -17,11 +17,7 @@ public class WeaponMeleeThrusting : WeaponMeleeAbstract
 
 	public override float WeaponAttackSpeedRate => 0.4f;
 
-	public override IEnumerator InspectWeaponAnimation()
-	{
-		yield return null;
-		//throw new System.NotImplementedException();
-	}
+
 
 	protected override void InitializeWeaponMeleePlayer()
 	{

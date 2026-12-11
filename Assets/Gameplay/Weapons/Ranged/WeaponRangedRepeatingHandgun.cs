@@ -24,10 +24,7 @@ public class WeaponRangedRepeatingHandgun : WeaponRangedAbstract
 
 	protected override float _waitForAmmoRefillPlayer => throw new System.NotImplementedException();
 
-	public override IEnumerator InspectWeaponAnimation()
-	{
-		throw new System.NotImplementedException();
-	}
+
 	protected override void InitializeWeaponRangedNPC()
 	{
 

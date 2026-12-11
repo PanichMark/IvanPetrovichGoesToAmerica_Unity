@@ -84,12 +84,7 @@ public class WeaponMeleeSwinging : WeaponMeleeAbstract
 		yield return null;
 	}
 
-	public override IEnumerator InspectWeaponAnimation()
-	{
-		throw new System.NotImplementedException();
 
-		// baton isnt inspected but given straigth away during Bistro fight tutorial
-	}
 
 
 

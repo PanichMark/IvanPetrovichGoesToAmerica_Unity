@@ -114,10 +114,7 @@ public class WeaponRangedTranquilizer : WeaponRangedAbstract
 		_dart3rdPerson.SetActive(true);
 	}
 
-	public override IEnumerator InspectWeaponAnimation()
-	{
-		throw new System.NotImplementedException();
-	}
+
 
 	protected override IEnumerator OnSpecificShootMechanics()
 	{

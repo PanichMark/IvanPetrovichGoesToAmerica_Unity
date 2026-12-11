@@ -639,6 +639,12 @@ public class CutsceneController : MonoBehaviour
 		}
 		else
 		{
+			SceneManager.MoveGameObjectToScene(_playerBootstrap, SceneManager.GetSceneAt(1));
+			_playerBootstrap.transform.SetParent(_cutscenePlayerProxy.transform);
+
+			SceneManager.MoveGameObjectToScene(_playerCameraBootstrap, SceneManager.GetSceneAt(1));
+			_playerCameraBootstrap.transform.SetParent(_cutscenePlayerCameraProxy.transform);
+
 			//_playerAnimator1stPerson.updateMode = AnimatorUpdateMode.UnscaledTime;
 
 			var inspectedWeaponModel = Instantiate(inspectedWeapon);
@@ -652,7 +658,7 @@ public class CutsceneController : MonoBehaviour
 
 
 			_playerWeaponFirstPersonRenderer.ShowBothHandsForWeaponInspectionCutscene();
-			StartCoroutine(inspectedWeaponComponent.InspectWeaponAnimation());
+			//StartCoroutine(inspectedWeaponComponent.InspectWeaponAnimation());
 		}
 
 		//Debug.Log(_playerBootstrap.transform.localPosition);

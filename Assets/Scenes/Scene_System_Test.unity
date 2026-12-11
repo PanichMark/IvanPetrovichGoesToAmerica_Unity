@@ -845,13 +845,107 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2185277230314554520, guid: 6c7e120269d448f4daae5890dca39dd9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 52850208}
   m_SourcePrefab: {fileID: 100100000, guid: 6c7e120269d448f4daae5890dca39dd9, type: 3}
 --- !u!4 &52850206 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 548694978812824670, guid: 6c7e120269d448f4daae5890dca39dd9, type: 3}
   m_PrefabInstance: {fileID: 52850205}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &52850207 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2185277230314554520, guid: 6c7e120269d448f4daae5890dca39dd9, type: 3}
+  m_PrefabInstance: {fileID: 52850205}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &52850208
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 52850207}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e52de21a22b6dd44c9cc19f810c65059, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Events:
+    m_Signals:
+    - {fileID: 11400000, guid: c955eee288bd4b94c9cc09a61c84ec5f, type: 2}
+    - {fileID: 11400000, guid: 70ad5a2e285d6f542a950a17d1842d40, type: 2}
+    - {fileID: 11400000, guid: d185a6d4a5ad75c4baef9a112dfac2f6, type: 2}
+    - {fileID: 11400000, guid: cceb6e989fab18841994c35b9eeaa806, type: 2}
+    m_Events:
+    - m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 52850209}
+          m_TargetAssemblyTypeName: InteractionObjectLootWeapon, Gameplay
+          m_MethodName: EugenicHideEugenicBottleCap
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+    - m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 52850209}
+          m_TargetAssemblyTypeName: InteractionObjectLootWeapon, Gameplay
+          m_MethodName: EugenicShowEugenicInspectEverything
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+    - m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 52850209}
+          m_TargetAssemblyTypeName: InteractionObjectLootWeapon, Gameplay
+          m_MethodName: EugenicHideEugenicInspectVFX
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+    - m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 52850209}
+          m_TargetAssemblyTypeName: InteractionObjectLootWeapon, Gameplay
+          m_MethodName: EugenicDestoryAllInspectedEugenicStuff
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+--- !u!114 &52850209 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5777788428298599057, guid: 6c7e120269d448f4daae5890dca39dd9, type: 3}
+  m_PrefabInstance: {fileID: 52850205}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 52850207}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5fb92d919352d142bd32d533ff243cd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &55994867
 GameObject:
   m_ObjectHideFlags: 0
@@ -4480,8 +4574,8 @@ Animator:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 197507385}
   m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 0}
+  m_Avatar: {fileID: 9000000, guid: eabc6cfb9e5dfc34599a448a430f7105, type: 3}
+  m_Controller: {fileID: 9100000, guid: 5e14507f2465b3f4d98111813ae37a35, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -13926,7 +14020,7 @@ PlayableDirector:
   m_GameObject: {fileID: 719121666}
   m_Enabled: 1
   serializedVersion: 3
-  m_PlayableAsset: {fileID: 11400000, guid: 1a3dc242318dc044f8b205698ae0d3e4, type: 2}
+  m_PlayableAsset: {fileID: 11400000, guid: d7af80069bb46774eb23e354cf71d5b2, type: 2}
   m_InitialState: 0
   m_WrapMode: 2
   m_DirectorUpdateMode: 2
@@ -18678,13 +18772,107 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4793054199715212614, guid: bbdce214040c2ba4e80e54bc63aeb4c4, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 962933820}
   m_SourcePrefab: {fileID: 100100000, guid: bbdce214040c2ba4e80e54bc63aeb4c4, type: 3}
 --- !u!4 &962933818 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 468643292361079720, guid: bbdce214040c2ba4e80e54bc63aeb4c4, type: 3}
   m_PrefabInstance: {fileID: 962933817}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &962933819 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4793054199715212614, guid: bbdce214040c2ba4e80e54bc63aeb4c4, type: 3}
+  m_PrefabInstance: {fileID: 962933817}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &962933820
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 962933819}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e52de21a22b6dd44c9cc19f810c65059, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Events:
+    m_Signals:
+    - {fileID: 11400000, guid: c955eee288bd4b94c9cc09a61c84ec5f, type: 2}
+    - {fileID: 11400000, guid: 70ad5a2e285d6f542a950a17d1842d40, type: 2}
+    - {fileID: 11400000, guid: d185a6d4a5ad75c4baef9a112dfac2f6, type: 2}
+    - {fileID: 11400000, guid: cceb6e989fab18841994c35b9eeaa806, type: 2}
+    m_Events:
+    - m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 962933821}
+          m_TargetAssemblyTypeName: InteractionObjectLootWeapon, Gameplay
+          m_MethodName: EugenicHideEugenicBottleCap
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+    - m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 962933821}
+          m_TargetAssemblyTypeName: InteractionObjectLootWeapon, Gameplay
+          m_MethodName: EugenicShowEugenicInspectEverything
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+    - m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 962933821}
+          m_TargetAssemblyTypeName: InteractionObjectLootWeapon, Gameplay
+          m_MethodName: EugenicHideEugenicInspectVFX
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+    - m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 962933821}
+          m_TargetAssemblyTypeName: InteractionObjectLootWeapon, Gameplay
+          m_MethodName: EugenicDestoryAllInspectedEugenicStuff
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+--- !u!114 &962933821 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2627606877959691733, guid: bbdce214040c2ba4e80e54bc63aeb4c4, type: 3}
+  m_PrefabInstance: {fileID: 962933817}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 962933819}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5fb92d919352d142bd32d533ff243cd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &968480583
 GameObject:
   m_ObjectHideFlags: 0

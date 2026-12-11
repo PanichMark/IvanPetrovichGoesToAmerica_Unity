@@ -418,8 +418,5 @@ public class WeaponRangedShotgun : WeaponRangedAbstract
 		obj.AddComponent<BoxCollider>();
 	}
 
-	public override IEnumerator InspectWeaponAnimation()
-	{
-		throw new System.NotImplementedException();
-	}
+
 }
