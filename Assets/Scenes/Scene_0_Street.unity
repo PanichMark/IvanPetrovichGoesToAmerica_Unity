@@ -233,6 +233,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vegetation_Crop_Korn (29)
       objectReference: {fileID: 0}
+    - target: {fileID: 8008166955645043938, guid: 31b2e41790b84ee45a7df84c46b80eba, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -814,6 +818,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vegetation_Tree_Birch (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 1234318456213242001, guid: 7345c41fadf28d14b939b0c9dabe9c93, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 4577684267614168319, guid: 7345c41fadf28d14b939b0c9dabe9c93, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 8091622301470988441, guid: 7345c41fadf28d14b939b0c9dabe9c93, type: 3}
       propertyPath: m_LocalPosition.x
       value: -50.91
@@ -1180,6 +1192,10 @@ PrefabInstance:
     - target: {fileID: 8008166955645043938, guid: 31b2e41790b84ee45a7df84c46b80eba, type: 3}
       propertyPath: m_Name
       value: Vegetation_Crop_Korn (34)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8008166955645043938, guid: 31b2e41790b84ee45a7df84c46b80eba, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1769,9 +1785,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vegetation_Vegetable_Tomato (19)
       objectReference: {fileID: 0}
+    - target: {fileID: 6294723441708070136, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 8450580906449370205, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.16
+      objectReference: {fileID: 0}
+    - target: {fileID: 8956807976918429859, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2002,6 +2026,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vegetation_Crop_Korn (30)
       objectReference: {fileID: 0}
+    - target: {fileID: 8008166955645043938, guid: 31b2e41790b84ee45a7df84c46b80eba, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2059,9 +2087,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vegetation_Vegetable_Tomato (13)
       objectReference: {fileID: 0}
+    - target: {fileID: 6294723441708070136, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 8450580906449370205, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.53
+      objectReference: {fileID: 0}
+    - target: {fileID: 8956807976918429859, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2079,6 +2115,10 @@ PrefabInstance:
     - target: {fileID: 1723326337997286575, guid: 63c5d257a66b85b498d9de3bb061b191, type: 3}
       propertyPath: m_Name
       value: Vegetation_Bush_Medium (13)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1723326337997286575, guid: 63c5d257a66b85b498d9de3bb061b191, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 4204753472159680855, guid: 63c5d257a66b85b498d9de3bb061b191, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2222,6 +2262,10 @@ PrefabInstance:
     - target: {fileID: 1723326337997286575, guid: 63c5d257a66b85b498d9de3bb061b191, type: 3}
       propertyPath: m_Name
       value: Vegetation_Bush_Medium (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1723326337997286575, guid: 63c5d257a66b85b498d9de3bb061b191, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 4204753472159680855, guid: 63c5d257a66b85b498d9de3bb061b191, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2850,7 +2894,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &57744576
 Transform:
@@ -3585,7 +3629,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &66664316
 Transform:
@@ -3762,7 +3806,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &69815915
 Transform:
@@ -4422,7 +4466,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &81504624
 Transform:
@@ -4752,6 +4796,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vegetation_Crop_Korn (31)
       objectReference: {fileID: 0}
+    - target: {fileID: 8008166955645043938, guid: 31b2e41790b84ee45a7df84c46b80eba, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4981,6 +5029,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vegetation_Crop_Korn (37)
       objectReference: {fileID: 0}
+    - target: {fileID: 8008166955645043938, guid: 31b2e41790b84ee45a7df84c46b80eba, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5174,7 +5226,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &91826091
 Transform:
@@ -5432,7 +5484,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &94343846
 Transform:
@@ -5947,7 +5999,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &103605750
 Transform:
@@ -6405,7 +6457,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &109389336
 Transform:
@@ -6491,7 +6543,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &110433456
 Transform:
@@ -6980,6 +7032,10 @@ PrefabInstance:
     - target: {fileID: 8008166955645043938, guid: 31b2e41790b84ee45a7df84c46b80eba, type: 3}
       propertyPath: m_Name
       value: Vegetation_Crop_Korn (19)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8008166955645043938, guid: 31b2e41790b84ee45a7df84c46b80eba, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -8521,7 +8577,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &137142696
 Transform:
@@ -9036,9 +9092,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vegetation_Vegetable_Tomato
       objectReference: {fileID: 0}
+    - target: {fileID: 6294723441708070136, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 8450580906449370205, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.53
+      objectReference: {fileID: 0}
+    - target: {fileID: 8956807976918429859, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -9313,7 +9377,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &151490349
 Transform:
@@ -9383,6 +9447,93 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 151490348}
   m_Mesh: {fileID: 9036103979598609144, guid: 756fc73fc11adf64198cace1773f6ed7, type: 3}
+--- !u!1 &151566894
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 151566895}
+  - component: {fileID: 151566897}
+  - component: {fileID: 151566896}
+  m_Layer: 0
+  m_Name: Prop_Decoration_Billboard_Roof_3x2 (10)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 2147483647
+  m_IsActive: 1
+--- !u!4 &151566895
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 151566894}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.94307554, z: -0, w: 0.33257863}
+  m_LocalPosition: {x: -27.42, y: 5.57, z: -88.24}
+  m_LocalScale: {x: 1.075, y: 1.075, z: 1.075}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 226581463}
+  m_LocalEulerAnglesHint: {x: 0, y: 141.149, z: 0}
+--- !u!23 &151566896
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 151566894}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 139fe0e5828d37646ad0779523d4b279, type: 2}
+  - {fileID: 2100000, guid: 02ceb6386215cba43beb4ac58a34608b, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &151566897
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 151566894}
+  m_Mesh: {fileID: -5507673599752606587, guid: b51c46aaace7a2440a9cd763f8a5c56f, type: 3}
 --- !u!1001 &152951203
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9394,6 +9545,10 @@ PrefabInstance:
     - target: {fileID: 1723326337997286575, guid: 63c5d257a66b85b498d9de3bb061b191, type: 3}
       propertyPath: m_Name
       value: Vegetation_Bush_Medium (4)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1723326337997286575, guid: 63c5d257a66b85b498d9de3bb061b191, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 4204753472159680855, guid: 63c5d257a66b85b498d9de3bb061b191, type: 3}
       propertyPath: m_LocalPosition.x
@@ -9737,6 +9892,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vegetation_Bush_Medium (21)
       objectReference: {fileID: 0}
+    - target: {fileID: 1723326337997286575, guid: 63c5d257a66b85b498d9de3bb061b191, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 4204753472159680855, guid: 63c5d257a66b85b498d9de3bb061b191, type: 3}
       propertyPath: m_LocalPosition.x
       value: -30.879183
@@ -9970,7 +10129,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &162506938
 Transform:
@@ -10143,7 +10302,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &168321376
 Transform:
@@ -10411,7 +10570,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &172163092
 Transform:
@@ -10588,7 +10747,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &175797567
 Transform:
@@ -10858,7 +11017,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &183751198
 Transform:
@@ -12457,6 +12616,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vegetation_Crop_Korn (27)
       objectReference: {fileID: 0}
+    - target: {fileID: 8008166955645043938, guid: 31b2e41790b84ee45a7df84c46b80eba, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -13416,7 +13579,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &201370516
 Transform:
@@ -13851,7 +14014,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &203745113
 Transform:
@@ -14454,7 +14617,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &211965544
 Transform:
@@ -15151,7 +15314,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &222225455
 Transform:
@@ -15629,7 +15792,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &226581463
 Transform:
@@ -15651,6 +15814,7 @@ Transform:
   - {fileID: 203745113}
   - {fileID: 1548114615}
   - {fileID: 1239646491}
+  - {fileID: 151566895}
   - {fileID: 708508214}
   - {fileID: 1006738457}
   - {fileID: 1124986216}
@@ -16291,7 +16455,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &239864203
 Transform:
@@ -16556,7 +16720,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &241970285
 Transform:
@@ -16763,6 +16927,14 @@ PrefabInstance:
     - target: {fileID: 6294723441708070136, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
       propertyPath: m_Name
       value: Vegetation_Vegetable_Tomato (9)
+      objectReference: {fileID: 0}
+    - target: {fileID: 6294723441708070136, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 8956807976918429859, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -18014,7 +18186,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &266461712
 Transform:
@@ -18100,6 +18272,10 @@ PrefabInstance:
     - target: {fileID: 1723326337997286575, guid: 63c5d257a66b85b498d9de3bb061b191, type: 3}
       propertyPath: m_Name
       value: Vegetation_Bush_Medium (5)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1723326337997286575, guid: 63c5d257a66b85b498d9de3bb061b191, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 4204753472159680855, guid: 63c5d257a66b85b498d9de3bb061b191, type: 3}
       propertyPath: m_LocalPosition.x
@@ -18248,7 +18424,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &267302592
 Transform:
@@ -18334,7 +18510,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &268289429
 Transform:
@@ -19626,7 +19802,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &276455099
 Transform:
@@ -19834,9 +20010,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vegetation_Vegetable_Tomato (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 6294723441708070136, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 8450580906449370205, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.16
+      objectReference: {fileID: 0}
+    - target: {fileID: 8956807976918429859, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -20938,6 +21122,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vegetation_Crop_Korn (39)
       objectReference: {fileID: 0}
+    - target: {fileID: 8008166955645043938, guid: 31b2e41790b84ee45a7df84c46b80eba, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -21493,7 +21681,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &298449905
 Transform:
@@ -21751,7 +21939,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &301866468
 Transform:
@@ -21996,7 +22184,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &303215940
 Transform:
@@ -22255,7 +22443,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &305189426
 Transform:
@@ -23051,7 +23239,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &317857136
 Transform:
@@ -23348,9 +23536,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vegetation_Vegetable_Tomato (27)
       objectReference: {fileID: 0}
+    - target: {fileID: 6294723441708070136, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 8450580906449370205, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.53
+      objectReference: {fileID: 0}
+    - target: {fileID: 8956807976918429859, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -23629,7 +23825,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &329565552
 Transform:
@@ -24471,7 +24667,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &348274365
 Transform:
@@ -25883,6 +26079,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 503807855}
     m_Modifications:
+    - target: {fileID: 18434249875405697, guid: f5a2b86d909cdc64899d604520507335, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 455627846824105809, guid: f5a2b86d909cdc64899d604520507335, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.9167
@@ -25942,6 +26142,10 @@ PrefabInstance:
     - target: {fileID: 9196541546912041617, guid: f5a2b86d909cdc64899d604520507335, type: 3}
       propertyPath: m_Name
       value: Vegetation_Tree_Linden
+      objectReference: {fileID: 0}
+    - target: {fileID: 9196541546912041617, guid: f5a2b86d909cdc64899d604520507335, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -27417,7 +27621,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &376329837
 Transform:
@@ -27508,7 +27712,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &380561881
 Transform:
@@ -31465,6 +31669,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vegetation_Crop_Korn (22)
       objectReference: {fileID: 0}
+    - target: {fileID: 8008166955645043938, guid: 31b2e41790b84ee45a7df84c46b80eba, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -32655,6 +32863,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vegetation_Vegetable_Tomato (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 6294723441708070136, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 8956807976918429859, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -32798,6 +33014,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vegetation_Crop_Korn (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 8008166955645043938, guid: 31b2e41790b84ee45a7df84c46b80eba, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -32905,7 +33125,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &452196874
 Transform:
@@ -34175,6 +34395,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vegetation_Bush_Medium (10)
       objectReference: {fileID: 0}
+    - target: {fileID: 1723326337997286575, guid: 63c5d257a66b85b498d9de3bb061b191, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 4204753472159680855, guid: 63c5d257a66b85b498d9de3bb061b191, type: 3}
       propertyPath: m_LocalPosition.x
       value: -10.89
@@ -35285,7 +35509,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &492054212
 Transform:
@@ -35639,7 +35863,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &495878570
 Transform:
@@ -35821,7 +36045,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &500229409
 Transform:
@@ -35991,7 +36215,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &503807855
 Transform:
@@ -36216,7 +36440,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &512544271
 Transform:
@@ -36388,7 +36612,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &513570948
 Transform:
@@ -37213,7 +37437,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &527054494
 Transform:
@@ -38043,6 +38267,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vegetation_Vegetable_Tomato (22)
       objectReference: {fileID: 0}
+    - target: {fileID: 6294723441708070136, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 8956807976918429859, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -38153,7 +38385,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &541739342
 Transform:
@@ -38614,7 +38846,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &550438673
 Transform:
@@ -38700,6 +38932,10 @@ PrefabInstance:
     - target: {fileID: 1723326337997286575, guid: 63c5d257a66b85b498d9de3bb061b191, type: 3}
       propertyPath: m_Name
       value: Vegetation_Bush_Medium (12)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1723326337997286575, guid: 63c5d257a66b85b498d9de3bb061b191, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 4204753472159680855, guid: 63c5d257a66b85b498d9de3bb061b191, type: 3}
       propertyPath: m_LocalPosition.x
@@ -38848,7 +39084,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &558454394
 Transform:
@@ -38970,6 +39206,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vegetation_Crop_Korn (13)
       objectReference: {fileID: 0}
+    - target: {fileID: 8008166955645043938, guid: 31b2e41790b84ee45a7df84c46b80eba, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -39077,7 +39317,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &565284126
 Transform:
@@ -39590,7 +39830,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &580858836
 Transform:
@@ -39701,6 +39941,10 @@ PrefabInstance:
     - target: {fileID: 8008166955645043938, guid: 31b2e41790b84ee45a7df84c46b80eba, type: 3}
       propertyPath: m_Name
       value: Vegetation_Crop_Korn (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8008166955645043938, guid: 31b2e41790b84ee45a7df84c46b80eba, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -39930,6 +40174,14 @@ PrefabInstance:
     - target: {fileID: 6294723441708070136, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
       propertyPath: m_Name
       value: Vegetation_Vegetable_Tomato (17)
+      objectReference: {fileID: 0}
+    - target: {fileID: 6294723441708070136, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 8956807976918429859, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -40560,7 +40812,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &597941559
 Transform:
@@ -40732,7 +40984,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &603270560
 Transform:
@@ -40818,7 +41070,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &605953899
 Transform:
@@ -41076,7 +41328,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &608430837
 Transform:
@@ -41334,7 +41586,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &612160563
 Transform:
@@ -41766,6 +42018,10 @@ PrefabInstance:
     - target: {fileID: 1723326337997286575, guid: 63c5d257a66b85b498d9de3bb061b191, type: 3}
       propertyPath: m_Name
       value: Vegetation_Bush_Medium (15)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1723326337997286575, guid: 63c5d257a66b85b498d9de3bb061b191, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 4204753472159680855, guid: 63c5d257a66b85b498d9de3bb061b191, type: 3}
       propertyPath: m_LocalPosition.x
@@ -43751,7 +44007,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &647619975
 Transform:
@@ -43960,6 +44216,10 @@ PrefabInstance:
     - target: {fileID: 8008166955645043938, guid: 31b2e41790b84ee45a7df84c46b80eba, type: 3}
       propertyPath: m_Name
       value: Vegetation_Crop_Korn (8)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8008166955645043938, guid: 31b2e41790b84ee45a7df84c46b80eba, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -45480,6 +45740,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vegetation_Vegetable_Tomato (25)
       objectReference: {fileID: 0}
+    - target: {fileID: 6294723441708070136, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 8956807976918429859, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -45499,7 +45767,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &671939193
 Transform:
@@ -47355,7 +47623,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &708508214
 Transform:
@@ -48179,6 +48447,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vegetation_Crop_Korn (32)
       objectReference: {fileID: 0}
+    - target: {fileID: 8008166955645043938, guid: 31b2e41790b84ee45a7df84c46b80eba, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -48400,7 +48672,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &731532285
 Transform:
@@ -49126,7 +49398,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &738415317
 Transform:
@@ -49426,6 +49698,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vegetation_Crop_Korn (23)
       objectReference: {fileID: 0}
+    - target: {fileID: 8008166955645043938, guid: 31b2e41790b84ee45a7df84c46b80eba, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -49442,6 +49718,10 @@ PrefabInstance:
     - target: {fileID: 1723326337997286575, guid: 63c5d257a66b85b498d9de3bb061b191, type: 3}
       propertyPath: m_Name
       value: Vegetation_Bush_Medium (18)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1723326337997286575, guid: 63c5d257a66b85b498d9de3bb061b191, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 4204753472159680855, guid: 63c5d257a66b85b498d9de3bb061b191, type: 3}
       propertyPath: m_LocalPosition.x
@@ -49613,7 +49893,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &746516447
 Transform:
@@ -51164,7 +51444,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &776220079
 Transform:
@@ -52143,7 +52423,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &792194335
 Transform:
@@ -52351,9 +52631,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vegetation_Vegetable_Tomato (12)
       objectReference: {fileID: 0}
+    - target: {fileID: 6294723441708070136, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 8450580906449370205, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.53
+      objectReference: {fileID: 0}
+    - target: {fileID: 8956807976918429859, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -52634,7 +52922,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &809109684
 Transform:
@@ -52927,7 +53215,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &813085397
 Transform:
@@ -53325,7 +53613,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &817145692
 Transform:
@@ -53416,7 +53704,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &818052194
 Transform:
@@ -53780,6 +54068,10 @@ PrefabInstance:
     - target: {fileID: 8008166955645043938, guid: 31b2e41790b84ee45a7df84c46b80eba, type: 3}
       propertyPath: m_Name
       value: Vegetation_Crop_Korn (21)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8008166955645043938, guid: 31b2e41790b84ee45a7df84c46b80eba, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -55573,7 +55865,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &841587701
 Transform:
@@ -56089,7 +56381,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &846189386
 Transform:
@@ -56211,9 +56503,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vegetation_Vegetable_Tomato (24)
       objectReference: {fileID: 0}
+    - target: {fileID: 6294723441708070136, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 8450580906449370205, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.53
+      objectReference: {fileID: 0}
+    - target: {fileID: 8956807976918429859, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -56444,9 +56744,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vegetation_Vegetable_Tomato (18)
       objectReference: {fileID: 0}
+    - target: {fileID: 6294723441708070136, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 8450580906449370205, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.16
+      objectReference: {fileID: 0}
+    - target: {fileID: 8956807976918429859, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -56469,7 +56777,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &850135225
 Transform:
@@ -56997,6 +57305,10 @@ PrefabInstance:
     - target: {fileID: 8008166955645043938, guid: 31b2e41790b84ee45a7df84c46b80eba, type: 3}
       propertyPath: m_Name
       value: Vegetation_Crop_Korn (14)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8008166955645043938, guid: 31b2e41790b84ee45a7df84c46b80eba, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -58241,6 +58553,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vegetation_Crop_Korn (16)
       objectReference: {fileID: 0}
+    - target: {fileID: 8008166955645043938, guid: 31b2e41790b84ee45a7df84c46b80eba, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -58262,7 +58578,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &866897501
 Transform:
@@ -59193,6 +59509,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vegetation_Vegetable_Tomato (16)
       objectReference: {fileID: 0}
+    - target: {fileID: 6294723441708070136, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 8956807976918429859, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -59386,7 +59710,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &896275925
 Transform:
@@ -59472,7 +59796,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &896763824
 Transform:
@@ -59680,9 +60004,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vegetation_Vegetable_Tomato (14)
       objectReference: {fileID: 0}
+    - target: {fileID: 6294723441708070136, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 8450580906449370205, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.53
+      objectReference: {fileID: 0}
+    - target: {fileID: 8956807976918429859, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -59705,7 +60037,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &902736264
 Transform:
@@ -59959,6 +60291,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vegetation_Bush_Medium
       objectReference: {fileID: 0}
+    - target: {fileID: 1723326337997286575, guid: 63c5d257a66b85b498d9de3bb061b191, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 4204753472159680855, guid: 63c5d257a66b85b498d9de3bb061b191, type: 3}
       propertyPath: m_LocalPosition.x
       value: -25.795431
@@ -60174,7 +60510,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &912996728
 Transform:
@@ -60346,7 +60682,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &917510252
 Transform:
@@ -60963,7 +61299,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &931066191
 Transform:
@@ -61054,7 +61390,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &932819791
 Transform:
@@ -61355,6 +61691,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vegetation_Crop_Korn (40)
       objectReference: {fileID: 0}
+    - target: {fileID: 8008166955645043938, guid: 31b2e41790b84ee45a7df84c46b80eba, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -61497,6 +61837,10 @@ PrefabInstance:
     - target: {fileID: 8008166955645043938, guid: 31b2e41790b84ee45a7df84c46b80eba, type: 3}
       propertyPath: m_Name
       value: Vegetation_Crop_Korn (41)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8008166955645043938, guid: 31b2e41790b84ee45a7df84c46b80eba, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -62251,6 +62595,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 503807855}
     m_Modifications:
+    - target: {fileID: 18434249875405697, guid: f5a2b86d909cdc64899d604520507335, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 455627846824105809, guid: f5a2b86d909cdc64899d604520507335, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.9653
@@ -62314,6 +62662,10 @@ PrefabInstance:
     - target: {fileID: 9196541546912041617, guid: f5a2b86d909cdc64899d604520507335, type: 3}
       propertyPath: m_Name
       value: Vegetation_Tree_Linden (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 9196541546912041617, guid: f5a2b86d909cdc64899d604520507335, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -62857,7 +63209,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &965715762
 Transform:
@@ -62943,7 +63295,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &967608578
 Transform:
@@ -63375,7 +63727,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &971093063
 Transform:
@@ -64780,7 +65132,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &995420627
 Transform:
@@ -65393,7 +65745,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1006738457
 Transform:
@@ -65675,7 +66027,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1009105607
 Transform:
@@ -66163,7 +66515,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1013024763
 Transform:
@@ -66370,6 +66722,14 @@ PrefabInstance:
     - target: {fileID: 6294723441708070136, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
       propertyPath: m_Name
       value: Vegetation_Vegetable_Tomato (11)
+      objectReference: {fileID: 0}
+    - target: {fileID: 6294723441708070136, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 8956807976918429859, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -67133,7 +67493,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1019539796
 Transform:
@@ -67398,6 +67758,10 @@ PrefabInstance:
     - target: {fileID: 8008166955645043938, guid: 31b2e41790b84ee45a7df84c46b80eba, type: 3}
       propertyPath: m_Name
       value: Vegetation_Crop_Korn (17)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8008166955645043938, guid: 31b2e41790b84ee45a7df84c46b80eba, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -67678,7 +68042,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1024111019
 Transform:
@@ -67850,7 +68214,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1026161459
 Transform:
@@ -69364,7 +69728,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1049579704
 Transform:
@@ -69450,7 +69814,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1051959433
 Transform:
@@ -69714,7 +70078,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1058693717
 Transform:
@@ -69999,7 +70363,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1065915938
 Transform:
@@ -70166,6 +70530,10 @@ PrefabInstance:
     - target: {fileID: 1723326337997286575, guid: 63c5d257a66b85b498d9de3bb061b191, type: 3}
       propertyPath: m_Name
       value: Vegetation_Bush_Medium (9)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1723326337997286575, guid: 63c5d257a66b85b498d9de3bb061b191, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 4204753472159680855, guid: 63c5d257a66b85b498d9de3bb061b191, type: 3}
       propertyPath: m_LocalPosition.x
@@ -71210,7 +71578,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1080116372
 Transform:
@@ -71706,7 +72074,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1088597842
 Transform:
@@ -72229,7 +72597,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1093042181
 Transform:
@@ -72695,6 +73063,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vegetation_Crop_Korn (38)
       objectReference: {fileID: 0}
+    - target: {fileID: 8008166955645043938, guid: 31b2e41790b84ee45a7df84c46b80eba, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -72751,6 +73123,10 @@ PrefabInstance:
     - target: {fileID: 8008166955645043938, guid: 31b2e41790b84ee45a7df84c46b80eba, type: 3}
       propertyPath: m_Name
       value: Vegetation_Crop_Korn (24)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8008166955645043938, guid: 31b2e41790b84ee45a7df84c46b80eba, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -72859,7 +73235,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1111582595
 Transform:
@@ -73207,7 +73583,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1116775299
 Transform:
@@ -73621,7 +73997,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1124695190
 Transform:
@@ -73729,7 +74105,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1124986216
 Transform:
@@ -74610,7 +74986,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1137737426
 Transform:
@@ -75350,7 +75726,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1151821979
 Transform:
@@ -75477,9 +75853,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vegetation_Vegetable_Tomato (6)
       objectReference: {fileID: 0}
+    - target: {fileID: 6294723441708070136, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 8450580906449370205, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.16
+      objectReference: {fileID: 0}
+    - target: {fileID: 8956807976918429859, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -76634,7 +77018,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1164868285
 Transform:
@@ -76931,7 +77315,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1170698235
 Transform:
@@ -77103,7 +77487,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1171238784
 Transform:
@@ -77452,7 +77836,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1185557336
 Transform:
@@ -77574,9 +77958,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vegetation_Vegetable_Tomato (8)
       objectReference: {fileID: 0}
+    - target: {fileID: 6294723441708070136, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 8450580906449370205, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.53
+      objectReference: {fileID: 0}
+    - target: {fileID: 8956807976918429859, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -77767,6 +78159,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vegetation_Bush_Medium (8)
       objectReference: {fileID: 0}
+    - target: {fileID: 1723326337997286575, guid: 63c5d257a66b85b498d9de3bb061b191, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 4204753472159680855, guid: 63c5d257a66b85b498d9de3bb061b191, type: 3}
       propertyPath: m_LocalPosition.x
       value: -43.553776
@@ -77828,7 +78224,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1190006496
 Transform:
@@ -78087,7 +78483,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1197909553
 Transform:
@@ -78850,7 +79246,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1205290763
 Transform:
@@ -79022,7 +79418,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1205750130
 Transform:
@@ -79314,7 +79710,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1209453029
 Transform:
@@ -79688,7 +80084,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1213927227
 Transform:
@@ -79906,7 +80302,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1215980698
 Transform:
@@ -80725,7 +81121,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1239646491
 Transform:
@@ -81082,7 +81478,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1244330623
 Transform:
@@ -81422,7 +81818,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1250790257
 Transform:
@@ -81508,7 +81904,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1251186383
 Transform:
@@ -81973,6 +82369,10 @@ PrefabInstance:
     - target: {fileID: 8008166955645043938, guid: 31b2e41790b84ee45a7df84c46b80eba, type: 3}
       propertyPath: m_Name
       value: Vegetation_Crop_Korn (33)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8008166955645043938, guid: 31b2e41790b84ee45a7df84c46b80eba, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -83603,6 +84003,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vegetation_Crop_Korn (42)
       objectReference: {fileID: 0}
+    - target: {fileID: 8008166955645043938, guid: 31b2e41790b84ee45a7df84c46b80eba, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -84143,7 +84547,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1269263444
 Transform:
@@ -84229,7 +84633,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1270099233
 Transform:
@@ -85253,7 +85657,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1277547607
 Transform:
@@ -85597,7 +86001,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1287225289
 Transform:
@@ -87562,7 +87966,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1305916679
 Transform:
@@ -87820,6 +88224,10 @@ PrefabInstance:
     - target: {fileID: 1723326337997286575, guid: 63c5d257a66b85b498d9de3bb061b191, type: 3}
       propertyPath: m_Name
       value: Vegetation_Bush_Medium (16)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1723326337997286575, guid: 63c5d257a66b85b498d9de3bb061b191, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 4204753472159680855, guid: 63c5d257a66b85b498d9de3bb061b191, type: 3}
       propertyPath: m_LocalPosition.x
@@ -88551,7 +88959,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1328227461
 Transform:
@@ -88723,7 +89131,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1332841106
 Transform:
@@ -88793,6 +89201,92 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1332841105}
   m_Mesh: {fileID: 3836384539533022527, guid: 756fc73fc11adf64198cace1773f6ed7, type: 3}
+--- !u!1 &1332848944
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1332848945}
+  - component: {fileID: 1332848947}
+  - component: {fileID: 1332848946}
+  m_Layer: 0
+  m_Name: Buidling_Urban_Type3_Window1stFloor (4)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 2147483647
+  m_IsActive: 1
+--- !u!4 &1332848945
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1332848944}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 9, z: 0}
+  m_LocalScale: {x: -1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1630880618}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!23 &1332848946
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1332848944}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: e6c6f2f85b4d66d4fbd42973148f35ee, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &1332848947
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1332848944}
+  m_Mesh: {fileID: 5664119632905520402, guid: ee5b44b9ee0cb2a46a984e1b6e620622, type: 3}
 --- !u!4 &1334715965 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 798523257183983995, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
@@ -90995,7 +91489,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1341974442
 Transform:
@@ -91172,7 +91666,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1344515706
 Transform:
@@ -91430,7 +91924,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1350056773
 Transform:
@@ -91516,7 +92010,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1350709500
 Transform:
@@ -91602,7 +92096,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1352178092
 Transform:
@@ -92199,6 +92693,10 @@ PrefabInstance:
     - target: {fileID: 1723326337997286575, guid: 63c5d257a66b85b498d9de3bb061b191, type: 3}
       propertyPath: m_Name
       value: Vegetation_Bush_Medium (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1723326337997286575, guid: 63c5d257a66b85b498d9de3bb061b191, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 4204753472159680855, guid: 63c5d257a66b85b498d9de3bb061b191, type: 3}
       propertyPath: m_LocalPosition.x
@@ -92896,7 +93394,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1379249387
 Transform:
@@ -93328,7 +93826,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1389898947
 Transform:
@@ -93548,9 +94046,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vegetation_Vegetable_Tomato (23)
       objectReference: {fileID: 0}
+    - target: {fileID: 6294723441708070136, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 8450580906449370205, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.53
+      objectReference: {fileID: 0}
+    - target: {fileID: 8956807976918429859, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -93573,7 +94079,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1397971875
 Transform:
@@ -93694,6 +94200,14 @@ PrefabInstance:
     - target: {fileID: 6294723441708070136, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
       propertyPath: m_Name
       value: Vegetation_Vegetable_Tomato (15)
+      objectReference: {fileID: 0}
+    - target: {fileID: 6294723441708070136, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 8956807976918429859, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -93930,7 +94444,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1406338381
 Transform:
@@ -94212,7 +94726,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1407254662
 Transform:
@@ -95014,7 +95528,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1423075387
 Transform:
@@ -95309,9 +95823,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vegetation_Vegetable_Tomato (26)
       objectReference: {fileID: 0}
+    - target: {fileID: 6294723441708070136, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 8450580906449370205, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.53
+      objectReference: {fileID: 0}
+    - target: {fileID: 8956807976918429859, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -95370,9 +95892,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vegetation_Vegetable_Tomato (10)
       objectReference: {fileID: 0}
+    - target: {fileID: 6294723441708070136, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 8450580906449370205, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.16
+      objectReference: {fileID: 0}
+    - target: {fileID: 8956807976918429859, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -95400,7 +95930,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1430914499
 Transform:
@@ -96125,6 +96655,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vegetation_Vegetable_Tomato (21)
       objectReference: {fileID: 0}
+    - target: {fileID: 6294723441708070136, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 8956807976918429859, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -96181,6 +96719,10 @@ PrefabInstance:
     - target: {fileID: 8008166955645043938, guid: 31b2e41790b84ee45a7df84c46b80eba, type: 3}
       propertyPath: m_Name
       value: Vegetation_Crop_Korn (5)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8008166955645043938, guid: 31b2e41790b84ee45a7df84c46b80eba, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -96249,6 +96791,10 @@ PrefabInstance:
     - target: {fileID: 8008166955645043938, guid: 31b2e41790b84ee45a7df84c46b80eba, type: 3}
       propertyPath: m_Name
       value: Vegetation_Crop_Korn (28)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8008166955645043938, guid: 31b2e41790b84ee45a7df84c46b80eba, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -96905,6 +97451,10 @@ PrefabInstance:
     - target: {fileID: 8008166955645043938, guid: 31b2e41790b84ee45a7df84c46b80eba, type: 3}
       propertyPath: m_Name
       value: Vegetation_Crop_Korn (11)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8008166955645043938, guid: 31b2e41790b84ee45a7df84c46b80eba, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -97875,7 +98425,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1507279970
 Transform:
@@ -98338,7 +98888,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1513953587
 Transform:
@@ -98424,7 +98974,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1515206308
 Transform:
@@ -98738,7 +99288,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1520810089
 Transform:
@@ -100916,7 +101466,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1548114615
 Transform:
@@ -102021,7 +102571,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1564538295
 Transform:
@@ -102737,6 +103287,14 @@ PrefabInstance:
     - target: {fileID: 6294723441708070136, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
       propertyPath: m_Name
       value: Vegetation_Vegetable_Tomato (7)
+      objectReference: {fileID: 0}
+    - target: {fileID: 6294723441708070136, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 8956807976918429859, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -104840,7 +105398,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1575467966
 Transform:
@@ -105391,6 +105949,10 @@ PrefabInstance:
     - target: {fileID: 8008166955645043938, guid: 31b2e41790b84ee45a7df84c46b80eba, type: 3}
       propertyPath: m_Name
       value: Vegetation_Crop_Korn (7)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8008166955645043938, guid: 31b2e41790b84ee45a7df84c46b80eba, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -106082,7 +106644,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1588894956
 Transform:
@@ -107097,7 +107659,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1597144752
 Transform:
@@ -107214,7 +107776,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1598128223
 Transform:
@@ -107388,7 +107950,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1600984547
 Transform:
@@ -107510,9 +108072,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vegetation_Vegetable_Tomato (20)
       objectReference: {fileID: 0}
+    - target: {fileID: 6294723441708070136, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 8450580906449370205, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.16
+      objectReference: {fileID: 0}
+    - target: {fileID: 8956807976918429859, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -107621,7 +108191,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1604685571
 Transform:
@@ -107742,6 +108312,10 @@ PrefabInstance:
     - target: {fileID: 8008166955645043938, guid: 31b2e41790b84ee45a7df84c46b80eba, type: 3}
       propertyPath: m_Name
       value: Vegetation_Crop_Korn (9)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8008166955645043938, guid: 31b2e41790b84ee45a7df84c46b80eba, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -108108,7 +108682,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1609595581
 Transform:
@@ -108230,6 +108804,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vegetation_Vegetable_Tomato (5)
       objectReference: {fileID: 0}
+    - target: {fileID: 6294723441708070136, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 8956807976918429859, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -108251,7 +108833,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1612107754
 Transform:
@@ -108337,7 +108919,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1612705616
 Transform:
@@ -108688,7 +109270,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1615199954
 Transform:
@@ -109286,6 +109868,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vegetation_Tree_Birch (5)
       objectReference: {fileID: 0}
+    - target: {fileID: 1234318456213242001, guid: 7345c41fadf28d14b939b0c9dabe9c93, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 4577684267614168319, guid: 7345c41fadf28d14b939b0c9dabe9c93, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 8091622301470988441, guid: 7345c41fadf28d14b939b0c9dabe9c93, type: 3}
       propertyPath: m_LocalPosition.x
       value: -16.12
@@ -109692,7 +110282,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1630703389
 Transform:
@@ -110785,7 +111375,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1637246842
 Transform:
@@ -112148,7 +112738,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1652321625
 Transform:
@@ -112407,6 +112997,10 @@ PrefabInstance:
     - target: {fileID: 1723326337997286575, guid: 63c5d257a66b85b498d9de3bb061b191, type: 3}
       propertyPath: m_Name
       value: Vegetation_Bush_Medium (11)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1723326337997286575, guid: 63c5d257a66b85b498d9de3bb061b191, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 4204753472159680855, guid: 63c5d257a66b85b498d9de3bb061b191, type: 3}
       propertyPath: m_LocalPosition.x
@@ -112785,9 +113379,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vegetation_Vegetable_Tomato (4)
       objectReference: {fileID: 0}
+    - target: {fileID: 6294723441708070136, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 8450580906449370205, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.53
+      objectReference: {fileID: 0}
+    - target: {fileID: 8956807976918429859, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -112977,6 +113579,10 @@ PrefabInstance:
     - target: {fileID: 1723326337997286575, guid: 63c5d257a66b85b498d9de3bb061b191, type: 3}
       propertyPath: m_Name
       value: Vegetation_Bush_Medium (14)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1723326337997286575, guid: 63c5d257a66b85b498d9de3bb061b191, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 4204753472159680855, guid: 63c5d257a66b85b498d9de3bb061b191, type: 3}
       propertyPath: m_LocalPosition.x
@@ -113987,7 +114593,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1681093849
 Transform:
@@ -115144,7 +115750,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1695167689
 Transform:
@@ -119337,7 +119943,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1708743178
 Transform:
@@ -119423,7 +120029,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1709300802
 Transform:
@@ -119595,7 +120201,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1712327859
 Transform:
@@ -120919,6 +121525,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vegetation_Bush_Medium (20)
       objectReference: {fileID: 0}
+    - target: {fileID: 1723326337997286575, guid: 63c5d257a66b85b498d9de3bb061b191, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 4204753472159680855, guid: 63c5d257a66b85b498d9de3bb061b191, type: 3}
       propertyPath: m_LocalPosition.x
       value: -25.575724
@@ -120980,7 +121590,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1726986198
 Transform:
@@ -121272,7 +121882,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1731408661
 Transform:
@@ -122073,6 +122683,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vegetation_Tree_Birch (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 1234318456213242001, guid: 7345c41fadf28d14b939b0c9dabe9c93, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 4577684267614168319, guid: 7345c41fadf28d14b939b0c9dabe9c93, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 8091622301470988441, guid: 7345c41fadf28d14b939b0c9dabe9c93, type: 3}
       propertyPath: m_LocalPosition.x
       value: -76.94
@@ -122668,7 +123286,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1761110272
 Transform:
@@ -123099,6 +123717,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vegetation_Tree_Birch (4)
       objectReference: {fileID: 0}
+    - target: {fileID: 1234318456213242001, guid: 7345c41fadf28d14b939b0c9dabe9c93, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 4577684267614168319, guid: 7345c41fadf28d14b939b0c9dabe9c93, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 8091622301470988441, guid: 7345c41fadf28d14b939b0c9dabe9c93, type: 3}
       propertyPath: m_LocalPosition.x
       value: -87.49
@@ -123160,7 +123786,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1768939048
 Transform:
@@ -123423,7 +124049,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1775917952
 Transform:
@@ -123762,6 +124388,10 @@ PrefabInstance:
     - target: {fileID: 1723326337997286575, guid: 63c5d257a66b85b498d9de3bb061b191, type: 3}
       propertyPath: m_Name
       value: Vegetation_Bush_Medium (7)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1723326337997286575, guid: 63c5d257a66b85b498d9de3bb061b191, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 4204753472159680855, guid: 63c5d257a66b85b498d9de3bb061b191, type: 3}
       propertyPath: m_LocalPosition.x
@@ -124469,6 +125099,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vegetation_Tree_Birch (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 1234318456213242001, guid: 7345c41fadf28d14b939b0c9dabe9c93, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 4577684267614168319, guid: 7345c41fadf28d14b939b0c9dabe9c93, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 8091622301470988441, guid: 7345c41fadf28d14b939b0c9dabe9c93, type: 3}
       propertyPath: m_LocalPosition.x
       value: -26.82
@@ -124565,6 +125203,14 @@ PrefabInstance:
     - target: {fileID: 6294723441708070136, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
       propertyPath: m_Name
       value: Vegetation_Vegetable_Tomato (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 6294723441708070136, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 8956807976918429859, guid: 307f1fc2dbbf7e543a8d84a5242669a3, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -126109,7 +126755,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1820775135
 Transform:
@@ -126277,6 +126923,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vegetation_Bush_Medium (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 1723326337997286575, guid: 63c5d257a66b85b498d9de3bb061b191, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 4204753472159680855, guid: 63c5d257a66b85b498d9de3bb061b191, type: 3}
       propertyPath: m_LocalPosition.x
       value: -46.04762
@@ -126373,6 +127023,10 @@ PrefabInstance:
     - target: {fileID: 8008166955645043938, guid: 31b2e41790b84ee45a7df84c46b80eba, type: 3}
       propertyPath: m_Name
       value: Vegetation_Crop_Korn (20)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8008166955645043938, guid: 31b2e41790b84ee45a7df84c46b80eba, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -126887,6 +127541,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vegetation_Crop_Korn (36)
       objectReference: {fileID: 0}
+    - target: {fileID: 8008166955645043938, guid: 31b2e41790b84ee45a7df84c46b80eba, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -126913,7 +127571,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1841842044
 Transform:
@@ -127096,7 +127754,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1846528936
 Transform:
@@ -127269,7 +127927,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1849096577
 Transform:
@@ -127377,7 +128035,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1849922428
 Transform:
@@ -127498,6 +128156,10 @@ PrefabInstance:
     - target: {fileID: 8008166955645043938, guid: 31b2e41790b84ee45a7df84c46b80eba, type: 3}
       propertyPath: m_Name
       value: Vegetation_Crop_Korn (25)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8008166955645043938, guid: 31b2e41790b84ee45a7df84c46b80eba, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -128095,6 +128757,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vegetation_Crop_Korn (18)
       objectReference: {fileID: 0}
+    - target: {fileID: 8008166955645043938, guid: 31b2e41790b84ee45a7df84c46b80eba, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -128116,7 +128782,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1865151247
 Transform:
@@ -128288,7 +128954,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1867356143
 Transform:
@@ -129099,6 +129765,10 @@ PrefabInstance:
     - target: {fileID: 8008166955645043938, guid: 31b2e41790b84ee45a7df84c46b80eba, type: 3}
       propertyPath: m_Name
       value: Vegetation_Crop_Korn (6)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8008166955645043938, guid: 31b2e41790b84ee45a7df84c46b80eba, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -130118,6 +130788,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vegetation_Crop_Korn (26)
       objectReference: {fileID: 0}
+    - target: {fileID: 8008166955645043938, guid: 31b2e41790b84ee45a7df84c46b80eba, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -130139,7 +130813,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1886827100
 Transform:
@@ -131138,7 +131812,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1907513802
 Transform:
@@ -131328,7 +132002,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1913907115
 Transform:
@@ -132262,6 +132936,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vegetation_Bush_Medium (6)
       objectReference: {fileID: 0}
+    - target: {fileID: 1723326337997286575, guid: 63c5d257a66b85b498d9de3bb061b191, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 4204753472159680855, guid: 63c5d257a66b85b498d9de3bb061b191, type: 3}
       propertyPath: m_LocalPosition.x
       value: -47.877483
@@ -132401,6 +133079,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 503807855}
     m_Modifications:
+    - target: {fileID: 18434249875405697, guid: f5a2b86d909cdc64899d604520507335, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 1709772986626963854, guid: f5a2b86d909cdc64899d604520507335, type: 3}
       propertyPath: m_LocalPosition.x
       value: -72.1
@@ -132444,6 +133126,10 @@ PrefabInstance:
     - target: {fileID: 9196541546912041617, guid: f5a2b86d909cdc64899d604520507335, type: 3}
       propertyPath: m_Name
       value: Vegetation_Tree_Linden (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 9196541546912041617, guid: f5a2b86d909cdc64899d604520507335, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -134317,6 +135003,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vegetation_Crop_Korn (4)
       objectReference: {fileID: 0}
+    - target: {fileID: 8008166955645043938, guid: 31b2e41790b84ee45a7df84c46b80eba, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -134338,7 +135028,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1947559442
 Transform:
@@ -134424,7 +135114,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1948526305
 Transform:
@@ -134510,7 +135200,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1950567542
 Transform:
@@ -135549,6 +136239,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vegetation_Bush_Medium (17)
       objectReference: {fileID: 0}
+    - target: {fileID: 1723326337997286575, guid: 63c5d257a66b85b498d9de3bb061b191, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 4204753472159680855, guid: 63c5d257a66b85b498d9de3bb061b191, type: 3}
       propertyPath: m_LocalPosition.x
       value: -48.633522
@@ -135645,6 +136339,10 @@ PrefabInstance:
     - target: {fileID: 8008166955645043938, guid: 31b2e41790b84ee45a7df84c46b80eba, type: 3}
       propertyPath: m_Name
       value: Vegetation_Crop_Korn (15)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8008166955645043938, guid: 31b2e41790b84ee45a7df84c46b80eba, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -135839,7 +136537,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1972907058
 Transform:
@@ -136895,7 +137593,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1985954420
 Transform:
@@ -138172,7 +138870,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1991307749
 Transform:
@@ -138727,6 +139425,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vegetation_Crop_Korn (10)
       objectReference: {fileID: 0}
+    - target: {fileID: 8008166955645043938, guid: 31b2e41790b84ee45a7df84c46b80eba, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -138748,7 +139450,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &2010415718
 Transform:
@@ -139794,6 +140496,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vegetation_Bush_Medium (19)
       objectReference: {fileID: 0}
+    - target: {fileID: 1723326337997286575, guid: 63c5d257a66b85b498d9de3bb061b191, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 4204753472159680855, guid: 63c5d257a66b85b498d9de3bb061b191, type: 3}
       propertyPath: m_LocalPosition.x
       value: -27.41
@@ -139855,7 +140561,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &2018138144
 Transform:
@@ -140862,7 +141568,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &2032549095
 Transform:
@@ -141156,6 +141862,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vegetation_Crop_Korn (35)
       objectReference: {fileID: 0}
+    - target: {fileID: 8008166955645043938, guid: 31b2e41790b84ee45a7df84c46b80eba, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -141212,6 +141922,10 @@ PrefabInstance:
     - target: {fileID: 8008166955645043938, guid: 31b2e41790b84ee45a7df84c46b80eba, type: 3}
       propertyPath: m_Name
       value: Vegetation_Crop_Korn (12)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8008166955645043938, guid: 31b2e41790b84ee45a7df84c46b80eba, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -143511,6 +144225,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vegetation_Crop_Korn
       objectReference: {fileID: 0}
+    - target: {fileID: 8008166955645043938, guid: 31b2e41790b84ee45a7df84c46b80eba, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -143829,7 +144547,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &2092802376
 Transform:
@@ -144209,6 +144927,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vegetation_Crop_Korn (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 8008166955645043938, guid: 31b2e41790b84ee45a7df84c46b80eba, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -144261,7 +144983,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &2107359399
 Transform:
@@ -146623,6 +147345,8 @@ PrefabInstance:
     m_RemovedGameObjects:
     - {fileID: 6054895529896879025, guid: 8e2679cd12971f84ca2e0e1317e4985c, type: 3}
     - {fileID: 3233377006168638642, guid: 8e2679cd12971f84ca2e0e1317e4985c, type: 3}
+    - {fileID: 3991343790477001600, guid: 8e2679cd12971f84ca2e0e1317e4985c, type: 3}
+    - {fileID: 1917383272526192277, guid: 8e2679cd12971f84ca2e0e1317e4985c, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 6776989302669119547, guid: 8e2679cd12971f84ca2e0e1317e4985c, type: 3}
       insertIndex: 0
@@ -146848,9 +147572,12 @@ PrefabInstance:
       addedObject: {fileID: 820837397}
     - targetCorrespondingSourceObject: {fileID: 375700750114486094, guid: 8e2679cd12971f84ca2e0e1317e4985c, type: 3}
       insertIndex: 9
+      addedObject: {fileID: 1332848945}
+    - targetCorrespondingSourceObject: {fileID: 375700750114486094, guid: 8e2679cd12971f84ca2e0e1317e4985c, type: 3}
+      insertIndex: 10
       addedObject: {fileID: 283191038}
     - targetCorrespondingSourceObject: {fileID: 6910371937191165241, guid: 8e2679cd12971f84ca2e0e1317e4985c, type: 3}
-      insertIndex: 6
+      insertIndex: 4
       addedObject: {fileID: 151185354}
     - targetCorrespondingSourceObject: {fileID: 6910371937191165241, guid: 8e2679cd12971f84ca2e0e1317e4985c, type: 3}
       insertIndex: -1
@@ -146881,7 +147608,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &2143197348
 Transform:
@@ -147651,7 +148378,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &2144645108
 Transform:
@@ -148520,7 +149247,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!1 &139032651449062781
 GameObject:
@@ -153771,7 +154498,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1274316342443053983
 Transform:
@@ -154170,7 +154897,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!1 &1376519865204599272
 GameObject:
@@ -154414,7 +155141,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!1 &1418364031178117666
 GameObject:
@@ -154432,7 +155159,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!23 &1424615094138567371
 MeshRenderer:
@@ -161836,7 +162563,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &3138173843318781385
 Transform:
@@ -163718,7 +164445,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!1 &3527451474247763004
 GameObject:
@@ -163993,7 +164720,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!23 &3608867543663042249
 MeshRenderer:
@@ -165796,7 +166523,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!1 &4056374028516169977
 GameObject:
@@ -169315,7 +170042,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &4921347035197566366
 Transform:
@@ -173365,6 +174092,14 @@ PrefabInstance:
     - target: {fileID: 1234318456213242001, guid: 7345c41fadf28d14b939b0c9dabe9c93, type: 3}
       propertyPath: m_Name
       value: Vegetation_Tree_Birch
+      objectReference: {fileID: 0}
+    - target: {fileID: 1234318456213242001, guid: 7345c41fadf28d14b939b0c9dabe9c93, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 4577684267614168319, guid: 7345c41fadf28d14b939b0c9dabe9c93, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 8091622301470988441, guid: 7345c41fadf28d14b939b0c9dabe9c93, type: 3}
       propertyPath: m_LocalPosition.x
@@ -181803,7 +182538,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!33 &7590256910667881513
 MeshFilter:
@@ -182699,7 +183434,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!1 &7789715883516916755
 GameObject:
@@ -184258,7 +184993,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!1 &8205037492663471767
 GameObject:
@@ -185917,7 +186652,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!1 &8533227383952616744
 GameObject:
@@ -188167,7 +188902,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &9043919851395164778
 Transform:
