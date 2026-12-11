@@ -174,7 +174,7 @@ public abstract class WeaponEugenicAbstract : WeaponAbstract
 		_eugenicEffectLeftHand = transform.Find("Eugenic.L").gameObject;
 		_eugenicBottle = transform.Find("Armature.R/Root/Spine/Arm.R/Forearm.R/Palm.R/WeaponSlot_Hand.R/EugenicBottle").gameObject;
 		_eugenicBottleCap = transform.Find("Armature.R/Root/Spine/Arm.R/Forearm.R/Palm.R/WeaponSlot_Hand.R/EugenicBottle/EugenicBottleCap").gameObject;
-		Debug.Log(_eugenicBottleCap);
+		//Debug.Log(_eugenicBottleCap);
 		_eugenicEffectRightHand.SetActive(false);
 		_eugenicEffectLeftHand.SetActive(false);
 
@@ -225,7 +225,7 @@ public abstract class WeaponEugenicAbstract : WeaponAbstract
 
 	public void HideEugenicBottleCap()
 	{
-		Debug.Log(_eugenicBottleCap);
+		//Debug.Log(_eugenicBottleCap);
 		_eugenicBottleCap.SetActive(false);
 
 	}

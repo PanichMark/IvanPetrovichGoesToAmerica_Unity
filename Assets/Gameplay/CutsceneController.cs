@@ -11,7 +11,9 @@ using UnityEngine.UI;
 
 public class CutsceneController : MonoBehaviour
 {
+	private WeaponAbstract _inspectedWeaponComponent;
 	private GameObject _canvasCutscene;
+	private WeaponEugenicAbstract _eugenicInspect;
 	//private Animator _playerAnimator1stPerson;
 	private PlayerWeaponFirstPersonRenderer _playerWeaponFirstPersonRenderer;
 	private IInputDevice _inputDevice;
@@ -475,6 +477,10 @@ public class CutsceneController : MonoBehaviour
 		_director.Stop();
 		//}
 
+		_inspectedWeaponComponent = null;
+		EugenicDestoryAllInspectedEugenicStuff();
+		_eugenicInspect = null;
+
 		//_playerBootstrapAnimator.updateMode = AnimatorUpdateMode.Normal;
 		_playerProxyAnimator.updateMode = AnimatorUpdateMode.Normal;
 		if (_animatedNPCs.Count > 0)
@@ -648,17 +654,22 @@ public class CutsceneController : MonoBehaviour
 			//_playerAnimator1stPerson.updateMode = AnimatorUpdateMode.UnscaledTime;
 
 			var inspectedWeaponModel = Instantiate(inspectedWeapon);
-			WeaponAbstract inspectedWeaponComponent = inspectedWeaponModel.GetComponent<WeaponAbstract>();
+			_inspectedWeaponComponent = inspectedWeaponModel.GetComponent<WeaponAbstract>();
 			//inspectedWeapon.InstantiateWeaponInspect();
 
 			_playerCameraStateMachineController.SetPlayerCameraState(PlayerCameraStateTypes.FirstPerson);
 
 
-			inspectedWeaponComponent.SetUpWeaponInspect();
+			_inspectedWeaponComponent.SetUpWeaponInspect();
 
 
 			_playerWeaponFirstPersonRenderer.ShowBothHandsForWeaponInspectionCutscene();
-			inspectedWeaponComponent.StartWeaponInspectAnimation();
+			_inspectedWeaponComponent.StartWeaponInspectAnimation();
+
+			if (_inspectedWeaponComponent is WeaponEugenicAbstract eugenic)
+			{
+				_eugenicInspect = eugenic;
+			}
 		}
 
 		//Debug.Log(_playerBootstrap.transform.localPosition);
@@ -743,5 +754,37 @@ public class CutsceneController : MonoBehaviour
 		}
 
 		_textComponentSkipCutscene.text = _localizationManager.GetLocalizedString("UI_Menu_Cutscene_SkipToHold");
+	}
+
+	public void EugenicDestoryAllInspectedEugenicStuff()
+	{
+		if (_eugenicInspect != null)
+		{
+			_eugenicInspect.DestoryAllInspectedEugenicStuff();
+		}
+		
+	}
+
+	public void EugenicShowEugenicInspectEverything()
+	{
+
+		_eugenicInspect.ShowEugenicInspectEverything();
+		
+	}
+
+	public void EugenicHideEugenicInspectVFX()
+	{
+
+		_eugenicInspect.HideEugenicInspectVFX();
+		
+	}
+
+	public void EugenicHideEugenicBottleCap()
+	{
+		//Debug.Log(0000);
+
+		_eugenicInspect.HideEugenicBottleCap();
+
+		
 	}
 }

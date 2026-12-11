@@ -124,7 +124,7 @@ public abstract class InteractionObjectLootAbstract : GameplayObjectJsonSaveLoad
 
 			if ((transform.position - targetPosition).sqrMagnitude < 0.001f)
 			{
-				SetLootTurnOffAfterLooted();
+				gameObject.SetActive(false);
 				break;
 			}
 
@@ -137,10 +137,9 @@ public abstract class InteractionObjectLootAbstract : GameplayObjectJsonSaveLoad
 		OnAfterLooted();
 	}
 
-	protected virtual void SetLootTurnOffAfterLooted()
-	{
-		gameObject.SetActive(false);
-	}
+
+		
+	
 
 	protected virtual void OnAfterLooted()
 	{

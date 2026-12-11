@@ -6,7 +6,6 @@ public class InteractionObjectLootWeapon : InteractionObjectLootAbstract
 	public override Sprite LootObjectIcon => _lootObjectIcon;
 
 	[SerializeField] private GameObject _weapon;
-	[SerializeField] private WeaponEugenicAbstract _weaponEugenic;
 	[SerializeField] private InteractionObjectNote _noteObject;
 
 	private PlayerWeaponController _playerWeaponController;
@@ -28,12 +27,7 @@ public class InteractionObjectLootWeapon : InteractionObjectLootAbstract
 		_playerWeaponController.UnlockWeapon(_weapon);
 	}
 
-	protected override void SetLootTurnOffAfterLooted()
-	{
-		_collider.enabled = false;
-		foreach (Transform child in transform)
-			child.gameObject.SetActive(false);
-	}
+
 
 	protected override void OnAfterLooted()
 	{
@@ -55,41 +49,8 @@ public class InteractionObjectLootWeapon : InteractionObjectLootAbstract
 		var weaponComponent = _weapon.GetComponent<WeaponAbstract>();
 		LootObjectIcon = weaponComponent.WeaponIconBig;
 
-		_weaponEugenic = _weapon.GetComponent<WeaponEugenicAbstract>();
 		//Debug.Log(_weaponEugenic);
 	}
 
-	public void EugenicDestoryAllInspectedEugenicStuff()
-	{
-		if (_weaponEugenic != null)
-		{
-			_weaponEugenic.DestoryAllInspectedEugenicStuff();
-		}
-	}
 
-	public void EugenicShowEugenicInspectEverything()
-	{
-		if (_weaponEugenic != null)
-		{
-			_weaponEugenic.ShowEugenicInspectEverything();
-		}
-	}
-
-	public void EugenicHideEugenicInspectVFX()
-	{
-		if (_weaponEugenic != null)
-		{
-			_weaponEugenic.HideEugenicInspectVFX();
-		}
-	}
-
-	public void EugenicHideEugenicBottleCap()
-	{
-		//Debug.Log(0000);
-		if (_weaponEugenic != null)
-		{
-			_weaponEugenic.HideEugenicBottleCap();
-
-		}
-	}
 }
