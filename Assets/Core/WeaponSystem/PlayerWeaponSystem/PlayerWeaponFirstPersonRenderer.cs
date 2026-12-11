@@ -369,6 +369,8 @@ public class PlayerWeaponFirstPersonRenderer : MonoBehaviour
 
 	public void ShowBothHandsForWeaponInspectionCutscene()
 	{
+		//Debug.Log(111);
+
 		HideBodyPart(_playerThirdPersonHandRight);
 		ShowFirstPersonHand(_playerFirstPersonHandRight);
 
