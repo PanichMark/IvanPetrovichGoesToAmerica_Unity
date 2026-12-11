@@ -1130,7 +1130,7 @@ public class PlayerWeaponAnimationController : MonoBehaviour
 
 		_playerAnimator1stPerson.SetLayerWeight(_layer1stInspectWeapon, 1);
 
-		_playerAnimator1stPerson.Play($"Inspect_Weapon_{inspectedWeapon.WeaponType}_{inspectedWeapon.WeaponName}", _layer1stInspectWeapon, 0f);
+		//_playerAnimator1stPerson.Play($"Inspect_Weapon_{inspectedWeapon.WeaponType}_{inspectedWeapon.WeaponName}", _layer1stInspectWeapon, 0f);
 	}
 
 	public void TurnLayer1stInspectWeaponOff()
