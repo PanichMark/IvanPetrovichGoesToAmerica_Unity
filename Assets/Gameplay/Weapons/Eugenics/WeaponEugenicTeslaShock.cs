@@ -351,7 +351,7 @@ public class WeaponEugenicTeslaShock : WeaponEugenicAbstract
 		Destroy(_vfxInstanceAttack);
 	}
 
-	protected override void ChangeInspectVFXStransform()
+	protected override void ChangeEugenicInspectVFXtransform()
 	{
 		_vfxInstanceInspectRight.transform.localScale *= 0.3f;
 		_vfxInstanceInspectLeft.transform.localScale *= 0.3f;

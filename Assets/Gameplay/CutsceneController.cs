@@ -416,7 +416,7 @@ public class CutsceneController : MonoBehaviour
 
 	private void CutsceneStopTime()
 	{
-		Time.timeScale = 0f;
+		//Time.timeScale = 0f;
 		//Debug.Log("Cutscene Time = 0");
 	}
 

@@ -279,7 +279,7 @@ public class WeaponEugenicGenieBreath : WeaponEugenicAbstract
 		}
 	}
 
-	protected override void ChangeInspectVFXStransform()
+	protected override void ChangeEugenicInspectVFXtransform()
 	{
 		_vfxInstanceInspectRight.transform.localScale *= 1.5f;
 		_vfxInstanceInspectLeft.transform.localScale *= 1.5f;

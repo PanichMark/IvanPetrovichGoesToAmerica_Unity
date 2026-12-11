@@ -169,19 +169,7 @@ public abstract class WeaponEugenicAbstract : WeaponAbstract
 		//TurnEugenicVFXOff();
 	}
 
-	public virtual void HideEugenicBottleCap()
-	{
-		_eugenicBottleCap.SetActive(false);
-	
-	}
 
-	public virtual void ShowEugenicEffectBothHands()
-	{
-		_eugenicEffectRightHand.SetActive(true);
-		_eugenicEffectLeftHand.SetActive(true);
-
-		_eugenicBottle.SetActive(false);
-	}
 
 	public void ShowOnlyEugenicWeaponBottle()
 	{
@@ -211,29 +199,22 @@ public abstract class WeaponEugenicAbstract : WeaponAbstract
 
 		yield return new WaitForSecondsRealtime(4.58f);
 
-		ShowEugenicEffectBothHands();
+		ShowEugenicInspectEverything();
 
-		ShowWeaponInspectVFXs();
-
-		ChangeInspectVFXStransform();
 
 		yield return new WaitForSecondsRealtime(3.2f);
 
-		HideWeaponInspectVFXs();
+		HideEugenicInspectVFXs();
 
 		yield return new WaitForSecondsRealtime(0.8f);
 
 		// Смотрим, тот ли это вообще объект по ID
 		//Debug.Log("BEFORE DESTROY: " + _eugenicEffectRightHand.name + " Instance ID: " + _eugenicEffectRightHand.GetInstanceID());
 
+		DestoryAllInspectedEugenicStuff();
 
 
 
-		Destroy(_eugenicEffectRightHand);
-		Destroy(_eugenicEffectLeftHand);
-		Destroy(_eugenicBottle);
-		Destroy(_eugenicBottleCap);
-		Destroy(gameObject);
 
 
 		//Destroy(FirstPersonWeaponModelInstance);
@@ -241,7 +222,17 @@ public abstract class WeaponEugenicAbstract : WeaponAbstract
 		yield return null;
 	}
 
-	private void ShowWeaponInspectVFXs()
+	private void DestoryAllInspectedEugenicStuff()
+	{
+		Destroy(_eugenicEffectRightHand);
+		Destroy(_eugenicEffectLeftHand);
+		Destroy(_eugenicBottle);
+		Destroy(_eugenicBottleCap);
+
+		Destroy(gameObject);
+	}
+
+	private void ShowEugenicInspectEverything()
 	{
 		_vfxInstanceInspectRight = Instantiate(_VFXeffect);
 		_vfxInstanceInspectRight.transform.SetParent(_firstPersonRightHandWeaponSlotTransform, false);
@@ -250,16 +241,26 @@ public abstract class WeaponEugenicAbstract : WeaponAbstract
 		_vfxInstanceInspectLeft = Instantiate(_VFXeffect);
 		_vfxInstanceInspectLeft.transform.SetParent(_firstPersonLeftHandWeaponSlotTransform, false);
 		_vfxInstanceInspectLeft.layer = LayerMask.NameToLayer("FirstPerson");
+
+		_eugenicEffectRightHand.SetActive(true);
+		_eugenicEffectLeftHand.SetActive(true);
+
+		_eugenicBottle.SetActive(false);
+
+		ChangeEugenicInspectVFXtransform();
 	}
 
-	private void HideWeaponInspectVFXs()
+	private void HideEugenicInspectVFXs()
 	{
 		Destroy(_vfxInstanceInspectRight);
 		Destroy(_vfxInstanceInspectLeft);
 	}
 
-	protected virtual void ChangeInspectVFXStransform()
+	public void HideEugenicBottleCap()
 	{
+		_eugenicBottleCap.SetActive(false);
 
 	}
+
+	protected abstract void ChangeEugenicInspectVFXtransform();
 }
