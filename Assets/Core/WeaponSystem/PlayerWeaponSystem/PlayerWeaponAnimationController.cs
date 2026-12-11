@@ -1133,6 +1133,12 @@ public class PlayerWeaponAnimationController : MonoBehaviour
 		_playerAnimator1stPerson.Play($"Inspect_Weapon_{inspectedWeapon.WeaponType}_{inspectedWeapon.WeaponName}", _layer1stInspectWeapon, 0f);
 	}
 
+	public void TurnLayer1stInspectWeaponOff()
+	{
+		_playerAnimator1stPerson.SetLayerWeight(_layer1stInspectWeapon, 0);
+
+	}
+
 	public IEnumerator AnimationBatonStrangle(WeaponAbstract batonWeapon)
 	{
 		Debug.Log("STRANGLE anim 1");

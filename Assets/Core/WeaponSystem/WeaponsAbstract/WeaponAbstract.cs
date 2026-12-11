@@ -148,6 +148,11 @@ public abstract class WeaponAbstract : MonoBehaviour
 
 	public abstract void InitializeWeaponPlayer();
 
+	public virtual void StartWeaponInspectAnimation()
+	{
+
+	}
+
 	public virtual void InitializeWeaponNPC(Transform NPCweaponRangedShootPoint)
 	{
 

@@ -28,6 +28,13 @@ public class InteractionObjectLootWeapon : InteractionObjectLootAbstract
 		_playerWeaponController.UnlockWeapon(_weapon);
 	}
 
+	protected override void SetLootTurnOffAfterLooted()
+	{
+		_collider.enabled = false;
+		foreach (Transform child in transform)
+			child.gameObject.SetActive(false);
+	}
+
 	protected override void OnAfterLooted()
 	{
 		if (_noteObject != null)
@@ -49,7 +56,7 @@ public class InteractionObjectLootWeapon : InteractionObjectLootAbstract
 		LootObjectIcon = weaponComponent.WeaponIconBig;
 
 		_weaponEugenic = _weapon.GetComponent<WeaponEugenicAbstract>();
-
+		//Debug.Log(_weaponEugenic);
 	}
 
 	public void EugenicDestoryAllInspectedEugenicStuff()
@@ -78,6 +85,7 @@ public class InteractionObjectLootWeapon : InteractionObjectLootAbstract
 
 	public void EugenicHideEugenicBottleCap()
 	{
+		//Debug.Log(0000);
 		if (_weaponEugenic != null)
 		{
 			_weaponEugenic.HideEugenicBottleCap();

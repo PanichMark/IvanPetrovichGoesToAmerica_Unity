@@ -9,7 +9,7 @@ public abstract class InteractionObjectLootAbstract : GameplayObjectJsonSaveLoad
 	public event IInteractable.InteractableObjectHandler OnInteract;
 	[SerializeField] protected string _interactionObjectNameSystem;
 	private PlayerInteractionController _playerInteractionController;
-
+	protected Collider _collider;
 	protected bool _isItVendingMachineGood;
 	public	void SetLootObjectAsVendingMachineGood()
 	{
@@ -58,7 +58,7 @@ public abstract class InteractionObjectLootAbstract : GameplayObjectJsonSaveLoad
 		_localizationManager = ServiceLocator.Resolve<LocalizationManager>();
 		LootObjectCollider = GetComponent<Collider>();
 		GameObjectPlayer = ServiceLocator.Resolve(ServiceLocatorPlayerGameObjectsEnum.Player);
-
+		_collider = GetComponent<Collider>();
 		InteractionHintMessageAction = _localizationManager.GetLocalizedString("UI_HUD_Interaction_HintMessage_Action_Loot", gameObject.name);
 		InitializeLootObject();
 		_localizationManager.OnLanguageChanged += ChangeLanguage;
@@ -124,7 +124,7 @@ public abstract class InteractionObjectLootAbstract : GameplayObjectJsonSaveLoad
 
 			if ((transform.position - targetPosition).sqrMagnitude < 0.001f)
 			{
-				gameObject.SetActive(false);
+				SetLootTurnOffAfterLooted();
 				break;
 			}
 
@@ -135,6 +135,11 @@ public abstract class InteractionObjectLootAbstract : GameplayObjectJsonSaveLoad
 		WasLootItemCollected = true;
 
 		OnAfterLooted();
+	}
+
+	protected virtual void SetLootTurnOffAfterLooted()
+	{
+		gameObject.SetActive(false);
 	}
 
 	protected virtual void OnAfterLooted()

@@ -658,7 +658,7 @@ public class CutsceneController : MonoBehaviour
 
 
 			_playerWeaponFirstPersonRenderer.ShowBothHandsForWeaponInspectionCutscene();
-			//StartCoroutine(inspectedWeaponComponent.InspectWeaponAnimation());
+			inspectedWeaponComponent.StartWeaponInspectAnimation();
 		}
 
 		//Debug.Log(_playerBootstrap.transform.localPosition);

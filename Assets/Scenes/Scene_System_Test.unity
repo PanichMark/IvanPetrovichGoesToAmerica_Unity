@@ -6446,7 +6446,9 @@ PlayableDirector:
   m_WrapMode: 2
   m_DirectorUpdateMode: 2
   m_InitialTime: 0
-  m_SceneBindings: []
+  m_SceneBindings:
+  - key: {fileID: 3052487020220557492, guid: 1a3dc242318dc044f8b205698ae0d3e4, type: 2}
+    value: {fileID: 52850208}
   m_ExposedReferences:
     m_References: []
 --- !u!114 &286108992
@@ -14025,7 +14027,9 @@ PlayableDirector:
   m_WrapMode: 2
   m_DirectorUpdateMode: 2
   m_InitialTime: 0
-  m_SceneBindings: []
+  m_SceneBindings:
+  - key: {fileID: 2780346165820877271, guid: d7af80069bb46774eb23e354cf71d5b2, type: 2}
+    value: {fileID: 962933820}
   m_ExposedReferences:
     m_References: []
 --- !u!114 &719121669

@@ -174,7 +174,7 @@ public abstract class WeaponEugenicAbstract : WeaponAbstract
 		_eugenicEffectLeftHand = transform.Find("Eugenic.L").gameObject;
 		_eugenicBottle = transform.Find("Armature.R/Root/Spine/Arm.R/Forearm.R/Palm.R/WeaponSlot_Hand.R/EugenicBottle").gameObject;
 		_eugenicBottleCap = transform.Find("Armature.R/Root/Spine/Arm.R/Forearm.R/Palm.R/WeaponSlot_Hand.R/EugenicBottle/EugenicBottleCap").gameObject;
-
+		Debug.Log(_eugenicBottleCap);
 		_eugenicEffectRightHand.SetActive(false);
 		_eugenicEffectLeftHand.SetActive(false);
 
@@ -182,44 +182,10 @@ public abstract class WeaponEugenicAbstract : WeaponAbstract
 		_eugenicBottle.gameObject.SetActive(true);
 	}
 
-	/*
-	public override IEnumerator InspectWeaponAnimation()
+	public override void StartWeaponInspectAnimation()
 	{
-		//Destroy(gameObject);
-		//Destroy(gameObject);
 		_playerWeaponAnimationController.AnimationInspectWeapon(this);
-
-		//Debug.Log("BEFORE WAIT: " + _eugenicEffectRightHand.name + " Instance ID: " + _eugenicEffectRightHand.GetInstanceID());
-
-		yield return new WaitForSecondsRealtime(3.33f);
-
-		//HideEugenicBottleCap();
-
-		yield return new WaitForSecondsRealtime(4.58f);
-
-		//ShowEugenicInspectEverything();
-
-
-		yield return new WaitForSecondsRealtime(3.2f);
-
-		//HideEugenicInspectVFX();
-
-		yield return new WaitForSecondsRealtime(0.8f);
-
-		// Смотрим, тот ли это вообще объект по ID
-		//Debug.Log("BEFORE DESTROY: " + _eugenicEffectRightHand.name + " Instance ID: " + _eugenicEffectRightHand.GetInstanceID());
-
-		//DestoryAllInspectedEugenicStuff();
-
-
-
-
-
-		//Destroy(FirstPersonWeaponModelInstance);
-
-		yield return null;
 	}
-	*/
 
 	public void DestoryAllInspectedEugenicStuff()
 	{
@@ -229,6 +195,8 @@ public abstract class WeaponEugenicAbstract : WeaponAbstract
 		Destroy(_eugenicBottleCap);
 
 		Destroy(gameObject);
+
+		_playerWeaponAnimationController.TurnLayer1stInspectWeaponOff();
 	}
 
 	public void ShowEugenicInspectEverything()
@@ -257,6 +225,7 @@ public abstract class WeaponEugenicAbstract : WeaponAbstract
 
 	public void HideEugenicBottleCap()
 	{
+		Debug.Log(_eugenicBottleCap);
 		_eugenicBottleCap.SetActive(false);
 
 	}
