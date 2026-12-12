@@ -11,9 +11,9 @@ Shader "Custom/EugenicGenie_TeslaShock"
 
         _PulseSpeed ("Pulse Speed (Local Units / Second)", Range(0.1, 10)) = 2
         _CycleDelay ("Pause After Sweep (Seconds)", Range(0, 10)) = 0
-        _PulseSoftness ("Pulse Z Edge Softness", Range(0.001, 0.1)) = 0.02
-        _PulseZStart ("Pulse Z Start (Local)", Float) = 1
-        _PulseZEnd ("Pulse Z End (Local)", Float) = -1
+        _PulseSoftness ("Pulse X Edge Softness", Range(0.001, 0.1)) = 0.02
+        _PulseXStart ("Pulse X Start (Local)", Float) = 1
+        _PulseXEnd ("Pulse X End (Local)", Float) = -1
     }
 
     SubShader
@@ -58,8 +58,8 @@ Shader "Custom/EugenicGenie_TeslaShock"
                 float _PulseSpeed;
                 float _CycleDelay;
                 float _PulseSoftness;
-                float _PulseZStart;
-                float _PulseZEnd;
+                float _PulseXStart;
+                float _PulseXEnd;
             CBUFFER_END
 
             struct Attributes
@@ -75,7 +75,7 @@ Shader "Custom/EugenicGenie_TeslaShock"
                 float3 positionWS : TEXCOORD0;
                 half3 normalWS : TEXCOORD1;
                 float2 uv : TEXCOORD2;
-                float localZ : TEXCOORD3;
+                float localX : TEXCOORD3;
                 half fogFactor : TEXCOORD4;
             };
 
@@ -89,26 +89,26 @@ Shader "Custom/EugenicGenie_TeslaShock"
                 output.positionWS = positionInputs.positionWS;
                 output.normalWS = NormalizeNormalPerVertex(normalInputs.normalWS);
                 output.uv = TRANSFORM_TEX(input.uv, _BaseMap);
-                output.localZ = input.positionOS.z;
+                output.localX = input.positionOS.x;
                 output.fogFactor = ComputeFogFactor(positionInputs.positionCS.z);
                 return output;
             }
 
             half4 Frag(Varyings input) : SV_Target
             {
-                // Start/end are local Z offsets from the object's pivot.
-                // The pulse spans the full X/Y cross-section; its fixed thickness is 0.2 local units.
+                // Start/end are local X offsets from the object's pivot.
+                // The pulse spans the full Y/Z cross-section; its fixed thickness is 0.2 local units.
                 float pulseHalfWidth = 0.1;
-                float zDirection = _PulseZEnd >= _PulseZStart ? 1.0 : -1.0;
-                float zLength = abs(_PulseZEnd - _PulseZStart);
-                float pulseTravelDistance = zLength + pulseHalfWidth * 2.0;
+                float xDirection = _PulseXEnd >= _PulseXStart ? 1.0 : -1.0;
+                float xLength = abs(_PulseXEnd - _PulseXStart);
+                float pulseTravelDistance = xLength + pulseHalfWidth * 2.0;
                 float pulseTravelDuration = pulseTravelDistance / max(_PulseSpeed, 0.0001);
                 float cycleDuration = pulseTravelDuration + max(_CycleDelay, 0.0);
                 float cycleTime = fmod(_Time.y, cycleDuration);
-                float pulsePosition = _PulseZStart - zDirection * pulseHalfWidth
-                    + zDirection * min(cycleTime, pulseTravelDuration) * _PulseSpeed;
+                float pulsePosition = _PulseXStart - xDirection * pulseHalfWidth
+                    + xDirection * min(cycleTime, pulseTravelDuration) * _PulseSpeed;
                 float edgeSoftness = clamp(_PulseSoftness, 0.0001, pulseHalfWidth);
-                float distanceFromPulse = abs(input.localZ - pulsePosition);
+                float distanceFromPulse = abs(input.localX - pulsePosition);
                 half pulseMask = (1.0 - smoothstep(
                     pulseHalfWidth - edgeSoftness,
                     pulseHalfWidth,

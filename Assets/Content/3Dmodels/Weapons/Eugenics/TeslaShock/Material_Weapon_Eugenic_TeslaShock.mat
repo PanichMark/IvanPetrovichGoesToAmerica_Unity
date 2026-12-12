@@ -124,9 +124,13 @@ Material:
     - _Metallic: 0
     - _OcclusionStrength: 1
     - _Parallax: 0.005
-    - _PulseSoftness: 0.001
-    - _PulseSpeed: 0.2
+    - _PulseSoftness: 0.05
+    - _PulseSpeed: 0.3
     - _PulseWidth: 0.2
+    - _PulseXEnd: -0.55
+    - _PulseXStart: 0
+    - _PulseYEnd: -1
+    - _PulseYStart: 1
     - _PulseZEnd: -0.5
     - _PulseZStart: 0
     - _QueueOffset: 0
