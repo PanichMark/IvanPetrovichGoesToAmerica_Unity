@@ -109,6 +109,7 @@ Material:
     - _ClearCoatSmoothness: 0
     - _Cull: 2
     - _Cutoff: 0.5
+    - _CycleDelay: 0
     - _DetailAlbedoMapScale: 1
     - _DetailNormalMapScale: 1
     - _DstBlend: 10
@@ -123,9 +124,11 @@ Material:
     - _Metallic: 0
     - _OcclusionStrength: 1
     - _Parallax: 0.005
-    - _PulseSoftness: 0.04
-    - _PulseSpeed: 0.1
+    - _PulseSoftness: 0.001
+    - _PulseSpeed: 0.2
     - _PulseWidth: 0.2
+    - _PulseZEnd: -0.5
+    - _PulseZStart: 0
     - _QueueOffset: 0
     - _ReceiveShadows: 1
     - _Smoothness: 0.5

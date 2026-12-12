@@ -9,8 +9,11 @@ Shader "Custom/EugenicGenie_TeslaShock"
         [NoScaleOffset] _EmissionMap ("Emission Map", 2D) = "white" {}
         [HDR] _EmissionColor ("Emission Color", Color) = (1, 1, 1, 1)
 
-        _PulseSpeed ("Pulse Speed", Range(0.1, 10)) = 2
+        _PulseSpeed ("Pulse Speed (Local Units / Second)", Range(0.1, 10)) = 2
+        _CycleDelay ("Pause After Sweep (Seconds)", Range(0, 10)) = 0
         _PulseSoftness ("Pulse Z Edge Softness", Range(0.001, 0.1)) = 0.02
+        _PulseZStart ("Pulse Z Start (Local)", Float) = 1
+        _PulseZEnd ("Pulse Z End (Local)", Float) = -1
     }
 
     SubShader
@@ -53,7 +56,10 @@ Shader "Custom/EugenicGenie_TeslaShock"
                 half _Smoothness;
                 half4 _EmissionColor;
                 float _PulseSpeed;
+                float _CycleDelay;
                 float _PulseSoftness;
+                float _PulseZStart;
+                float _PulseZEnd;
             CBUFFER_END
 
             struct Attributes
@@ -90,16 +96,23 @@ Shader "Custom/EugenicGenie_TeslaShock"
 
             half4 Frag(Varyings input) : SV_Target
             {
-                // Sweep from local +Z to -Z. The pulse spans the full X/Y cross-section;
-                // its fixed thickness is 0.2 local units, with soft edges along Z.
-                float pulsePosition = 1.0 - frac(_Time.y * _PulseSpeed) * 2.0;
+                // Start/end are local Z offsets from the object's pivot.
+                // The pulse spans the full X/Y cross-section; its fixed thickness is 0.2 local units.
                 float pulseHalfWidth = 0.1;
+                float zDirection = _PulseZEnd >= _PulseZStart ? 1.0 : -1.0;
+                float zLength = abs(_PulseZEnd - _PulseZStart);
+                float pulseTravelDistance = zLength + pulseHalfWidth * 2.0;
+                float pulseTravelDuration = pulseTravelDistance / max(_PulseSpeed, 0.0001);
+                float cycleDuration = pulseTravelDuration + max(_CycleDelay, 0.0);
+                float cycleTime = fmod(_Time.y, cycleDuration);
+                float pulsePosition = _PulseZStart - zDirection * pulseHalfWidth
+                    + zDirection * min(cycleTime, pulseTravelDuration) * _PulseSpeed;
                 float edgeSoftness = clamp(_PulseSoftness, 0.0001, pulseHalfWidth);
                 float distanceFromPulse = abs(input.localZ - pulsePosition);
-                half pulseMask = 1.0 - smoothstep(
+                half pulseMask = (1.0 - smoothstep(
                     pulseHalfWidth - edgeSoftness,
                     pulseHalfWidth,
-                    distanceFromPulse);
+                    distanceFromPulse)) * step(cycleTime, pulseTravelDuration);
 
                 half4 baseSample = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, input.uv) * _BaseColor;
                 half3 emissionSample = SAMPLE_TEXTURE2D(_EmissionMap, sampler_EmissionMap, input.uv).rgb;
