@@ -1,97 +1,122 @@
-﻿Shader "Custom/EugenicGenie_Shader"
+Shader "Custom/EugenicGenie_Shader"
 {
     Properties
     {
-        _Color ("Main Color", Color) = (1,1,1,1)
-        _WindStrength ("Wind Strength", Range(0, 1)) = 0.4
-        _WindSpeed ("Wind Speed", Range(0.1, 10)) = 2
-        _WindDirection ("Wind Direction", Vector) = (1, 0, 0, 0)
-        _NoiseScale ("Noise Scale", Range(0.5, 20)) = 5 // Плотность узора
-        _NoiseIntensity ("Noise Intensity", Range(0, 1)) = 0.2
-        _NoiseSpeed ("Noise Speed", Range(0.1, 10)) = 3
-        _EffectScale ("Effect Scale", Range(0.1, 10)) = 1.0 // НОВОЕ: Масштаб всего эффекта
+        [MainTexture] _BaseMap ("Color Map (Seamless)", 2D) = "white" {}
+        [MainColor] _BaseColor ("Color", Color) = (1, 1, 1, 1)
+        _ScrollSpeed ("Rotation Speed (Turns / Second)", Float) = 0.1
+        _Smoothness ("Smoothness", Range(0, 1)) = 0.5
     }
 
     SubShader
     {
-        Tags { "Queue"="Transparent" "RenderType"="Transparent" }
-        LOD 200
+        Tags
+        {
+            "RenderPipeline" = "UniversalPipeline"
+            "RenderType" = "Transparent"
+            "Queue" = "Transparent"
+        }
 
         Pass
         {
-            ZWrite Off
+            Name "ForwardLit"
+            Tags { "LightMode" = "UniversalForward" }
+
             Blend SrcAlpha OneMinusSrcAlpha
+            ZWrite Off
+            Cull Back
 
-            CGPROGRAM
-            #pragma vertex vert
-            #pragma fragment frag
-            #include "UnityCG.cginc"
+            HLSLPROGRAM
+            #pragma vertex Vert
+            #pragma fragment Frag
 
-            struct appdata
+            #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
+            #pragma multi_compile_fragment _ _SHADOWS_SOFT
+            #pragma multi_compile_fog
+
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+
+            TEXTURE2D(_BaseMap);
+            SAMPLER(sampler_BaseMap);
+
+            CBUFFER_START(UnityPerMaterial)
+                float4 _BaseMap_ST;
+                half4 _BaseColor;
+                float _ScrollSpeed;
+                half _Smoothness;
+            CBUFFER_END
+
+            struct Attributes
             {
-                float4 vertex : POSITION;
+                float4 positionOS : POSITION;
+                float3 normalOS : NORMAL;
             };
 
-            struct v2f
+            struct Varyings
             {
-                float4 vertex : SV_POSITION;
-                float3 localPos : TEXCOORD0;
+                float4 positionCS : SV_POSITION;
+                float3 positionWS : TEXCOORD0;
+                half3 normalWS : TEXCOORD1;
+                float2 uv : TEXCOORD2;
+                half fogFactor : TEXCOORD3;
             };
 
-            // --- Свойства ---
-            fixed4 _Color;
-            float _WindStrength;
-            float _WindSpeed;
-            float4 _WindDirection;
-            float _NoiseScale;
-            float _NoiseIntensity;
-            float _NoiseSpeed;
-            float _EffectScale; // Масштаб
-
-            v2f vert (appdata v)
+            Varyings Vert(Attributes input)
             {
-                v2f o;
-                o.vertex = UnityObjectToClipPos(v.vertex);
-                
-                // Применяем масштаб к локальной позиции ПЕРЕД передачей во фрагментный шейдер.
-                // Это главный секрет. Мы меняем "разрешение" пространства.
-                o.localPos = v.vertex.xyz * _EffectScale;
-                
-                return o;
+                Varyings output = (Varyings)0;
+                VertexPositionInputs positionInputs = GetVertexPositionInputs(input.positionOS.xyz);
+                VertexNormalInputs normalInputs = GetVertexNormalInputs(input.normalOS);
+
+                // Cylindrical projection around the object's local X axis.
+                // Angle around X becomes U; local X position becomes V.
+                float angleAroundX = atan2(input.positionOS.z, input.positionOS.y);
+                output.uv = float2(angleAroundX / (2.0 * PI) + 0.5, input.positionOS.x);
+                output.uv = output.uv * _BaseMap_ST.xy + _BaseMap_ST.zw;
+
+                output.positionCS = positionInputs.positionCS;
+                output.positionWS = positionInputs.positionWS;
+                output.normalWS = NormalizeNormalPerVertex(normalInputs.normalWS);
+                output.fogFactor = ComputeFogFactor(positionInputs.positionCS.z);
+                return output;
             }
 
-            fixed4 frag (v2f i) : SV_Target
+            half4 Frag(Varyings input) : SV_Target
             {
-                fixed4 col = _Color;
-                
-                // Используем уже масштабированную позицию из вертексного шейдера
-                float3 pos = i.localPos;
-                
-                float timeWind = _Time.y * _WindSpeed;
-                float timeNoise = _Time.y * _NoiseSpeed;
-                
-                float3 dir = normalize(_WindDirection.xyz);
+                float2 scrollingUV = input.uv;
+                scrollingUV.x += _Time.y * _ScrollSpeed;
 
-                // Основная волна (структура линий)
-                float wave = sin(dot(pos.xyz * _NoiseScale + timeWind * dir.xyz, dir.xyz));
+                half4 baseSample = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, scrollingUV) * _BaseColor;
 
-                // Плавный переливающийся шум
-                float noise = sin(pos.x * 10.0 + timeNoise * 5.0) *
-                              cos(pos.y * 12.0 + timeNoise * 7.0) *
-                              sin(pos.z * 8.0 + timeNoise * 3.0);
-                
-                noise = noise * 0.5 + 0.5; 
+                SurfaceData surfaceData = (SurfaceData)0;
+                surfaceData.albedo = baseSample.rgb;
+                surfaceData.metallic = 0.0;
+                surfaceData.specular = half3(0.0, 0.0, 0.0);
+                surfaceData.smoothness = _Smoothness;
+                surfaceData.normalTS = half3(0.0, 0.0, 1.0);
+                surfaceData.emission = half3(0.0, 0.0, 0.0);
+                surfaceData.occlusion = 1.0;
+                surfaceData.alpha = baseSample.a;
+                surfaceData.clearCoatMask = 0.0;
+                surfaceData.clearCoatSmoothness = 0.0;
 
-                // Смешивание волны и шума
-                float finalWave = lerp(wave, noise * 2.0 - 1.0, _NoiseIntensity);
-                
-                float alphaMask = finalWave * finalWave; 
-                
-                col.a *= (1 - alphaMask * _WindStrength);
+                InputData inputData = (InputData)0;
+                inputData.positionWS = input.positionWS;
+                inputData.normalWS = NormalizeNormalPerPixel(input.normalWS);
+                inputData.viewDirectionWS = GetWorldSpaceNormalizeViewDir(input.positionWS);
+                inputData.shadowCoord = TransformWorldToShadowCoord(input.positionWS);
+                inputData.fogCoord = input.fogFactor;
+                inputData.vertexLighting = VertexLighting(input.positionWS, inputData.normalWS);
+                inputData.bakedGI = SampleSH(inputData.normalWS);
+                inputData.normalizedScreenSpaceUV = GetNormalizedScreenSpaceUV(input.positionCS);
+                inputData.shadowMask = half4(1.0, 1.0, 1.0, 1.0);
 
-                return col;
+                half4 color = UniversalFragmentPBR(inputData, surfaceData);
+                color.rgb = MixFog(color.rgb, input.fogFactor);
+                return color;
             }
-            ENDCG
+            ENDHLSL
         }
     }
+    FallBack Off
 }
