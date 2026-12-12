@@ -17,6 +17,13 @@ public abstract class WeaponEugenicAbstract : WeaponAbstract
 	protected GameObject _eugenicBottleCap;
 
 	[SerializeField] protected GameObject _VFXeffect;
+	[SerializeField] protected Material _materialStatic;
+	[SerializeField] protected Material _materialAnimated;
+	private SkinnedMeshRenderer _eugenicVFxmeshRenderer1stPersonRight;
+	private SkinnedMeshRenderer _eugenicVFxmeshRenderer1stPersonLeft;
+
+	private SkinnedMeshRenderer _eugenicVFxmeshRenderer3rdPersonRight;
+	private SkinnedMeshRenderer _eugenicVFxmeshRenderer3rdPersonLeft;
 	protected Transform _VFXspawnPoint;
 	protected GameObject _vfxInstanceAttack;
 
@@ -29,7 +36,12 @@ public abstract class WeaponEugenicAbstract : WeaponAbstract
 		_eugenicSourcePoint = ServiceLocator.Resolve(ServiceLocatorPlayerGameObjectsEnum.PlayerCamera);
 
 		_playerResourcesManaManager = ServiceLocator.Resolve<PlayerManaController>();
-		
+
+		_eugenicVFxmeshRenderer1stPersonRight = FirstPersonWeaponModelInstance.transform.Find("Eugenic.R").GetComponent<SkinnedMeshRenderer>();
+		_eugenicVFxmeshRenderer1stPersonLeft = FirstPersonWeaponModelInstance.transform.Find("Eugenic.L").GetComponent<SkinnedMeshRenderer>();
+		_eugenicVFxmeshRenderer3rdPersonRight = ThirdPersonWeaponModelInstance.transform.Find("Eugenic.R").GetComponent<SkinnedMeshRenderer>();
+		_eugenicVFxmeshRenderer3rdPersonLeft = ThirdPersonWeaponModelInstance.transform.Find("Eugenic.L").GetComponent<SkinnedMeshRenderer>();
+
 		InitializeWeaponEugenicPlayer();
 	}
 
@@ -86,6 +98,26 @@ public abstract class WeaponEugenicAbstract : WeaponAbstract
 		if (IsWeaponPlayerAutoAttacking) return;
 		IsWeaponPlayerAutoAttacking = true;
 
+
+		if (WeaponHandType == WeaponHandType.Right)
+		{
+			_eugenicVFxmeshRenderer1stPersonRight.material = _materialStatic;
+		}
+		else
+		{
+			_eugenicVFxmeshRenderer1stPersonLeft.material = _materialStatic;
+		}
+
+
+		if (WeaponHandType == WeaponHandType.Right)
+		{
+			_eugenicVFxmeshRenderer3rdPersonRight.material = _materialStatic;
+		}
+		else
+		{
+			_eugenicVFxmeshRenderer3rdPersonLeft.material = _materialStatic;
+		}
+
 		//Debug.Log(_currentWeaponPlayerAutoAttackCourutine);
 		if (_currentWeaponPlayerAutoAttackCourutine == null)
 		{
@@ -96,6 +128,26 @@ public abstract class WeaponEugenicAbstract : WeaponAbstract
 
 	public override void StopAutoAttackingWeaponPlayer()
 	{
+		if (WeaponHandType == WeaponHandType.Right)
+		{
+			_eugenicVFxmeshRenderer1stPersonRight.material = _materialAnimated;
+		}
+		else
+		{
+			_eugenicVFxmeshRenderer1stPersonLeft.material = _materialAnimated;
+		}
+
+
+		if (WeaponHandType == WeaponHandType.Right)
+		{
+			_eugenicVFxmeshRenderer3rdPersonRight.material = _materialAnimated;
+		}
+		else
+		{
+			_eugenicVFxmeshRenderer3rdPersonLeft.material = _materialAnimated;
+		}
+
+
 		IsWeaponPlayerAutoAttacking = false;
 		if (_currentWeaponPlayerAutoAttackCourutine != null)
 		{

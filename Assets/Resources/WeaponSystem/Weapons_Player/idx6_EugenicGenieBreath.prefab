@@ -1236,6 +1236,8 @@ MonoBehaviour:
   _weaponIconSmall: {fileID: 21300000, guid: 7ce50be7ea090864d8c7a6957ce3eafc, type: 3}
   _weaponSoundAttack: {fileID: 8300000, guid: 5dbbaeaed1bccdc4e879716ceba7d93d, type: 3}
   _VFXeffect: {fileID: 3055419685338106345, guid: a1f4efa38bc63c94fb6f5bb9eb5f9c08, type: 3}
+  _materialStatic: {fileID: 2100000, guid: 8b49d3fc1ad445443a54fe9589085de9, type: 2}
+  _materialAnimated: {fileID: 2100000, guid: fe4d73cace12f5c4999fd6a830192b99, type: 2}
 --- !u!82 &2042954724995495482
 AudioSource:
   m_ObjectHideFlags: 0
