@@ -220,7 +220,7 @@ public abstract class WeaponEugenicAbstract : WeaponAbstract
 
 
 
-	public void ShowOnlyEugenicWeaponBottle()
+	public void SetUpEugenicWeaponInspect()
 	{
 		_eugenicEffectRightHand = transform.Find("Eugenic.R").gameObject;
 		_eugenicEffectLeftHand = transform.Find("Eugenic.L").gameObject;
@@ -232,6 +232,9 @@ public abstract class WeaponEugenicAbstract : WeaponAbstract
 
 		_eugenicBottle.transform.SetParent(_firstPersonRightHandWeaponSlotTransform, false);
 		_eugenicBottle.gameObject.SetActive(true);
+
+		_eugenicVFxmeshRenderer1stPersonRight = gameObject.transform.Find("Eugenic.R").GetComponent<SkinnedMeshRenderer>();
+		_eugenicVFxmeshRenderer1stPersonLeft = gameObject.transform.Find("Eugenic.L").GetComponent<SkinnedMeshRenderer>();
 	}
 
 	public override void StartWeaponInspectAnimation()
@@ -265,6 +268,9 @@ public abstract class WeaponEugenicAbstract : WeaponAbstract
 		_eugenicEffectLeftHand.SetActive(true);
 
 		_eugenicBottle.SetActive(false);
+
+		_eugenicVFxmeshRenderer1stPersonRight.material = _materialStatic;
+		_eugenicVFxmeshRenderer1stPersonLeft.material = _materialStatic;
 
 		ChangeEugenicInspectVFXtransform();
 	}

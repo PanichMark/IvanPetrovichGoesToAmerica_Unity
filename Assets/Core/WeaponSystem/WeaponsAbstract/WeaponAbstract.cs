@@ -240,7 +240,7 @@ public abstract class WeaponAbstract : MonoBehaviour
 		else
 		{
 			// Вызываем метод у полученного объекта
-			eugenicWeapon.ShowOnlyEugenicWeaponBottle();
+			eugenicWeapon.SetUpEugenicWeaponInspect();
 		}
 
 		//Destroy(gameObject);
