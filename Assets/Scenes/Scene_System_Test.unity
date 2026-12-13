@@ -5609,7 +5609,7 @@ PrefabInstance:
     - target: {fileID: 7261340884942941246, guid: 801157ed5966a994aa173cb627b5930c, type: 3}
       propertyPath: _NPCweaponGive
       value: 
-      objectReference: {fileID: 5425955709747190656, guid: 95317deb5c6524b4db624a3e89996e9b, type: 3}
+      objectReference: {fileID: 3614424653599792698, guid: 65b7db94777a10e40ba113cf36239e0e, type: 3}
     - target: {fileID: 7261340884942941246, guid: 801157ed5966a994aa173cb627b5930c, type: 3}
       propertyPath: _attackCooldown
       value: 3
@@ -5628,7 +5628,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7624668447508454059, guid: 801157ed5966a994aa173cb627b5930c, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
