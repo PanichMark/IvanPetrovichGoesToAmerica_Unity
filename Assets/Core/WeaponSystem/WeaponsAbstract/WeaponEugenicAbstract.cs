@@ -22,8 +22,8 @@ public abstract class WeaponEugenicAbstract : WeaponAbstract
 	private SkinnedMeshRenderer _eugenicVFxmeshRenderer1stPersonRight;
 	private SkinnedMeshRenderer _eugenicVFxmeshRenderer1stPersonLeft;
 
-	private SkinnedMeshRenderer _eugenicVFxmeshRenderer3rdPersonRight;
-	private SkinnedMeshRenderer _eugenicVFxmeshRenderer3rdPersonLeft;
+	protected SkinnedMeshRenderer _eugenicVFxmeshRenderer3rdPersonRight;
+	protected SkinnedMeshRenderer _eugenicVFxmeshRenderer3rdPersonLeft;
 	protected Transform _VFXspawnPoint;
 	protected GameObject _vfxInstanceAttack;
 
@@ -49,7 +49,10 @@ public abstract class WeaponEugenicAbstract : WeaponAbstract
 	{
 		_eugenicAttackDirection = NPCweaponRangedShootPoint.gameObject;
 		_eugenicSourcePoint = NPCweaponRangedShootPoint.gameObject;
-		
+
+		_eugenicVFxmeshRenderer3rdPersonRight = gameObject.transform.Find("Eugenic.R").GetComponent<SkinnedMeshRenderer>();
+		_eugenicVFxmeshRenderer3rdPersonLeft = gameObject.transform.Find("Eugenic.L").GetComponent<SkinnedMeshRenderer>();
+
 		InitializeWeaponEugenicNPC();
 	}
 

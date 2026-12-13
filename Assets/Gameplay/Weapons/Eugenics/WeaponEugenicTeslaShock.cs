@@ -153,7 +153,14 @@ public class WeaponEugenicTeslaShock : WeaponEugenicAbstract
 	protected override IEnumerator SingleEugenicAttackNPC()
 	{
 
-
+		if (WeaponHandType == WeaponHandType.Right)
+		{
+			_eugenicVFxmeshRenderer3rdPersonRight.material = _materialStatic;
+		}
+		else
+		{
+			_eugenicVFxmeshRenderer3rdPersonLeft.material = _materialStatic;
+		}
 
 		//Debug.Log("SINGLE BRUH!");
 
@@ -229,6 +236,15 @@ public class WeaponEugenicTeslaShock : WeaponEugenicAbstract
 
 		_currentWeaponPlayerEugenicAttackRoutine = null;
 
+		if (WeaponHandType == WeaponHandType.Right)
+		{
+			_eugenicVFxmeshRenderer3rdPersonRight.material = _materialAnimated;
+		}
+		else
+		{
+			_eugenicVFxmeshRenderer3rdPersonLeft.material = _materialAnimated;
+		}
+
 		IsWeaponAttacking = false;
 	}
 
@@ -280,7 +296,7 @@ public class WeaponEugenicTeslaShock : WeaponEugenicAbstract
 			{
 				_vfxInstanceAttack = Instantiate(
 				_VFXeffect,
-				_VFXspawnPoint.position,
+				_VFXspawnPoint.position + new Vector3(0.012f, 0.013f, -0.082f),
 				_VFXspawnPoint.rotation * Quaternion.Euler(-132, 0, 77),
 				_VFXspawnPoint.transform);
 			}
