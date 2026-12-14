@@ -2,11 +2,12 @@
 
 public class NPCstateSearching : NPCstateAbstract
 {
-	public NPCstateSearching(NPCstateMachineController npcStateMachineController, NPCmovementController NPCmovementController)
+	public NPCstateSearching(NPClivingBeing NPClivingBeing, NPCstateMachineController npcStateMachineController, NPCmovementController NPCmovementController)
 	{
+		_NPClivingBeing = NPClivingBeing;
+		_NPCStateMachineController = npcStateMachineController;
+		_NPCmovementController = NPCmovementController;
 
-	
-	_NPCmovementController = NPCmovementController;
 		_NPCmovementController.StopAnchorMove();
 		_NPCmovementController.StartRandomMove();
 	}

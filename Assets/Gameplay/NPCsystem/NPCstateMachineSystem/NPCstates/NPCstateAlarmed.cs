@@ -2,13 +2,16 @@
 
 public class NPCstateAlarmed : NPCstateAbstract
 {
-    public NPCstateAlarmed(NPCstateMachineController npcStateMachineController, NPCmovementController NPCmovementController)
+    public NPCstateAlarmed(NPClivingBeing NPClivingBeing, NPCstateMachineController npcStateMachineController, NPCmovementController NPCmovementController)
     {
+		_NPClivingBeing = NPClivingBeing;
+		_NPCStateMachineController = npcStateMachineController;
+		_NPCmovementController = NPCmovementController;
+	}
 
-    }
 	public override void OnEnter()
 	{
-
+		_NPClivingBeing.ChangeRigidBodyKinematic(true);
 	}
 
 	/*

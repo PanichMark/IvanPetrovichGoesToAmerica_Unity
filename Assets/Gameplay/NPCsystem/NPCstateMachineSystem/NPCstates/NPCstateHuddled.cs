@@ -2,13 +2,15 @@
 
 public class NPCstateHuddled : NPCstateAbstract
 {
-    public NPCstateHuddled(NPCstateMachineController npcStateMachineController, NPCmovementController NPCmovementController)
+    public NPCstateHuddled(NPClivingBeing NPClivingBeing, NPCstateMachineController npcStateMachineController, NPCmovementController NPCmovementController)
 	{
-
+		_NPClivingBeing = NPClivingBeing;
+		_NPCStateMachineController = npcStateMachineController;
+		_NPCmovementController = NPCmovementController;
 	}
 	public override void OnEnter()
 	{
-
+		_NPClivingBeing.gameObject.tag = "Untagged";
 	}
 
 	/*

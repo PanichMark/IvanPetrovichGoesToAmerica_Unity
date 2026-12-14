@@ -2,9 +2,11 @@
 
 public class NPCstateElectroShocked : NPCstateAbstract
 {
-	public NPCstateElectroShocked(NPCstateMachineController npcStateMachineController, NPCmovementController NPCmovementController)
+	public NPCstateElectroShocked(NPClivingBeing NPClivingBeing, NPCstateMachineController npcStateMachineController, NPCmovementController NPCmovementController)
 	{
-
+		_NPClivingBeing = NPClivingBeing;
+		_NPCStateMachineController = npcStateMachineController;
+		_NPCmovementController = NPCmovementController;
 	}
 	public override void OnEnter()
 	{

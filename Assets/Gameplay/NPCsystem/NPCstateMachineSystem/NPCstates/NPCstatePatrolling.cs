@@ -1,14 +1,22 @@
 ﻿public class NPCstatePatrolling : NPCstateAbstract
 {
-	public NPCstatePatrolling(NPCstateMachineController npcStateMachineController, NPCmovementController NPCmovementController)
+	public NPCstatePatrolling(NPClivingBeing NPClivingBeing, NPCstateMachineController npcStateMachineController, NPCmovementController NPCmovementController)
 	{
-		_NPCmovementController = NPCmovementController;
+		_NPClivingBeing = NPClivingBeing;
 		_NPCStateMachineController = npcStateMachineController;
-		_NPCmovementController.StartAnchorMove();
+		_NPCmovementController = NPCmovementController;
+
+
+		
 	}
 	public override void OnEnter()
 	{
+		if (_NPClivingBeing is not NPCaggressive)
+		{
+			_NPClivingBeing.gameObject.tag = "Interactable";
+		}
 
+		_NPCmovementController.StartAnchorMove();
 	}
 	/*
 	 *	ходим между AnchorPoint

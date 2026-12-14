@@ -5,19 +5,25 @@ public class NPCstateStationaryAction : NPCstateAbstract
 
 	//private float animationDuration;
 
-	public NPCstateStationaryAction(NPCstateMachineController npcStateMachineController, NPCmovementController NPCmovementController)
+	public NPCstateStationaryAction(NPClivingBeing NPClivingBeing, NPCstateMachineController npcStateMachineController, NPCmovementController NPCmovementController)
 	{
+		_NPClivingBeing = NPClivingBeing;
 		_NPCStateMachineController = npcStateMachineController;
-		//this.animationDuration = animationDuration;
-	
 		_NPCmovementController = NPCmovementController;
 
-		_NPCmovementController.StopAnchorMove();
+
+
+
 		//_NPCmovementController.TurnNavmeshOff();
 	}
 	public override void OnEnter()
 	{
+		if (_NPClivingBeing is not NPCaggressive)
+		{
+			_NPClivingBeing.gameObject.tag = "Interactable";
+		}
 
+		_NPCmovementController.StopAnchorMove();
 	}
 
 	public override void Update()

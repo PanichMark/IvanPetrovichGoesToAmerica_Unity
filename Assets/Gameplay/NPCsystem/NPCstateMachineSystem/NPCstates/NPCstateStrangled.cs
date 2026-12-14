@@ -1,16 +1,18 @@
 ﻿public class NPCstateStrangled : NPCstateAbstract
 {
-	public NPCstateStrangled(NPCstateMachineController npcStateMachineController, NPCmovementController NPCmovementController)
+	public NPCstateStrangled(NPClivingBeing NPClivingBeing, NPCstateMachineController npcStateMachineController, NPCmovementController NPCmovementController)
 	{
-		_NPCmovementController = NPCmovementController;
+		_NPClivingBeing = NPClivingBeing;
 		_NPCStateMachineController = npcStateMachineController;
-		_NPCmovementController.StopAnchorMove();
+		_NPCmovementController = NPCmovementController;
+
+	
 		//_NPCmovementController.TurnNavmeshOff();
 	}
 
 	public override void OnEnter()
 	{
-
+		_NPCmovementController.StopAnchorMove();
 	}
 
 		/*

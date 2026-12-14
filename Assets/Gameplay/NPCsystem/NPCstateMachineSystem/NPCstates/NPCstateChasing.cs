@@ -3,9 +3,11 @@
 public class NPCstateChasing : NPCstateAbstract
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    public NPCstateChasing(NPCstateMachineController npcStateMachineController, NPCmovementController NPCmovementController)
+    public NPCstateChasing(NPClivingBeing NPClivingBeing, NPCstateMachineController npcStateMachineController, NPCmovementController NPCmovementController)
 	{
-
+		_NPClivingBeing = NPClivingBeing;
+		_NPCStateMachineController = npcStateMachineController;
+		_NPCmovementController = NPCmovementController;
 	}
 	public override void OnEnter()
 	{

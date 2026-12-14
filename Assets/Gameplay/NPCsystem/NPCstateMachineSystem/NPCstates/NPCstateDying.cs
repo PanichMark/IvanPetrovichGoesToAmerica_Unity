@@ -2,16 +2,17 @@
 
 public class NPCstateDying : NPCstateAbstract
 {
-	public NPCstateDying(NPCstateMachineController npcStateMachineController, NPCmovementController NPCmovementController)
+	public NPCstateDying(NPClivingBeing NPClivingBeing, NPCstateMachineController npcStateMachineController, NPCmovementController NPCmovementController)
 	{
+		_NPClivingBeing = NPClivingBeing;
+		_NPCStateMachineController = npcStateMachineController;
+		_NPCmovementController = NPCmovementController;
 
-	
-	_NPCmovementController = NPCmovementController;
-		_NPCmovementController.StopAnchorMove();
-		_NPCmovementController.TurnNavmeshOff();
+
 	}
 	public override void OnEnter()
 	{
-
+		_NPCmovementController.StopAnchorMove();
+		_NPCmovementController.TurnNavmeshOff();
 	}
 }
