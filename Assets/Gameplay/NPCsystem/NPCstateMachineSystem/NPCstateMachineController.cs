@@ -46,9 +46,12 @@ public class NPCstateMachineController : MonoBehaviour
 	{
 		NPCstateAbstract newState;
 
-		PreviousNPCState = CurrentNPCState;		
+		PreviousNPCState = CurrentNPCState;
 
-
+		if (_NPCstate != null)
+		{
+			_NPCstate.OnExit();
+		}
 
 		if (NPCstateType == NPCstateTypes.StationaryAction)
 		{
