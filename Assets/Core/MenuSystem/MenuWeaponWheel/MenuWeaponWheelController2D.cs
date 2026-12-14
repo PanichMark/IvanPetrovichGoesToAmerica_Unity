@@ -286,8 +286,8 @@ public class MenuWeaponWheelController2D : MonoBehaviour, IMenuWeaponWheelContro
 
 		activeWeapons.Sort((a, b) =>
 		{
-			int indexA = _weaponController.ExtractWeaponIndex(a.name);
-			int indexB = _weaponController.ExtractWeaponIndex(b.name);
+			int indexA = _weaponController.GetWeaponOrder(a);
+			int indexB = _weaponController.GetWeaponOrder(b);
 			return indexA.CompareTo(indexB);
 		});
 

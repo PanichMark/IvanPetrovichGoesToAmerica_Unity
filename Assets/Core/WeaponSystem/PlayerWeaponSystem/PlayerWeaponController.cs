@@ -261,20 +261,27 @@ public class PlayerWeaponController : MonoBehaviour, IJsonSaveLoad
 
 	public void UnlockWeapon(GameObject weaponPrefab)
 	{
-		//Debug.Log(weaponPrefab);
-
-		int index = ExtractWeaponIndex(weaponPrefab.name);
-
-		if (index == -1)
+		if (weaponPrefab == null)
 		{
-			Debug.LogError($"Некорректное имя префаба оружия: {weaponPrefab.name}. Ожидается формат 'idx[ЧИСЛО]_[Название]'.");
+			Debug.LogError("Не удалось разблокировать оружие: prefab не задан.");
 			return;
 		}
 
-		string[] parts = weaponPrefab.name.Split('_');
-		string weaponName = parts.Length > 1 ? parts[1] : "Unknown";
+		WeaponAbstract weaponComponent = weaponPrefab.GetComponent<WeaponAbstract>();
+		if (weaponComponent == null)
+		{
+			Debug.LogError($"Не удалось разблокировать оружие: у prefab '{weaponPrefab.name}' отсутствует компонент WeaponAbstract.");
+			return;
+		}
 
-		string key = $"idx{index}_{weaponName}";
+		int weaponOrder = GetWeaponOrder(weaponPrefab);
+		if (weaponOrder < 0)
+		{
+			Debug.LogError($"Не удалось разблокировать оружие типа '{weaponComponent.WeaponNameSystem}': prefab не назначен в PlayerWeaponsGameData.");
+			return;
+		}
+
+		string key = weaponComponent.WeaponNameSystem;
 
 		UnlockedWeapons[key] = weaponPrefab;
 		AnyWeaponIsUnlocked();
@@ -290,22 +297,39 @@ public class PlayerWeaponController : MonoBehaviour, IJsonSaveLoad
 		Debug.Log($"Unlocked {key}");
 	}
 
-	public int ExtractWeaponIndex(string name)
+	public int GetWeaponOrder(GameObject weaponPrefab)
 	{
-		int idxPos = name.IndexOf("idx");
-		if (idxPos == -1)
-			return -1; 
-
-		int nextUnderscorePos = name.IndexOf('_', idxPos + 3);
-		if (nextUnderscorePos == -1)
+		if (_playerWeaponsData == null || weaponPrefab == null)
 			return -1;
 
-		string numberStr = name.Substring(idxPos + 3, nextUnderscorePos - (idxPos + 3));
-
-		if (int.TryParse(numberStr, out int result))
-			return result;
+		GameObject[] playerWeaponPrefabs = GetPlayerWeaponPrefabs();
+		for (int i = 0; i < playerWeaponPrefabs.Length; i++)
+		{
+			if (playerWeaponPrefabs[i] == weaponPrefab)
+				return i;
+		}
 
 		return -1;
+	}
+
+	private GameObject[] GetPlayerWeaponPrefabs()
+	{
+		if (_playerWeaponsData == null)
+			return Array.Empty<GameObject>();
+
+		return new[]
+		{
+			_playerWeaponsData.MeleeBaton,
+			_playerWeaponsData.RangedTranquilizer,
+			_playerWeaponsData.RangedRevolver,
+			_playerWeaponsData.RangedAutoPistol,
+			_playerWeaponsData.RangedShotgun,
+			_playerWeaponsData.EugenicTeslaShock,
+			_playerWeaponsData.EugenicGenieBreath,
+			_playerWeaponsData.SpecialMonocular,
+			_playerWeaponsData.SpecialCrossbow,
+			_playerWeaponsData.MeleeCircularSaw
+		};
 	}
 
 	private void AnyWeaponIsUnlocked()
@@ -625,25 +649,27 @@ public class PlayerWeaponController : MonoBehaviour, IJsonSaveLoad
 			return null;
 		}
 
-		GameObject[] playerWeaponPrefabs =
-		{
-			_playerWeaponsData.MeleeBaton,
-			_playerWeaponsData.RangedTranquilizer,
-			_playerWeaponsData.RangedRevolver,
-			_playerWeaponsData.RangedAutoPistol,
-			_playerWeaponsData.RangedShotgun,
-			_playerWeaponsData.EugenicTeslaShock,
-			_playerWeaponsData.EugenicGenieBreath,
-			_playerWeaponsData.SpecialMonocular,
-			_playerWeaponsData.SpecialCrossbow,
-			_playerWeaponsData.MeleeCircularSaw
-		};
-
+		GameObject[] playerWeaponPrefabs = GetPlayerWeaponPrefabs();
 		foreach (GameObject weaponPrefab in playerWeaponPrefabs)
 		{
-			if (weaponPrefab != null && weaponPrefab.name == weaponKey)
+			if (weaponPrefab == null)
+				continue;
+
+			WeaponAbstract weaponComponent = weaponPrefab.GetComponent<WeaponAbstract>();
+			if (weaponComponent != null && weaponComponent.WeaponNameSystem == weaponKey)
 			{
 				return weaponPrefab;
+			}
+		}
+
+		// Backward compatibility for save files written with idx-based keys.
+		if (weaponKey.StartsWith("idx", StringComparison.Ordinal))
+		{
+			int separatorIndex = weaponKey.IndexOf('_');
+			if (separatorIndex > 3 && int.TryParse(weaponKey.Substring(3, separatorIndex - 3), out int legacyIndex)
+				&& legacyIndex >= 0 && legacyIndex < playerWeaponPrefabs.Length)
+			{
+				return playerWeaponPrefabs[legacyIndex];
 			}
 		}
 

@@ -284,8 +284,8 @@ public class MenuWeaponWheelController3D : MonoBehaviour, IMenuWeaponWheelContro
 		{
 			weaponsList.Sort((a, b) =>
 			{
-				int indexA = _weaponController.ExtractWeaponIndex(a.name);
-				int indexB = _weaponController.ExtractWeaponIndex(b.name);
+				int indexA = _weaponController.GetWeaponOrder(a);
+				int indexB = _weaponController.GetWeaponOrder(b);
 				return indexA.CompareTo(indexB);
 			});
 
@@ -398,8 +398,8 @@ public class MenuWeaponWheelController3D : MonoBehaviour, IMenuWeaponWheelContro
 
 		activeWeapons.Sort((a, b) =>
 		{
-			int indexA = _weaponController.ExtractWeaponIndex(a.name);
-			int indexB = _weaponController.ExtractWeaponIndex(b.name);
+			int indexA = _weaponController.GetWeaponOrder(a);
+			int indexB = _weaponController.GetWeaponOrder(b);
 			return indexA.CompareTo(indexB);
 		});
 
@@ -498,8 +498,8 @@ public class MenuWeaponWheelController3D : MonoBehaviour, IMenuWeaponWheelContro
 		{
 			weaponsList.Sort((a, b) =>
 			{
-				int indexA = _weaponController.ExtractWeaponIndex(a.name);
-				int indexB = _weaponController.ExtractWeaponIndex(b.name);
+				int indexA = _weaponController.GetWeaponOrder(a);
+				int indexB = _weaponController.GetWeaponOrder(b);
 				return indexA.CompareTo(indexB);
 			});
 
@@ -533,8 +533,8 @@ public class MenuWeaponWheelController3D : MonoBehaviour, IMenuWeaponWheelContro
 
 			weaponsList.Sort((a, b) =>
 			{
-				int indexA = _weaponController.ExtractWeaponIndex(a.name);
-				int indexB = _weaponController.ExtractWeaponIndex(b.name);
+				int indexA = _weaponController.GetWeaponOrder(a);
+				int indexB = _weaponController.GetWeaponOrder(b);
 				return indexA.CompareTo(indexB);
 			});
 
@@ -592,8 +592,8 @@ public class MenuWeaponWheelController3D : MonoBehaviour, IMenuWeaponWheelContro
 
 			weaponsList.Sort((a, b) =>
 			{
-				int indexA = _weaponController.ExtractWeaponIndex(a.name);
-				int indexB = _weaponController.ExtractWeaponIndex(b.name);
+				int indexA = _weaponController.GetWeaponOrder(a);
+				int indexB = _weaponController.GetWeaponOrder(b);
 				return indexA.CompareTo(indexB);
 			});
 			WeaponAbstract activeWeapon = _weaponController.LeftHandWeaponComponent;
@@ -640,8 +640,8 @@ public class MenuWeaponWheelController3D : MonoBehaviour, IMenuWeaponWheelContro
 
 			weaponsList.Sort((a, b) =>
 			{
-				int indexA = _weaponController.ExtractWeaponIndex(a.name);
-				int indexB = _weaponController.ExtractWeaponIndex(b.name);
+				int indexA = _weaponController.GetWeaponOrder(a);
+				int indexB = _weaponController.GetWeaponOrder(b);
 				return indexA.CompareTo(indexB);
 			});
 
@@ -698,8 +698,8 @@ public class MenuWeaponWheelController3D : MonoBehaviour, IMenuWeaponWheelContro
 
 			weaponsList.Sort((a, b) =>
 			{
-				int indexA = _weaponController.ExtractWeaponIndex(a.name);
-				int indexB = _weaponController.ExtractWeaponIndex(b.name);
+				int indexA = _weaponController.GetWeaponOrder(a);
+				int indexB = _weaponController.GetWeaponOrder(b);
 				return indexA.CompareTo(indexB);
 			});
 
