@@ -43083,7 +43083,7 @@ MonoBehaviour:
   _cutscenePlayerCameraProxy: {fileID: 1478078458}
   _cutsceneDialogueData: {fileID: 11400000, guid: 33a66eaab4fea7846ae751c71a6473ea, type: 2}
   _animatedNPCs: []
-  _ShouldDisarmPlayer: 0
+  _ShouldArmPlayerAfter: 1
   _dialogueActorsMapping: []
   _newPlayerTransform: {fileID: 11400000, guid: 5d85b7e2b92a95f479b597b345393fb8, type: 2}
   _shouldLoadScene: 0
@@ -53905,7 +53905,7 @@ MonoBehaviour:
   _cutscenePlayerCameraProxy: {fileID: 1478078458}
   _cutsceneDialogueData: {fileID: 0}
   _animatedNPCs: []
-  _ShouldDisarmPlayer: 0
+  _ShouldArmPlayerAfter: 1
   _dialogueActorsMapping: []
   _newPlayerTransform: {fileID: 11400000, guid: b558a0c5e73cde84894a4708eaf90f02, type: 2}
   _shouldLoadScene: 1
@@ -92806,6 +92806,7 @@ MonoBehaviour:
   _interactionObjectNameSystem: Lock_Mechanical_Easy
   _gearPrefab: {fileID: 8156295745365785935, guid: 755a54250ecfa8c47a4531ab4b5e5dc7, type: 3}
   _lockType: 0
+  _lockMainPart: {fileID: 390995654716640682, guid: c979ba3c8284fff4a9bfcd37c6d718db, type: 3}
 --- !u!4 &1257752548
 Transform:
   m_ObjectHideFlags: 0
@@ -149122,7 +149123,7 @@ MonoBehaviour:
   _cutscenePlayerCameraProxy: {fileID: 1478078458}
   _cutsceneDialogueData: {fileID: 11400000, guid: 33a66eaab4fea7846ae751c71a6473ea, type: 2}
   _animatedNPCs: []
-  _ShouldDisarmPlayer: 0
+  _ShouldArmPlayerAfter: 1
   _dialogueActorsMapping: []
   _newPlayerTransform: {fileID: 11400000, guid: b9e1592a88a062c4bab507b07e02aa9d, type: 2}
   _shouldLoadScene: 0
@@ -162832,7 +162833,7 @@ MonoBehaviour:
   _cutscenePlayerCameraProxy: {fileID: 1478078458}
   _cutsceneDialogueData: {fileID: 0}
   _animatedNPCs: []
-  _ShouldDisarmPlayer: 0
+  _ShouldArmPlayerAfter: 1
   _dialogueActorsMapping: []
   _newPlayerTransform: {fileID: 11400000, guid: 87da97e10c1d1334c907570e39224586, type: 2}
   _shouldLoadScene: 0

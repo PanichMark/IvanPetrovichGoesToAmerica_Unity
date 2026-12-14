@@ -262,7 +262,9 @@ public class GameScenesManager : MonoBehaviour, IJsonSaveLoad
 		_textSceneDescription.SetActive(false);
 		_textLoadingReady.SetActive(false);
 
-		Sprite spriteToUse = Resources.Load<Sprite>("Sprites/Sprites_LoadingScreens/Scene_0_MainMenu");
+		Sprite spriteToUse = _gameScenesList.GameScenes[0].SceneLoadingScreenImage;
+		// Main Menu scene is the first one in the list!
+
 		_imageComponentLoadingScreen.sprite = spriteToUse;
 
 		if (SceneManager.sceneCount > 1)
@@ -326,8 +328,9 @@ public class GameScenesManager : MonoBehaviour, IJsonSaveLoad
 		_textSceneDescription.SetActive(false);
 		_textLoadingReady.SetActive(false);
 
-		Sprite spriteToUse = null;
-		//Sprite spriteToUse = Resources.Load<Sprite>("Sprites/Sprites_LoadingScreens/Scene_0_EndGameTitles");
+		Sprite spriteToUse = _gameScenesList.GameScenes[1].SceneLoadingScreenImage;
+		// End Game Titles scene is the Second one in the list!
+
 		_imageComponentLoadingScreen.sprite = spriteToUse;
 
 		if (SceneManager.sceneCount > 1)

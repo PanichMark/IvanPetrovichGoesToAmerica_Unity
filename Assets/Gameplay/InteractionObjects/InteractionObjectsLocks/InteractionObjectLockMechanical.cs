@@ -13,7 +13,7 @@ public class InteractionObjectLockMechanical : InteractionObjectLockAbstract
 	private float _rotationSpeed;
 	private float _moveSpeed;
 	[SerializeField] private InteractionObjectLockMechanicalTypes _lockType;
-	private GameObject _cubeFollow;
+	[SerializeField] private GameObject _lockMainPart;
 	private Button _buttonMoveLockMechanismUp;
 	private Button _buttonMoveLockMechanismDown;
 	private Button _buttonMoveLockMechanismRight;
@@ -94,7 +94,6 @@ _buttonMoveLockMechanismDown = _viewModelMenuLockpickMechanical.ButtonMoveLockMe
 
 		InteractionObjectNameUI = _localizationManager.GetLocalizedString(_interactionObjectNameSystem);
 		_interactionHintMessageAction = _localizationManager.GetLocalizedString("UI_HUD_Interaction_HintMessage_Action_Lockpick", gameObject.name);
-		_cubeFollow = Resources.Load<GameObject>("Locks/Mechanical/Lock_Mechanical_MainPart");
 
 		_buttonMoveLockMechanismUp.onClick.AddListener(RotateGearUp);
 		_buttonMoveLockMechanismDown.onClick.AddListener(RotateGearDown);
@@ -180,7 +179,7 @@ _buttonMoveLockMechanismDown = _viewModelMenuLockpickMechanical.ButtonMoveLockMe
 
 		gameObject.tag = "Untagged";
 
-		_currentCubeFollow = Instantiate(_cubeFollow, GetCubeSpawnPosition(), Quaternion.identity);
+		_currentCubeFollow = Instantiate(_lockMainPart, GetCubeSpawnPosition(), Quaternion.identity);
 		_currentCubeFollow.transform.LookAt(Camera.main.transform);
 
 		Transform root = _currentCubeFollow.transform;
