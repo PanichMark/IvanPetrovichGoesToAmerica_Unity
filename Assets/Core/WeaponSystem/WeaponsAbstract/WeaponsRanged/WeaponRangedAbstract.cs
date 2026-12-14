@@ -10,6 +10,7 @@ public abstract class WeaponRangedAbstract : WeaponAbstract
 	public Transform WeaponRangedShootPoint {  get; protected set; }
 	protected PlayerCameraStateMachineController _playerCameraStateMachineController;
 	protected Coroutine _currentWeaponShootRoutine;
+	protected Coroutine _currentWeaponReloadingCoroutine;
 	private bool _isNPCReloading;
 
 	public abstract float WeaponRange { get; }
@@ -182,7 +183,8 @@ public abstract class WeaponRangedAbstract : WeaponAbstract
 	private IEnumerator ReloadWeaponNPCWithState()
 	{
 		_isNPCReloading = true;
-		yield return ReloadWeaponNPC();
+		_currentWeaponReloadingCoroutine = StartCoroutine(ReloadWeaponNPC());
+		yield return _currentWeaponReloadingCoroutine;
 		_isNPCReloading = false;
 	}
 
@@ -520,5 +522,15 @@ public abstract class WeaponRangedAbstract : WeaponAbstract
 	protected virtual void ApplyWeaponRecoil()
 	{
 
+	}
+
+	public override void OnStopUsingNPCweapon()
+	{
+		if (_currentWeaponReloadingCoroutine != null)
+		{
+
+			StopCoroutine(_currentWeaponReloadingCoroutine);
+			_currentWeaponReloadingCoroutine = null;
+		}
 	}
 }

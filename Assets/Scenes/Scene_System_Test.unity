@@ -3969,7 +3969,7 @@ PrefabInstance:
       objectReference: {fileID: 2821159856661307852}
     - target: {fileID: 6558712220525028564, guid: 801157ed5966a994aa173cb627b5930c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -4.12
+      value: -0.81
       objectReference: {fileID: 0}
     - target: {fileID: 6558712220525028564, guid: 801157ed5966a994aa173cb627b5930c, type: 3}
       propertyPath: m_LocalPosition.y
@@ -3977,7 +3977,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6558712220525028564, guid: 801157ed5966a994aa173cb627b5930c, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 4.268419
+      value: 2.97
       objectReference: {fileID: 0}
     - target: {fileID: 6558712220525028564, guid: 801157ed5966a994aa173cb627b5930c, type: 3}
       propertyPath: m_LocalRotation.w
@@ -4021,7 +4021,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7624668447508454059, guid: 801157ed5966a994aa173cb627b5930c, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
@@ -5877,7 +5877,7 @@ PrefabInstance:
       objectReference: {fileID: 2138718967}
     - target: {fileID: 6558712220525028564, guid: 801157ed5966a994aa173cb627b5930c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -2.4
+      value: 1.44
       objectReference: {fileID: 0}
     - target: {fileID: 6558712220525028564, guid: 801157ed5966a994aa173cb627b5930c, type: 3}
       propertyPath: m_LocalPosition.y
@@ -5885,7 +5885,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6558712220525028564, guid: 801157ed5966a994aa173cb627b5930c, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 4.4473743
+      value: 3.34
       objectReference: {fileID: 0}
     - target: {fileID: 6558712220525028564, guid: 801157ed5966a994aa173cb627b5930c, type: 3}
       propertyPath: m_LocalRotation.w
@@ -5937,7 +5937,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7624668447508454059, guid: 801157ed5966a994aa173cb627b5930c, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
@@ -6386,7 +6386,7 @@ MonoBehaviour:
   _cutscenePlayerCameraProxy: {fileID: 197507385}
   _cutsceneDialogueData: {fileID: 0}
   _animatedNPCs: []
-  _ShouldDisarmPlayer: 0
+  _ShouldArmPlayerAfter: 1
   _dialogueActorsMapping: []
   _newPlayerTransform: {fileID: 0}
   _shouldLoadScene: 0
@@ -14045,7 +14045,7 @@ MonoBehaviour:
   _cutscenePlayerCameraProxy: {fileID: 197507385}
   _cutsceneDialogueData: {fileID: 0}
   _animatedNPCs: []
-  _ShouldDisarmPlayer: 0
+  _ShouldArmPlayerAfter: 1
   _dialogueActorsMapping: []
   _newPlayerTransform: {fileID: 0}
   _shouldLoadScene: 0
@@ -34779,7 +34779,7 @@ PrefabInstance:
       objectReference: {fileID: 7799931969490121795}
     - target: {fileID: 6558712220525028564, guid: de34cea39613db648861f82b9fb4a137, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 2.504244
+      value: 3.85
       objectReference: {fileID: 0}
     - target: {fileID: 6558712220525028564, guid: de34cea39613db648861f82b9fb4a137, type: 3}
       propertyPath: m_LocalPosition.y
@@ -34787,7 +34787,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6558712220525028564, guid: de34cea39613db648861f82b9fb4a137, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 4.849814
+      value: 4.02
       objectReference: {fileID: 0}
     - target: {fileID: 6558712220525028564, guid: de34cea39613db648861f82b9fb4a137, type: 3}
       propertyPath: m_LocalRotation.w
@@ -34835,7 +34835,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7624668447508454059, guid: de34cea39613db648861f82b9fb4a137, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:

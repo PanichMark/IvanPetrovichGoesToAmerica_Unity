@@ -417,6 +417,4 @@ public class WeaponRangedShotgun : WeaponRangedAbstract
 		yield return new WaitForSeconds(0.1f);
 		obj.AddComponent<BoxCollider>();
 	}
-
-
 }

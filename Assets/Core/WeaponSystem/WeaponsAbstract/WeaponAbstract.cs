@@ -67,6 +67,11 @@ public abstract class WeaponAbstract : MonoBehaviour
 
 	}
 
+	public virtual void OnStopUsingNPCweapon()
+	{
+
+	}
+
 	public abstract IEnumerator AutoAttackWeaponPlayerCourutine();
 
 	//public abstract IEnumerator InspectWeaponAnimation();

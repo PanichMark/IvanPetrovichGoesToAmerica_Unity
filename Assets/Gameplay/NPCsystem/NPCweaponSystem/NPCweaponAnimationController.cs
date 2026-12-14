@@ -25,6 +25,7 @@ public class NPCweaponAnimationController : MonoBehaviour, IWeaponAnimationOuter
 	private bool _shouldAimUpDown;
 
 	private Coroutine _currentEquipUnequipRoutine;
+	private Coroutine _currentAttackRoutine;
 
 	private NPCstateMachineController _NPCstateMachineController;
 
@@ -55,22 +56,26 @@ public class NPCweaponAnimationController : MonoBehaviour, IWeaponAnimationOuter
 		_NPCweaponController.OnWeaponEquipBegin += EquipWeapon;
 		_NPCweaponController.OnWeaponUnequipBegin += UnequipWeapon;
 
-		_NPCstateMachineController.OnNewNPCstate += CheckForSpecielaNPCstate;
+		_NPCweaponController.OnWeaponDropped += OnWeaponDropped;
 	}
 
-	private void CheckForSpecielaNPCstate(NPCstateTypes newState)
+	private void OnWeaponDropped()
 	{
-		if (newState == NPCstateTypes.Dying || newState == NPCstateTypes.Dead ||
-			newState == NPCstateTypes.Dizzy || newState == NPCstateTypes.Unconscious)
-		{
-			DeactivateAllWeaponLayers();
 
-			if (_currentEquipUnequipRoutine != null)
-			{
-				StopCoroutine(_currentEquipUnequipRoutine);
-				_currentEquipUnequipRoutine = null;
-			}
+		DeactivateAllWeaponLayers();
+
+		if (_currentEquipUnequipRoutine != null)
+		{
+			StopCoroutine(_currentEquipUnequipRoutine);
+			_currentEquipUnequipRoutine = null;
 		}
+
+		if (_currentAttackRoutine != null)
+		{
+			StopCoroutine(_currentAttackRoutine);
+			_currentAttackRoutine = null;
+		}
+
 	}
 
 	private void Update()
@@ -91,7 +96,7 @@ public class NPCweaponAnimationController : MonoBehaviour, IWeaponAnimationOuter
 		_NPCweaponController.OnWeaponEquipBegin -= EquipWeapon;
 		_NPCweaponController.OnWeaponUnequipBegin -= UnequipWeapon;
 
-		_NPCstateMachineController.OnNewNPCstate -= CheckForSpecielaNPCstate;
+		_NPCweaponController.OnWeaponDropped -= OnWeaponDropped;
 	}
 
 	private void EquipWeapon(NPCweaponSlotTypes slotType, WeaponHandType handType, WeaponAbstract weaponType)
@@ -266,36 +271,38 @@ public class NPCweaponAnimationController : MonoBehaviour, IWeaponAnimationOuter
 		{
 			if (meleeWeapon.WeaponMeleeType == WeaponsMeleeTypes.Swinging)
 			{
-				yield return PlayFullArmAttackNPC(weapon, meleeWeapon.WeaponMeleeType.ToString());
+				_currentAttackRoutine = StartCoroutine(PlayFullArmAttackNPC(weapon, meleeWeapon.WeaponMeleeType.ToString()));
 			}
 			else if (meleeWeapon.WeaponMeleeType == WeaponsMeleeTypes.Thrusting)
 			{
-				yield return PlayFullArmAttackNPC(weapon, meleeWeapon.WeaponMeleeType.ToString());
+				_currentAttackRoutine = StartCoroutine(PlayFullArmAttackNPC(weapon, meleeWeapon.WeaponMeleeType.ToString()));
 			}
 			else
 			{
-				yield return PlayPalmAttackNPC(weapon, meleeWeapon.WeaponMeleeType.ToString());
+				_currentAttackRoutine = StartCoroutine(PlayPalmAttackNPC(weapon, meleeWeapon.WeaponMeleeType.ToString()));
 			}
 		}
 		else if (weapon is WeaponEugenicAbstract)
 		{
 			if (weapon.WeaponName == PlayerWeaponNames.GenieBreath)
 			{
-				yield return PlayFullArmAttackNPC(weapon, weapon.WeaponName.ToString());
+				_currentAttackRoutine = StartCoroutine(PlayFullArmAttackNPC(weapon, weapon.WeaponName.ToString()));
 			}
 			else
 			{
-				yield return PlayPalmAttackNPC(weapon, weapon.WeaponName.ToString());
+				_currentAttackRoutine = StartCoroutine(PlayPalmAttackNPC(weapon, weapon.WeaponName.ToString()));
 			}
 		}
 		else if (weapon is WeaponRangedAbstract)
 		{
-			yield return PlayPalmAttackNPC(weapon, weapon.WeaponName.ToString());
+			_currentAttackRoutine = StartCoroutine(PlayPalmAttackNPC(weapon, weapon.WeaponName.ToString()));
 		}
 		else
 		{
-			yield return PlayPalmAttackNPC(weapon, weapon.WeaponName.ToString());
+			_currentAttackRoutine = StartCoroutine(PlayPalmAttackNPC(weapon, weapon.WeaponName.ToString()));
 		}
+
+		yield return _currentAttackRoutine;
 	}
 
 	private IEnumerator PlayFullArmAttackNPC(WeaponAbstract weapon, string weaponAnimationName)

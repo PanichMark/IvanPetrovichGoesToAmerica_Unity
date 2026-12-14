@@ -27,6 +27,9 @@ public class NPCweaponController : MonoBehaviour
 	public event WeaponEquipHandler OnWeaponEquipBegin;
 	public event WeaponEquipHandler OnWeaponUnequipBegin;
 
+	public delegate void WeaponDroppedHandler();
+	public event WeaponDroppedHandler OnWeaponDropped;
+
 	public void Initialize(
 		NPCstateMachineController NPCstateMachineController,
 		NPCdetectionManager NPCdetectionManager,
@@ -204,6 +207,10 @@ public class NPCweaponController : MonoBehaviour
 
 	private void DropWeapon()
 	{
+		StopAttackWeapon();
+		_NPCweaponComponent.OnStopUsingNPCweapon();
+		OnWeaponDropped?.Invoke();
+
 		_wasWeaponDropped = true;
 
 		_NPCweaponInstance.transform.SetParent(null);
