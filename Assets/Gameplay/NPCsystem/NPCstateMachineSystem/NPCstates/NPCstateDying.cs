@@ -15,7 +15,6 @@ public class NPCstateDying : NPCstateAbstract
 		_NPCmovementController.StopAnchorMove();
 		_NPCmovementController.TurnNavmeshOff();
 
-		_NPClivingBeing.SetNPCtoUnresponsive();
 		_NPCmovementController.StopDizziness();
 		_NPCmovementController.WaitForDying();
 	}

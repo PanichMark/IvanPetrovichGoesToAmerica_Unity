@@ -77,8 +77,8 @@ public class CutsceneController : MonoBehaviour
 	[SerializeField] private List<Animator> _animatedNPCs = new List<Animator>();
 
 
-	[Header("Disarm Player")]
-	[SerializeField] private bool _ShouldDisarmPlayer;
+	[Header("Arm Player After")]
+	[SerializeField] private bool _ShouldArmPlayerAfter = true;
 
 	[Header("Dialogue actors mapping")]
 	[SerializeField] private GameObject[] _dialogueActorsMapping;
@@ -495,10 +495,7 @@ public class CutsceneController : MonoBehaviour
 			}
 		}
 
-		if (_playerBehaviourController.WasPlayerArmed)
-		{
-			_playerBehaviourController.ArmPlayer();
-		}
+	
 
 		_menuManager.CloseCutsceneMenu();
 
@@ -542,6 +539,10 @@ public class CutsceneController : MonoBehaviour
 			_playerCameraController.SetCameraRotationY(_newPlayerTransform.PlayerRotationY);
 		}
 
+		if (_ShouldArmPlayerAfter && _playerBehaviourController.WasPlayerArmed)
+		{
+			_playerBehaviourController.ArmPlayer();
+		}
 
 		if (_shouldLoadScene)
 		{
@@ -617,10 +618,9 @@ public class CutsceneController : MonoBehaviour
 			_blackLineDown.SetActive(false);
 		}
 
-		if (_ShouldDisarmPlayer)
-		{
-			_playerBehaviourController.DisarmPlayer();
-		}
+		
+		_playerBehaviourController.DisarmPlayer();
+		
 
 		if (inspectedWeapon == null)
 		{

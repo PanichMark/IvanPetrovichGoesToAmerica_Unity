@@ -10,13 +10,16 @@ public abstract class NPClivingBeing : NPCabstract
 	//[SerializeField] private ConfigNPCBodyType _NPCBodyType;
 	[SerializeField] private InteractionObjectPickableData _NPCPickableBodyType;
 	private Bootstrap _bootstrap;
+	[SerializeField] protected GameObject _NPChandItem;
 	[SerializeField] protected GameObject _NPCLootObject;
 	private MissionsManager _missionsManager;
+	public bool _doesNPChaveHandItem;
 	private Rigidbody _rigidBody;
 	//[SerializeField] private NPCphrasesData _NPCPhrasesDefeated;
 	// ... (ваши существующие поля) ...
 	public bool IsNPCdead {  get; private set; }
-	public bool IsNPCunresponsive { get; private set; }
+
+	public bool IsNPCuncoincous { get; private set; }
 
 	private NPCmovementController _npcMovementController_cached;
 	protected NPCmovementController _NPCmovementController
@@ -104,6 +107,11 @@ public abstract class NPClivingBeing : NPCabstract
 		_detectionSignFrames = ServiceLocator.Resolve<List<Sprite>>();
 		_playerMovementStateMachineController = ServiceLocator.Resolve<PlayerMovementStateMachineController>();
 
+		if (_NPChandItem != null)
+		{
+			_doesNPChaveHandItem = true;
+		}
+
 		_transferArmatureBones = gameObject.transform.Find("NPC_3Dmodel").GetComponent<TransferSkinnedMeshRendererArmatureBones>();
 
 		_navMeshAgent = GetComponent<NavMeshAgent>();
@@ -152,6 +160,7 @@ public abstract class NPClivingBeing : NPCabstract
 		_NPCmovementController.Initialize(
 			_menuManager,
 			_missionsManager,
+			this,
 			_NPCstateMachineController,
 			_navMeshAgent);
 
@@ -227,6 +236,40 @@ public abstract class NPClivingBeing : NPCabstract
 		InitializeNPClivingBeing();
 
 	}
+	
+	public void DropHandItem()
+	{
+		if (_doesNPChaveHandItem && _NPChandItem.activeInHierarchy)
+		{
+			_NPChandItem.transform.SetParent(null);
+
+			Rigidbody firstRigidbody = null;
+
+			foreach (var renderer in _NPChandItem.GetComponentsInChildren<Renderer>(true))
+			{
+				if (renderer is MeshRenderer || renderer is SkinnedMeshRenderer)
+				{
+					if (firstRigidbody == null)
+						firstRigidbody = renderer.gameObject.AddComponent<Rigidbody>();
+
+					var meshCollider = renderer.gameObject.AddComponent<MeshCollider>();
+					meshCollider.convex = true;
+				}
+			}
+		}
+	}
+
+	public void ShowHandItem()
+	{
+		if (_doesNPChaveHandItem)
+		_NPChandItem.SetActive(true);
+	}
+
+	public void HideHandItem()
+	{
+		if (_doesNPChaveHandItem)
+			_NPChandItem.SetActive(false);
+	}
 
 	public void ChangeRigidBodyKinematic(bool set)
 	{
@@ -248,11 +291,15 @@ public abstract class NPClivingBeing : NPCabstract
 	public void SetNPCtoDead()
 	{
 		IsNPCdead = true;
+
+		DropHandItem();
 	}
 
-	public void SetNPCtoUnresponsive()
+	public void SetNPCtoUncnouncinous()
 	{
-		IsNPCunresponsive = true;
+		IsNPCuncoincous = true;
+
+		DropHandItem();
 	}
 
 	protected override void OnDestroy()

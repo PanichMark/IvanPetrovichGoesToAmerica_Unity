@@ -19,12 +19,16 @@ public class NPCmovementController : MonoBehaviour
 	private GameObject _cachedPlayer;
 	private MenuManager _menuManager;
 	private bool _isAnchorMoving;
+	private NPClivingBeing _NPClivingBeing;
+
 	public void Initialize(
 		MenuManager menuManager,
 		MissionsManager missionsManager,
+		NPClivingBeing NPClivingBeing,
 		NPCstateMachineController NPCstateMachineController,
 		NavMeshAgent navMeshAgent)
 	{
+		_NPClivingBeing = NPClivingBeing;
 		_missionsManager = missionsManager;
 		_menuManager = menuManager;
 		_NPCstateMachineController = NPCstateMachineController;
@@ -163,7 +167,16 @@ public class NPCmovementController : MonoBehaviour
 				yield return null;
 			}
 
-			float waitDuration = _anchorData[CurrentGoalAnchorPointIndex].NPCwaitDuration;
+			if (_anchorData[CurrentGoalAnchorPointIndex].ShowHandItemDuringAnchor == true)
+			{
+				_NPClivingBeing.ShowHandItem();
+			}
+			else
+			{
+				_NPClivingBeing.HideHandItem();
+			}
+
+				float waitDuration = _anchorData[CurrentGoalAnchorPointIndex].NPCwaitDuration;
 			MissionStep requiredStep = _anchorData[CurrentGoalAnchorPointIndex].RequiredMissionStepToProceed;
 
 			if (requiredStep != null)
@@ -204,6 +217,7 @@ public class NPCmovementController : MonoBehaviour
 			}
 
 			CurrentGoalAnchorPointIndex++;
+			
 			if (CurrentGoalAnchorPointIndex >= _anchorData.Count)
 			{
 				CurrentGoalAnchorPointIndex = 0;

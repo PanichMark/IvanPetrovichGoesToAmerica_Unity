@@ -23,7 +23,7 @@ public class NPCvfxEffectsController : MonoBehaviour
 
 	public void HandleVFXeffect(NPCstateTypes newNPCstate)
 	{
-		if (_NPClivingBeing.IsNPCunresponsive)
+		if (_NPClivingBeing.IsNPCdead && _NPClivingBeing.IsNPCuncoincous)
 		{
 			if (_currentVFXeffectCoroutine != null)
 			{
