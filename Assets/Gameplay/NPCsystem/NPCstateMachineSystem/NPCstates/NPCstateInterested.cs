@@ -2,10 +2,14 @@
 
 public class NPCstateInterested : NPCstateAbstract
 {
-    public NPCstateInterested()
-    {
+    public NPCstateInterested(NPCstateMachineController npcStateMachineController, NPCmovementController NPCmovementController)
+	{
 
-    }
+	}
+	public override void OnEnter()
+	{
+
+	}
 
 	/*
 	 *	Идем туда где видели или слышали игрока на моменте тревоги 50

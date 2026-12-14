@@ -2,7 +2,11 @@
 
 public class NPCstateHysteric: NPCstateAbstract
 {
-	public NPCstateHysteric()
+	public NPCstateHysteric(NPCstateMachineController npcStateMachineController, NPCmovementController NPCmovementController)
+	{
+
+	}
+	public override void OnEnter()
 	{
 
 	}

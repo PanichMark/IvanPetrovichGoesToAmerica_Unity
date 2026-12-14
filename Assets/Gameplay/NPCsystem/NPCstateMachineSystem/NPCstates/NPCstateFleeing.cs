@@ -2,10 +2,14 @@
 
 public class NPCstateFleeing : NPCstateAbstract
 {
-    public NPCstateFleeing()
-    {
+    public NPCstateFleeing(NPCstateMachineController npcStateMachineController, NPCmovementController NPCmovementController)
+	{
 
-    }
+	}
+	public override void OnEnter()
+	{
+
+	}
 
 	/*
 	 *	убегаем как можно дальше от игрока по длинне маршрута NavMesh

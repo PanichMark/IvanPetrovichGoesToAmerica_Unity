@@ -2,10 +2,14 @@
 
 public class NPCstateAlarmed : NPCstateAbstract
 {
-    public NPCstateAlarmed()
+    public NPCstateAlarmed(NPCstateMachineController npcStateMachineController, NPCmovementController NPCmovementController)
     {
 
     }
+	public override void OnEnter()
+	{
+
+	}
 
 	/*
 	 *	анимация типо офигели и достаем оружие если есть

@@ -2,10 +2,14 @@
 
 public class NPCstateAttacking : NPCstateAbstract
 {
-    public NPCstateAttacking()
-    {
+    public NPCstateAttacking(NPCstateMachineController npcStateMachineController, NPCmovementController NPCmovementController)
+	{
 
-    }
+	}
+	public override void OnEnter()
+	{
+
+	}
 	/*
 	 *	атакуем оружием из NPCweaponController
 	 */

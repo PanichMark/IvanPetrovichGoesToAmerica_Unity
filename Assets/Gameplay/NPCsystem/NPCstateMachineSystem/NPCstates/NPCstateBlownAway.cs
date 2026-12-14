@@ -2,7 +2,11 @@
 
 public class NPCstateBlownAway : NPCstateAbstract
 {
-	public NPCstateBlownAway()
+	public NPCstateBlownAway(NPCstateMachineController npcStateMachineController, NPCmovementController NPCmovementController)
+	{
+
+	}
+	public override void OnEnter()
 	{
 
 	}

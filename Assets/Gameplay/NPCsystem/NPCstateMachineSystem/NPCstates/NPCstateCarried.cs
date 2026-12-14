@@ -2,7 +2,11 @@
 
 public class NPCstateCarried : NPCstateAbstract
 {
-	public NPCstateCarried()
+	public NPCstateCarried(NPCstateMachineController npcStateMachineController, NPCmovementController NPCmovementController)
+	{
+
+	}
+	public override void OnEnter()
 	{
 
 	}

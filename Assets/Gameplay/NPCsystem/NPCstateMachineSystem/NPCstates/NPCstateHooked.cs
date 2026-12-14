@@ -9,7 +9,10 @@ public class NPCstateHooked : NPCstateAbstract
 		_NPCmovementController.StopAnchorMove();
 		//_NPCmovementController.TurnNavmeshOff();
 	}
+	public override void OnEnter()
+	{
 
+	}
 	/* 
 * НЕПОНЯТНО!
 */

@@ -15,6 +15,10 @@ public class NPCstateStationaryAction : NPCstateAbstract
 		_NPCmovementController.StopAnchorMove();
 		//_NPCmovementController.TurnNavmeshOff();
 	}
+	public override void OnEnter()
+	{
+
+	}
 
 	public override void Update()
 	{

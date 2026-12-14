@@ -2,11 +2,17 @@
 
 public class NPCstateSearching : NPCstateAbstract
 {
-	public NPCstateSearching(NPCmovementController NPCmovementController)
+	public NPCstateSearching(NPCstateMachineController npcStateMachineController, NPCmovementController NPCmovementController)
 	{
-		_NPCmovementController = NPCmovementController;
+
+	
+	_NPCmovementController = NPCmovementController;
 		_NPCmovementController.StopAnchorMove();
 		_NPCmovementController.StartRandomMove();
+	}
+	public override void OnEnter()
+	{
+
 	}
 	/*
 	 *	Ходим какоето время в рандомныфе поовроты с интервалами ищем игрока опять

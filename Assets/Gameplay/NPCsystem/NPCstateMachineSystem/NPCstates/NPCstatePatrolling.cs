@@ -6,7 +6,10 @@
 		_NPCStateMachineController = npcStateMachineController;
 		_NPCmovementController.StartAnchorMove();
 	}
+	public override void OnEnter()
+	{
 
+	}
 	/*
 	 *	ходим между AnchorPoint
 	 */

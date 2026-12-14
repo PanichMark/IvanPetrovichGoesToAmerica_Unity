@@ -2,7 +2,11 @@
 
 public class NPCstateReloading : NPCstateAbstract
 {
-	public NPCstateReloading()
+	public NPCstateReloading(NPCstateMachineController npcStateMachineController, NPCmovementController NPCmovementController)
+	{
+
+	}
+	public override void OnEnter()
 	{
 
 	}

@@ -73,46 +73,46 @@ public class NPCstateMachineController : MonoBehaviour
 		}
 		else if (NPCstateType == NPCstateTypes.ReturningToStationaryAction)
 		{
-			newState = new NPCstateReturningToStationaryAction();
+			newState = new NPCstateReturningToStationaryAction(this, _NPCmovementController);
 		}
 		else if (NPCstateType == NPCstateTypes.Interested)
 		{
-			newState = new NPCstateInterested();
+			newState = new NPCstateInterested(this, _NPCmovementController);
 		}
 		else if (NPCstateType == NPCstateTypes.Alarmed)
 		{
-			newState = new NPCstateAlarmed();
+			newState = new NPCstateAlarmed(this, _NPCmovementController);
 			_NPClivingBeing.ChangeRigidBodyKinematic(true);
 		}
 		else if (NPCstateType == NPCstateTypes.Chasing)
 		{
-			newState = new NPCstateChasing();
+			newState = new NPCstateChasing(this, _NPCmovementController);
 		}
 		else if (NPCstateType == NPCstateTypes.Attacking)
 		{
-			newState = new NPCstateAttacking();
+			newState = new NPCstateAttacking(this, _NPCmovementController);
 		}
 		else if (NPCstateType == NPCstateTypes.Reloading)
 		{
-			newState = new NPCstateReloading();
+			newState = new NPCstateReloading(this, _NPCmovementController);
 		}
 		else if (NPCstateType == NPCstateTypes.Searching)
 		{
-			newState = new NPCstateSearching(_NPCmovementController);
+			newState = new NPCstateSearching(this, _NPCmovementController);
 		}
 		else if (NPCstateType == NPCstateTypes.Huddled)
 		{
-			newState = new NPCstateHuddled();
+			newState = new NPCstateHuddled(this, _NPCmovementController);
 			//CurrentNPCState = "Scared";
 			_NPClivingBeing.gameObject.tag = "Untagged";
 		}
 		else if (NPCstateType == NPCstateTypes.Hysteric)
 		{
-			newState = new NPCstateHysteric();
+			newState = new NPCstateHysteric(this, _NPCmovementController);
 		}
 		else if (NPCstateType == NPCstateTypes.Fleeing)
 		{
-			newState = new NPCstateFleeing();
+			newState = new NPCstateFleeing(this, _NPCmovementController);
 		}
 		else if (NPCstateType == NPCstateTypes.Strangled)
 		{
@@ -126,39 +126,39 @@ public class NPCstateMachineController : MonoBehaviour
 		}
 		else if (NPCstateType == NPCstateTypes.Staggered)
 		{
-			newState = new NPCstateStaggered();
+			newState = new NPCstateStaggered(this, _NPCmovementController);
 		}
 		else if (NPCstateType == NPCstateTypes.KnockedOff)
 		{
-			newState = new NPCstateKnockedOff();
+			newState = new NPCstateKnockedOff(this, _NPCmovementController);
 		}
 		else if (NPCstateType == NPCstateTypes.BlownAway)
 		{
-			newState = new NPCstateBlownAway();
+			newState = new NPCstateBlownAway(this, _NPCmovementController);
 			_NPClivingBeing.ChangeRigidBodyKinematic(false);
 		}
 		else if (NPCstateType == NPCstateTypes.ElectroShocked)
 		{
-			newState = new NPCstateElectroShocked();
+			newState = new NPCstateElectroShocked(this, _NPCmovementController);
 		}		
 		else if (NPCstateType == NPCstateTypes.Falling)
 		{
-			newState = new NPCstateFalling();
+			newState = new NPCstateFalling(this, _NPCmovementController);
 		}
 		else if (NPCstateType == NPCstateTypes.StandingUp)
 		{
-			newState = new NPCstateStandingUp();
+			newState = new NPCstateStandingUp(this, _NPCmovementController);
 			_NPClivingBeing.ChangeRigidBodyKinematic(true);
 		}
 		else if (NPCstateType == NPCstateTypes.Carried)
 		{
-			newState = new NPCstateCarried();
+			newState = new NPCstateCarried(this, _NPCmovementController);
 		}
 		else if (NPCstateType == NPCstateTypes.Dizzy)
 		{
 			if (_NPClivingBeing.IsNPCunresponsive == false)
 			{
-				newState = new NPCstateDizzy(_NPCmovementController);
+				newState = new NPCstateDizzy(this, _NPCmovementController);
 
 				_NPCmovementController.WaitForDizziness();
 				//_NPClivingBeing.SetNPCtoUnresponsive();
@@ -166,7 +166,7 @@ public class NPCstateMachineController : MonoBehaviour
 			}
 			else if (_NPClivingBeing.IsNPCdead)
 			{
-				newState = new NPCstateDead(_NPCmovementController);
+				newState = new NPCstateDead(this, _NPCmovementController);
 
 				_NPClivingBeing.ConvertToPickableObject();
 				_NPClivingBeing.SetNPCtoUnresponsive();
@@ -184,7 +184,7 @@ public class NPCstateMachineController : MonoBehaviour
 		}
 		else if (NPCstateType == NPCstateTypes.Unconscious)
 		{
-			newState = new NPCstateUnconscious(_NPCmovementController);
+			newState = new NPCstateUnconscious(this, _NPCmovementController);
 
 			_NPClivingBeing.ConvertToPickableObject();
 			_NPClivingBeing.SetNPCtoUnresponsive();
@@ -193,7 +193,7 @@ public class NPCstateMachineController : MonoBehaviour
 		{
 			if (_NPClivingBeing.IsNPCunresponsive == false)
 			{
-				newState = new NPCstateDying(_NPCmovementController);
+				newState = new NPCstateDying(this, _NPCmovementController);
 				_NPClivingBeing.SetNPCtoUnresponsive();
 				_NPCmovementController.StopDizziness();
 				_NPCmovementController.WaitForDying();
@@ -202,7 +202,7 @@ public class NPCstateMachineController : MonoBehaviour
 			}
 			else
 			{
-				newState = new NPCstateDead(_NPCmovementController);
+				newState = new NPCstateDead(this, _NPCmovementController);
 
 				_NPClivingBeing.ConvertToPickableObject();
 				_NPClivingBeing.SetNPCtoUnresponsive();
@@ -218,7 +218,7 @@ public class NPCstateMachineController : MonoBehaviour
 		}
 		else if (NPCstateType == NPCstateTypes.Dead)
 		{
-			newState = new NPCstateDead(_NPCmovementController);
+			newState = new NPCstateDead(this, _NPCmovementController);
 
 			_NPClivingBeing.ConvertToPickableObject();
 			_NPClivingBeing.SetNPCtoUnresponsive();

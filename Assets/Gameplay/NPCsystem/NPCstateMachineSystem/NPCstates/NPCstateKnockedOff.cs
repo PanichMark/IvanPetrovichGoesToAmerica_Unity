@@ -2,7 +2,11 @@
 
 public class NPCstateKnockedOff : NPCstateAbstract
 {
-	public NPCstateKnockedOff()
+	public NPCstateKnockedOff(NPCstateMachineController npcStateMachineController, NPCmovementController NPCmovementController)
+	{
+
+	}
+	public override void OnEnter()
 	{
 
 	}

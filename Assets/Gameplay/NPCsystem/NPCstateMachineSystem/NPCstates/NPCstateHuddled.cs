@@ -2,10 +2,14 @@
 
 public class NPCstateHuddled : NPCstateAbstract
 {
-    public NPCstateHuddled()
-    {
+    public NPCstateHuddled(NPCstateMachineController npcStateMachineController, NPCmovementController NPCmovementController)
+	{
 
-    }
+	}
+	public override void OnEnter()
+	{
+
+	}
 
 	/*
 	 *	сворачиваемся в клубок и плачем

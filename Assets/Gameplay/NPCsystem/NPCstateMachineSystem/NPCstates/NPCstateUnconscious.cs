@@ -2,9 +2,13 @@
 
 public class NPCstateUnconscious: NPCstateAbstract
 {
-	public NPCstateUnconscious(NPCmovementController NPCmovementController)
+	public  NPCstateUnconscious(NPCstateMachineController npcStateMachineController, NPCmovementController NPCmovementController)
+    {
+
+    }
+	public override void OnEnter()
 	{
-		_NPCmovementController = NPCmovementController;
+		
 		_NPCmovementController.StopAnchorMove();
 		_NPCmovementController.TurnNavmeshOff();
 	}

@@ -8,14 +8,19 @@
 		//_NPCmovementController.TurnNavmeshOff();
 	}
 
-	/*
- *	NPC в процессе удушения
- */
+	public override void OnEnter()
+	{
 
-	/* 
- * Peaceful Neutral Aggresive
- * 4) если отпустили кнопку в процессе удушения то Alarmed
- * 
- * 22)Если додушили то Unconscious
- */
-}
+	}
+
+		/*
+	 *	NPC в процессе удушения
+	 */
+
+		/* 
+	 * Peaceful Neutral Aggresive
+	 * 4) если отпустили кнопку в процессе удушения то Alarmed
+	 * 
+	 * 22)Если додушили то Unconscious
+	 */
+	}
