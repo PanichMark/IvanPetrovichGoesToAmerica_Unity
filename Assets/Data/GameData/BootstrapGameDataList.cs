@@ -26,4 +26,5 @@ public class BootstrapGameDataList : ScriptableObject
 	public GameTutorialsList GameTutorialsList;
 	public GameDifficultiesList GameDifficultiesList;
 	public InteractionObjectsKeyItemsList KeyItemsList;
+	public PlayerWeaponsGameData PlayerWeapons;
 }

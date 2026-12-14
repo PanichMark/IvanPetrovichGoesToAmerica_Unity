@@ -12,6 +12,7 @@ public class BootstrapSubProcessWeaponSystem
 	private GameController _gameController;
 	private IInputDevice _inputDevice;
 	private LocalizationManager _localizationManager;
+	private PlayerWeaponsGameData _playerWeaponsData;
 
 	private GameObject _GameObjectBootstrapWeaponSystem;
 	private GameObject _gameObjectPlayerCamera;
@@ -56,6 +57,7 @@ public class BootstrapSubProcessWeaponSystem
 		_bootstrapSubProcessPlayerSystems = bootstrapSubProcessPlayerSystems;
 		_bootstrapSubProcessInteractionSystem = bootstrapSubSystemInteraction;
 		_gameObjectPlayer = playerGameObject;
+		_playerWeaponsData = bootstrap.GameData.PlayerWeapons;
 	}
 
 	public IEnumerator Initialize()
@@ -88,7 +90,8 @@ public class BootstrapSubProcessWeaponSystem
 			_bootstrapSubProcessPlayerSystems.PlayerResourcesManaManager,
 			_bootstrapSubProcessMenuSystem.HUDhealthAndManaController,
 			PlayerResourcesAmmoManager,
-			_bootstrapSubProcessInteractionSystem.InteractionController);
+			_bootstrapSubProcessInteractionSystem.InteractionController,
+			_playerWeaponsData);
 
 		_legKickAttackController.Initialize(
 		_bootstrap,

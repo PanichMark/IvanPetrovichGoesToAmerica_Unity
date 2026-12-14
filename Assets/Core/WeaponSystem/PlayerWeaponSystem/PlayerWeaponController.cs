@@ -13,6 +13,7 @@ public class PlayerWeaponController : MonoBehaviour, IJsonSaveLoad
 	private PlayerWeaponAmmoController _ammoManager;
 	private HUDhealthAndManaController _HUDhealthAndManaController;
 	private GameController _gameController;
+	private PlayerWeaponsGameData _playerWeaponsData;
 	public Dictionary<string, GameObject> UnlockedWeapons = new Dictionary<string, GameObject>();
 	public delegate void OnWeaponEqiupment();
 
@@ -52,7 +53,8 @@ public class PlayerWeaponController : MonoBehaviour, IJsonSaveLoad
 		PlayerManaController playerManaController,
 		HUDhealthAndManaController HUDhealthAndManaController,
 		PlayerWeaponAmmoController ammoManager,
-		PlayerInteractionController interactionController)
+		PlayerInteractionController interactionController,
+		PlayerWeaponsGameData playerWeaponsData)
 	{
 		_playerManaController = playerManaController;
 		_bootstrap = bootstrap;
@@ -63,6 +65,7 @@ public class PlayerWeaponController : MonoBehaviour, IJsonSaveLoad
 		_ammoManager = ammoManager;
 		_interactionController = interactionController;
 		_HUDhealthAndManaController = HUDhealthAndManaController;
+		_playerWeaponsData = playerWeaponsData;
 
 
 
@@ -615,6 +618,38 @@ public class PlayerWeaponController : MonoBehaviour, IJsonSaveLoad
 		return new List<GameObject>(UnlockedWeapons.Values);
 	}
 
+	private GameObject FindPlayerWeaponPrefab(string weaponKey)
+	{
+		if (_playerWeaponsData == null || string.IsNullOrEmpty(weaponKey))
+		{
+			return null;
+		}
+
+		GameObject[] playerWeaponPrefabs =
+		{
+			_playerWeaponsData.MeleeBaton,
+			_playerWeaponsData.RangedTranquilizer,
+			_playerWeaponsData.RangedRevolver,
+			_playerWeaponsData.RangedAutoPistol,
+			_playerWeaponsData.RangedShotgun,
+			_playerWeaponsData.EugenicTeslaShock,
+			_playerWeaponsData.EugenicGenieBreath,
+			_playerWeaponsData.SpecialMonocular,
+			_playerWeaponsData.SpecialCrossbow,
+			_playerWeaponsData.MeleeCircularSaw
+		};
+
+		foreach (GameObject weaponPrefab in playerWeaponPrefabs)
+		{
+			if (weaponPrefab != null && weaponPrefab.name == weaponKey)
+			{
+				return weaponPrefab;
+			}
+		}
+
+		return null;
+	}
+
 	public IEnumerator SaveJsonData(JsonSavefile data)
 	{
 		data.PlayerWeapons.UnlockedPlayerWeapons = new List<string>(UnlockedWeapons.Keys);
@@ -664,10 +699,14 @@ public class PlayerWeaponController : MonoBehaviour, IJsonSaveLoad
 		{
 			foreach (string weaponKey in data.PlayerWeapons.UnlockedPlayerWeapons)
 			{
-				GameObject weaponPrefab = Resources.Load<GameObject>("WeaponSystem/WeaponsPlayer/" + weaponKey);
+				GameObject weaponPrefab = FindPlayerWeaponPrefab(weaponKey);
 				if (weaponPrefab != null)
 				{
 					UnlockWeapon(weaponPrefab);
+				}
+				else
+				{
+					Debug.LogWarning($"Не удалось найти prefab оружия '{weaponKey}' в PlayerWeaponsData.");
 				}
 			}
 		}
