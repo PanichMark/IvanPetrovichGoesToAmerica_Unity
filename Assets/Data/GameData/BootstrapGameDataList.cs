@@ -11,6 +11,7 @@ public class BootstrapGameDataList : ScriptableObject
 	public int NumberOfInventorySlots { get; private set; } = 20;
 	public GameObject PlayerGameObject;
 	public GameObject PlayerCameraGameObject;
+	public GameObject WeaponWheel2Dsegment;
 	public List<Sprite> NPCdetectionSignFrames;
 	public AudioMixer AudioMixer;
 	public TextAsset LocalizationMain;

@@ -74,7 +74,7 @@ public class MenuWeaponWheelController2D : MonoBehaviour, IMenuWeaponWheelContro
 		_playerResourcesAmmoManager = playerResourcesAmmoManager;
 		_weaponController = weaponController;
 		_menuManager = menuManager;
-		_weaponWheelSegment = viewModelMenuWeaponWheel.GameObjectWeaponWheelSegment;
+		_weaponWheelSegment = bootstrap.GameData.WeaponWheel2Dsegment;
 		_weaponWheelMenuCanvas = weaponWheelMenuCanvas;
 		WeaponText = viewModelMenuWeaponWheel.TextWeaponWheelWeaponName.GetComponent<TextMeshProUGUI>();
 		WeaponWheelName = viewModelMenuWeaponWheel.TextWeaponWheelHandType.GetComponent<TextMeshProUGUI>();

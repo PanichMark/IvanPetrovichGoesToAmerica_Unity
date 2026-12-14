@@ -2,8 +2,6 @@
 
 public class ViewModelMenuWeaponWheel : ViewModelAbstract
 {
-	public GameObject GameObjectWeaponWheelSegment;
-
 	public GameObject TextWeaponWheelWeaponName;
 	public GameObject ImageWeaponWheelWeaponIcon;
 	public GameObject TextWeaponAmmoMagazineNumber;
@@ -25,9 +23,7 @@ public class ViewModelMenuWeaponWheel : ViewModelAbstract
 	public GameObject WeaponWheelData;
 
 	public ViewModelMenuWeaponWheel(GameObject canvas)
-	{
-		GameObjectWeaponWheelSegment = Resources.Load<GameObject>("WeaponSystem/WeaponWheelSegment");
-		
+	{		
 		TextWeaponWheelWeaponName = FindDeepGameObject(canvas, "TextWeaponWheelWeapon");
 		ImageWeaponWheelWeaponIcon = FindDeepGameObject(canvas, "ImageWeaponWheelWeapon");
 		TextWeaponAmmoMagazineNumber = FindDeepGameObject(canvas, "WeaponAmmoMagazineNumber");
