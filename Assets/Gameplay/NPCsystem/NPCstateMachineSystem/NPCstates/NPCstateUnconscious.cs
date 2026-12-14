@@ -13,7 +13,7 @@ public class NPCstateUnconscious: NPCstateAbstract
 		_NPCmovementController.StopAnchorMove();
 		_NPCmovementController.TurnNavmeshOff();
 
-		_NPClivingBeing.ConvertToPickableObject();
+		_NPClivingBeing.PostPickableSetUp();
 		_NPClivingBeing.SetNPCtoUncnouncinous();
 	}
 }

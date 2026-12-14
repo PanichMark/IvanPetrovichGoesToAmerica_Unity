@@ -75,6 +75,7 @@ public abstract class WeaponEugenicAbstract : WeaponAbstract
 			else
 			{
 				IsWeaponAttacking = true;
+				Debug.Log("ATTACK 11111");
 				StartCoroutine(SingleEugenicAttackPlayer());
 			}
 		}

@@ -5,6 +5,7 @@ using UnityEngine.UI;
 
 public class PlayerManaController : MonoBehaviour, IJsonSaveLoad
 {
+	private Bootstrap _bootstrap;
 	private Slider _sliderComponentManaBar;
 	private GameObject _sliderManaBarFillArea;
 	private Button _buttonManaReplenishtem;
@@ -19,10 +20,12 @@ public class PlayerManaController : MonoBehaviour, IJsonSaveLoad
 	public int CurrentManaReplenishItemsNumber { get; private set; }
 	private MenuJournalSectionInventoryController _journalMenuSectionInventoryController;
 	public void Initialize(
+		Bootstrap bootstrap,
 		ViewModelHUDhealthAndMana viewModelHUDHealthAndMana,
 		ViewModelMenuWeaponWheel viewModelMenuWeaponWheel,
 		MenuJournalSectionInventoryController journalMenuSectionInventoryController)
 	{
+		_bootstrap = bootstrap;
 		_journalMenuSectionInventoryController = journalMenuSectionInventoryController;
 		_sliderComponentManaBar = viewModelHUDHealthAndMana.SliderManaBar.GetComponent<Slider>();
 		_buttonManaReplenishtem = viewModelMenuWeaponWheel.ButtonUseManaReplenishItem.GetComponent<Button>();
@@ -114,6 +117,11 @@ public class PlayerManaController : MonoBehaviour, IJsonSaveLoad
 
 	public void UseMana(int ManaCost)
 	{
+		if (_bootstrap.InfiniteMana)
+		{
+			return;
+		}
+
 		CurrentPlayerMana -= ManaCost;
 
 		_sliderComponentManaBar.value = CurrentPlayerMana * 0.24f;

@@ -187,6 +187,7 @@ public class BootstrapSubProcessPlayerSystems
 			_bootstrapSubProcessMenuSystem.JournalMenuSectionInventoryController);
 
 		PlayerResourcesManaManager.Initialize(
+			_bootstrap,
 			_bootstrapSubProcessMenuSystem.ViewModelHUDhealthAndMana,
 			_bootstrapSubProcessMenuSystem.ViewModelWeaponWheel,
 			_bootstrapSubProcessMenuSystem.JournalMenuSectionInventoryController);

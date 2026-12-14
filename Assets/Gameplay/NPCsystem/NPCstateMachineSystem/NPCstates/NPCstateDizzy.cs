@@ -17,6 +17,7 @@ public class NPCstateDizzy : NPCstateAbstract
 		_NPCmovementController.StopAnchorMove();
 		_NPCmovementController.TurnNavmeshOff();
 
+		_NPClivingBeing.PrePickableSetUp();
 		_NPCmovementController.WaitForDizziness();
 		_NPClivingBeing.SetNPCtoUncnouncinous();
 	}

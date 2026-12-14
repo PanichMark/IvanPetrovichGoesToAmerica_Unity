@@ -41,10 +41,16 @@ public class Bootstrap : MonoBehaviour
 
 	[Header("--- DEBUG  ---")]
 	[SerializeField] private bool _debugNPC;
+	[SerializeField] private bool _infiniteHealth;
+	[SerializeField] private bool _infiniteMana;
 	[SerializeField] private bool _immediateLocks;
 
 	public bool DebugNPC => _debugNPC;
+
+	public bool InfiniteHealth => _infiniteHealth;
+	public bool InfiniteMana => _infiniteMana;
 	public bool ImmediateLocks => _immediateLocks;
+
 
 	public OperationSystemsEnum OperationSystem { get; private set; }
 

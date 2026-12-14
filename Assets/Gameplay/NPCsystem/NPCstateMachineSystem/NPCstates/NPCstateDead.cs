@@ -13,7 +13,7 @@
 		_NPCmovementController.StopAnchorMove();
 		_NPCmovementController.TurnNavmeshOff();
 
-		_NPClivingBeing.ConvertToPickableObject();
+		_NPClivingBeing.PostPickableSetUp();
 		_NPClivingBeing.SetNPCtoDead();
 	}
 }

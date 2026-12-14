@@ -317,11 +317,9 @@ public abstract class NPClivingBeing : NPCabstract
 
 	}
 
-	public void ConvertToPickableObject()
+	public void PrePickableSetUp()
 	{
-		//Debug.Log("CONVERT!!!");
-
-		gameObject.tag = "Interactable";
+		gameObject.tag = "Untagged";
 		enabled = false;
 		_NPChealthController.enabled = false;
 
@@ -335,11 +333,16 @@ public abstract class NPClivingBeing : NPCabstract
 			Destroy(capsuleCollider);
 		}
 
-		var Rigidbody =  gameObject.GetComponent<Rigidbody>();
+		var Rigidbody = gameObject.GetComponent<Rigidbody>();
 		Rigidbody.isKinematic = false;
 
 		_pickable = InteractionObjectPickableNonThrowableUndestructable.CreateWithName(gameObject, _NPCName, _NPCPickableBodyType);
+	}
 
+	public void PostPickableSetUp()
+	{
+		gameObject.tag = "Interactable";
+		
 		_interactionHintMessageAction = _pickable.InteractionHintMessageAction;
 
 		_pickable.OnPickableObjectReleased += ProcessDroppingBody;

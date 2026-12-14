@@ -51,7 +51,12 @@ public class PlayerHealthController : MonoBehaviour, IDamageable, IJsonSaveLoad
 		_buttonHealingItem.onClick.AddListener(() => UseHealingItem());
 
 		_playerMovementStateMachineController = playerMovementStateMachineController;
-		_playerMovementStateMachineController.OnChangeMovementState += FallDamage;
+
+		if (_bootstrap.InfiniteHealth == false)
+		{
+			_playerMovementStateMachineController.OnChangeMovementState += FallDamage;
+		}
+	
 		_sliderHealthBar.maxValue = MaxPlayerHealth;
 
 		Debug.Log("PlayerResourcesHealthManager Initialized");
@@ -130,6 +135,11 @@ public class PlayerHealthController : MonoBehaviour, IDamageable, IJsonSaveLoad
 
 	public void TakeDamage(float amount)
 	{
+		if (_bootstrap.InfiniteHealth)
+		{
+			return;
+		}
+
 		Debug.Log($"Player is damaged by: {amount}");
 
 		CurrentPlayerHealth -= amount;
