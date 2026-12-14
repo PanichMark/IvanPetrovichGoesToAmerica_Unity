@@ -10,7 +10,9 @@ public class NPCstateUnconscious: NPCstateAbstract
 	}
 	public override void OnEnter()
 	{
-		
+		_NPClivingBeing.ConvertToPickableObject();
+		_NPClivingBeing.SetNPCtoUnresponsive();
+
 		_NPCmovementController.StopAnchorMove();
 		_NPCmovementController.TurnNavmeshOff();
 	}

@@ -136,79 +136,27 @@ public class NPCstateMachineController : MonoBehaviour
 		}
 		else if (NPCstateType == NPCstateTypes.Dizzy)
 		{
-			if (_NPClivingBeing.IsNPCunresponsive == false)
-			{
-				newState = new NPCstateDizzy(_NPClivingBeing, this, _NPCmovementController);
-
-				_NPCmovementController.WaitForDizziness();
-				//_NPClivingBeing.SetNPCtoUnresponsive();
-
-			}
-			else if (_NPClivingBeing.IsNPCdead)
-			{
-				newState = new NPCstateDead(_NPClivingBeing, this, _NPCmovementController);
-
-				_NPClivingBeing.ConvertToPickableObject();
-				_NPClivingBeing.SetNPCtoUnresponsive();
-				_NPClivingBeing.SetNPCtoDead();
-			}
-			else
-			{
-				return;
-			}
-
-			if (_NPClivingBeing.IsNPCunresponsive)
-			{
-				return;
-			}
+			newState = new NPCstateDizzy(_NPClivingBeing, this, _NPCmovementController);
 		}
 		else if (NPCstateType == NPCstateTypes.Unconscious)
 		{
 			newState = new NPCstateUnconscious(_NPClivingBeing, this, _NPCmovementController);
-
-			_NPClivingBeing.ConvertToPickableObject();
-			_NPClivingBeing.SetNPCtoUnresponsive();
 		}
 		else if (NPCstateType == NPCstateTypes.Dying)
 		{
-			if (_NPClivingBeing.IsNPCunresponsive == false)
-			{
-				newState = new NPCstateDying(_NPClivingBeing, this, _NPCmovementController);
-				_NPClivingBeing.SetNPCtoUnresponsive();
-				_NPCmovementController.StopDizziness();
-				_NPCmovementController.WaitForDying();
-
-				
-			}
-			else
-			{
-				newState = new NPCstateDead(_NPClivingBeing, this, _NPCmovementController);
-
-				_NPClivingBeing.ConvertToPickableObject();
-				_NPClivingBeing.SetNPCtoUnresponsive();
-				_NPClivingBeing.SetNPCtoDead();
-
-			
-			}
-
-			if (_NPClivingBeing.IsNPCdead)
-			{
-				return;
-			}
+			newState = new NPCstateDying(_NPClivingBeing, this, _NPCmovementController);
 		}
 		else if (NPCstateType == NPCstateTypes.Dead)
 		{
-			newState = new NPCstateDead(_NPClivingBeing, this, _NPCmovementController);
-
-			_NPClivingBeing.ConvertToPickableObject();
-			_NPClivingBeing.SetNPCtoUnresponsive();
-			_NPClivingBeing.SetNPCtoDead();			
+			newState = new NPCstateDead(_NPClivingBeing, this, _NPCmovementController);		
 		}
 		else
 		{
 			Debug.Log("Invalid state type!");
 			return;
 		}
+
+		newState.OnEnter();
 
 		_NPCstate = newState;
 		CurrentNPCState = NPCstateType;

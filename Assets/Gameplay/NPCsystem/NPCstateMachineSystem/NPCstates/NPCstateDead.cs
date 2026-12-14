@@ -12,5 +12,9 @@
 	{
 		_NPCmovementController.StopAnchorMove();
 		_NPCmovementController.TurnNavmeshOff();
+
+		_NPClivingBeing.ConvertToPickableObject();
+		_NPClivingBeing.SetNPCtoUnresponsive();
+		_NPClivingBeing.SetNPCtoDead();
 	}
 }

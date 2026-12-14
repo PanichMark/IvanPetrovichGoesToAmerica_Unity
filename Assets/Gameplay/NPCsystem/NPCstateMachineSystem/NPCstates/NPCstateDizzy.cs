@@ -16,5 +16,8 @@ public class NPCstateDizzy : NPCstateAbstract
 	{
 		_NPCmovementController.StopAnchorMove();
 		_NPCmovementController.TurnNavmeshOff();
+
+		_NPCmovementController.WaitForDizziness();
+		_NPClivingBeing.SetNPCtoUnresponsive();
 	}
 }
