@@ -190,7 +190,7 @@ public class WeaponEugenicGenieBreath : WeaponEugenicAbstract
 				Rigidbody rb = hit.GetComponent<Rigidbody>();
 				if (rb != null && !rb.isKinematic)
 				{
-					Vector3 knockbackDirection = _eugenicSourcePoint.transform.forward.normalized;
+					Vector3 knockbackDirection = -_eugenicSourcePoint.transform.right.normalized;
 					rb.AddForce(knockbackDirection * _eugenicGenieBreathKnockbackForce, ForceMode.Impulse);
 				}
 			}
